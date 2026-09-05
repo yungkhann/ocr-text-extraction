@@ -1,0 +1,46 @@
+name: aremca
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: archive_ocr
+      POSTGRES_USER: archive_ocr
+      POSTGRES_PASSWORD: archive_ocr
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U archive_ocr -d archive_ocr"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://archive_ocr:archive_ocr@db:5432/archive_ocr
+      STORAGE_DIR: /data
+      FRONTEND_ORIGIN: http://localhost:3000
+      OCR_LANGUAGE: rus
+      OCR_DPI: 275
+      MAX_UPLOAD_MB: 50
+    volumes:
+      - ./storage:/data
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
