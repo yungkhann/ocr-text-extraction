@@ -9,11 +9,12 @@ from sqlalchemy.orm import Session, selectinload
 
 from app.core.config import settings
 from app.db.session import get_db
-from app.models import Correction, CorrectionPattern, Document, Page, ProcessingRun, Region
+from app.models import Correction, CorrectionPattern, Document, OCREvidence, Page, ProcessingRun, Region
 from app.schemas.api import (
     CorrectionHistoryOut,
     DocumentOut,
     MessageOut,
+    OCREvidenceOut,
     PageOut,
     PageSummary,
     RegionOut,
@@ -26,6 +27,7 @@ from app.services.exports import export_text as build_text_export
 from app.services.exports import export_training_data as build_training_export
 from app.services.exports import get_document_with_content
 from app.services.processing import crop_region, process_document
+from app.services.ocr_engines import resolve_kraken_model_path
 
 
 router = APIRouter(prefix="/api")
@@ -78,7 +80,7 @@ def _document_out(db: Session, document: Document) -> DocumentOut:
         verified_regions=verified,
         changed_regions=changed,
         ready_pages=ready_pages,
-        last_error=last_run.error_message if last_run and last_run.status == "failed" else None,
+        last_error=last_run.error_message if last_run else None,
     )
 
 
@@ -102,7 +104,23 @@ def _page_summary(db: Session, page: Page) -> PageSummary:
 @router.get("/health")
 def health(db: Session = Depends(get_db)):
     db.execute(select(1))
-    return {"status": "ok", "ocr_language": settings.ocr_language}
+    model_path = None
+    model_ready = None
+    if settings.ocr_primary_engine.casefold() == "kraken":
+        try:
+            model_path = str(resolve_kraken_model_path())
+            model_ready = True
+        except RuntimeError:
+            model_ready = False
+    return {
+        "status": "ok",
+        "ocr_language": settings.ocr_language,
+        "ocr_primary_engine": settings.ocr_primary_engine,
+        "ocr_fallback_engine": settings.ocr_fallback_engine,
+        "ocr_compare_engines": settings.ocr_compare_engines,
+        "kraken_model_ready": model_ready,
+        "kraken_model_path": model_path,
+    }
 
 
 @router.post("/documents", response_model=UploadOut, status_code=status.HTTP_202_ACCEPTED)
@@ -206,6 +224,15 @@ def region_history(region_id: str, db: Session = Depends(get_db)):
     return db.scalars(select(Correction).where(Correction.region_id == region_id).order_by(Correction.created_at.desc())).all()
 
 
+@router.get("/regions/{region_id}/ocr-evidence", response_model=list[OCREvidenceOut])
+def region_ocr_evidence(region_id: str, db: Session = Depends(get_db)):
+    if not db.get(Region, region_id):
+        raise HTTPException(status_code=404, detail="Region not found")
+    return db.scalars(
+        select(OCREvidence).where(OCREvidence.region_id == region_id).order_by(OCREvidence.created_at)
+    ).all()
+
+
 @router.post("/regions/{region_id}/suggest", response_model=RegionOut)
 def suggest_region(region_id: str, db: Session = Depends(get_db)):
     region = db.scalar(
@@ -248,7 +275,7 @@ def export_text(document_id: str, db: Session = Depends(get_db)):
 def export_json(document_id: str, db: Session = Depends(get_db)):
     document = db.scalar(
         select(Document)
-        .options(selectinload(Document.pages).selectinload(Page.regions))
+        .options(selectinload(Document.pages).selectinload(Page.regions).selectinload(Region.ocr_evidence))
         .where(Document.id == document_id)
     )
     if not document:
@@ -259,6 +286,24 @@ def export_json(document_id: str, db: Session = Depends(get_db)):
         media_type="application/json",
         headers={"Content-Disposition": f'attachment; filename="{document.id}.json"'},
     )
+
+
+@router.get("/documents/{document_id}/processing-metrics")
+def processing_metrics(document_id: str, db: Session = Depends(get_db)):
+    if not db.get(Document, document_id):
+        raise HTTPException(status_code=404, detail="Document not found")
+    run = db.scalar(
+        select(ProcessingRun)
+        .where(ProcessingRun.document_id == document_id)
+        .order_by(ProcessingRun.started_at.desc())
+        .limit(1)
+    )
+    if not run:
+        raise HTTPException(status_code=404, detail="No processing run found")
+    path = settings.storage_dir / "metrics" / document_id / f"{run.id}.json"
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="Metrics are not available for this run")
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 @router.get("/documents/{document_id}/training-data.json")

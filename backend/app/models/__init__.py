@@ -1,4 +1,3 @@
-from app.models.models import Correction, CorrectionPattern, Document, Page, ProcessingRun, Region
+from app.models.models import Correction, CorrectionPattern, Document, OCREvidence, Page, ProcessingRun, Region
 
-__all__ = ["Document", "Page", "Region", "Correction", "CorrectionPattern", "ProcessingRun"]
-
+__all__ = ["Document", "Page", "Region", "OCREvidence", "Correction", "CorrectionPattern", "ProcessingRun"]

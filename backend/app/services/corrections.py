@@ -9,10 +9,10 @@ from app.models import CorrectionPattern
 from app.models.models import utcnow
 
 
-TOKEN_RE = re.compile(r"[A-Za-zА-Яа-яЁё0-9]+(?:[.,:/-][A-Za-zА-Яа-яЁё0-9]+)*|\s+|[^\w\s]", re.UNICODE)
-WORD_RE = re.compile(r"^[A-Za-zА-Яа-яЁё]+$", re.UNICODE)
+TOKEN_RE = re.compile(r"\w+(?:[.,:/-]\w+)*|\s+|[^\w\s]", re.UNICODE)
+WORD_RE = re.compile(r"^[^\W\d_]+$", re.UNICODE)
 NUMERIC_RE = re.compile(r"^\d+(?:[.,]\d+)?%?$")
-IDENTIFIER_RE = re.compile(r"^(?=.*\d)[A-Za-zА-Яа-яЁё0-9]+(?:[:/.,-][A-Za-zА-Яа-яЁё0-9]+)*$")
+IDENTIFIER_RE = re.compile(r"^(?=.*\d)\w+(?:[:/.,-]\w+)*$", re.UNICODE)
 CHEMICAL_RE = re.compile(r"^(?:[A-Z][a-z]?){2,}$")
 
 
@@ -115,4 +115,3 @@ def suggest_corrections(db: Session, raw_text: str, document_family: str | None,
         else:
             output.append(token)
     return "".join(output) if changed else None
-

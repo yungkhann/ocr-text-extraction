@@ -10,6 +10,8 @@ RUN apt-get update \
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
+COPY scripts/install_kraken_model.py /tmp/install_kraken_model.py
+RUN python /tmp/install_kraken_model.py
 COPY app ./app
 COPY tests ./tests
 

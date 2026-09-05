@@ -74,5 +74,16 @@ class CorrectionHistoryOut(BaseModel):
     created_at: datetime
 
 
+class OCREvidenceOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    engine: str
+    raw_ocr: str
+    confidence: float
+    similarity: float | None
+    created_at: datetime
+
+
 class MessageOut(BaseModel):
     detail: str

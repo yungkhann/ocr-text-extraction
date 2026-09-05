@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from app.models import Document, Page, Region
+from app.models import Document, OCREvidence, Page, Region
 from app.services.exports import export_text
 
 
@@ -49,3 +49,21 @@ def test_saving_correction_keeps_raw_and_adds_history_and_memory(client, db, tmp
     patterns = client.get("/api/correction-patterns").json()
     assert patterns[0]["wrong_form"] == "геологичеекой"
 
+
+def test_engine_comparison_evidence_is_preserved(client, db, tmp_path: Path):
+    document = Document(filename="report.pdf", original_path=str(tmp_path / "report.pdf"), status="review_ready", page_count=1)
+    db.add(document); db.flush()
+    page = Page(document_id=document.id, page_number=1, image_path=str(tmp_path / "page.png"), width=100, height=100, status="ready")
+    db.add(page); db.flush()
+    region = Region(page_id=page.id, x=1, y=2, width=80, height=12, reading_order=0, raw_ocr="Геологическая карта", confidence=.69, ocr_engine="kraken")
+    db.add(region); db.flush()
+    db.add_all([
+        OCREvidence(region_id=region.id, engine="kraken", raw_ocr="Геологическая карта", confidence=.94, similarity=1.0),
+        OCREvidence(region_id=region.id, engine="tesseract", raw_ocr="Геологичесная карта", confidence=.88, similarity=.91),
+    ])
+    db.commit()
+
+    evidence = client.get(f"/api/regions/{region.id}/ocr-evidence")
+    assert evidence.status_code == 200
+    assert [item["engine"] for item in evidence.json()] == ["kraken", "tesseract"]
+    assert evidence.json()[0]["raw_ocr"] == region.raw_ocr

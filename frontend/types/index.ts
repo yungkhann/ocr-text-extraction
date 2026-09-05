@@ -52,3 +52,11 @@ export type CorrectionHistory = {
   created_at: string;
 };
 
+export type OCREvidence = {
+  id: string;
+  engine: string;
+  raw_ocr: string;
+  confidence: number;
+  similarity: number | null;
+  created_at: string;
+};

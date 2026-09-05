@@ -36,6 +36,16 @@ def export_json(document: Document) -> dict:
                         "raw_ocr": region.raw_ocr,
                         "suggested_text": region.suggested_text,
                         "verified_text": region.verified_text,
+                        "ocr_engine": region.ocr_engine,
+                        "ocr_evidence": [
+                            {
+                                "engine": evidence.engine,
+                                "raw_ocr": evidence.raw_ocr,
+                                "confidence": evidence.confidence,
+                                "similarity": evidence.similarity,
+                            }
+                            for evidence in region.ocr_evidence
+                        ],
                     }
                     for region in sorted(page.regions, key=lambda item: item.reading_order)
                 ],

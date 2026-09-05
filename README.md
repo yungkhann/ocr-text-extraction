@@ -1,56 +1,62 @@
-# АрхивOCR — USSR Historical Document OCR Platform
+# АрхивOCR — historical Russian document review
 
-Working MVP for scanned Soviet-era Russian technical documents. It accepts a scanned PDF, renders and preprocesses every page, runs Russian Tesseract OCR, records engine confidence and coordinates, and opens the result in a side-by-side human review workstation.
+Working local-first platform for scanned Soviet-era Russian technical documents. It accepts a PDF, renders and conservatively preprocesses each page, uses Kraken for line layout and OCR, filters obvious non-text, and opens useful regions in a side-by-side human review workstation.
 
-The data model always keeps these values separate:
+The evidence model keeps three values separate:
 
-1. `raw_ocr` — immutable evidence returned by Tesseract;
-2. `suggested_text` — optional deterministic correction-memory/glossary suggestion;
+1. `raw_ocr` — immutable direct output from the primary engine;
+2. `suggested_text` — optional correction-memory suggestion;
 3. `verified_text` — human-approved text.
 
-Displayed/exported text uses `verified_text → suggested_text → raw_ocr`. Saving a correction never overwrites `raw_ocr`.
+Displayed and exported text follows `verified_text → suggested_text → raw_ocr`. A correction never overwrites `raw_ocr`. When comparison is enabled, Tesseract output is stored separately in `ocr_evidence`; it is never silently substituted for Kraken text.
 
-## Included MVP workflow
+## OCR pipeline
 
-- PDF-only upload with content, size, and filename validation
-- UUID-based local file storage
-- 275 DPI page rendering with PyMuPDF
-- grayscale, denoise, contrast enhancement, Otsu thresholding, and conservative deskew with OpenCV
-- line-level Russian Tesseract OCR with real engine confidence and bounding boxes
-- simple ruled-table detection; each detected table is a full, separately reviewable region
-- document/page processing states and visible processing failures
-- professional archival review UI with scan overlays, zoom, pagination, filters, mobile tabs, and keyboard navigation
-- raw/suggested/verified evidence panes, crop preview, correction editor, and history
-- exact and case-aware correction memory plus conservative fuzzy glossary candidates
-- guards for numbers, years, percentages, scales, identifiers, coordinates, and chemical-like tokens
-- TXT export (mandatory), JSON export, and verified training-data JSON hook
-- document metrics: total, low-confidence, verified, and changed regions
+```text
+PDF upload → PyMuPDF page render → grayscale/CLAHE/deskew
+           → Kraken line segmentation → Kraken OCR
+           → blank/noise/rule/stamp-like/duplicate filter
+           → optional Tesseract comparison → review confidence
+           → raw OCR + suggestion → human verification → TXT export
+```
 
-No custom model training, authentication, S3, Celery, or claims about OCR accuracy are included. “Self-learning” means correction memory only.
+Kraken is the default engine. The pinned recognition model is **PP-OCRv6 medium multilingual historical**, file `medium.safetensors`, DOI [`10.5281/zenodo.21788410`](https://doi.org/10.5281/zenodo.21788410). It supports Cyrillic/Russian among its multilingual scripts. Kraken's bundled default line segmenter supplies ordered line polygons; the platform maps those polygons to the existing region bounding boxes and keeps each full line as a practical review unit.
+
+Tesseract Russian remains installed as an optional comparator and fallback. If Kraken fails, any fallback is explicit: affected regions say `ocr_engine = "tesseract"`, the processing run becomes `completed_with_fallback`, and the warning appears through the document API. There is no silent substitution.
+
+## Included workflow
+
+- PDF validation and UUID-based local storage
+- 275 DPI rendering; stroke-preserving grayscale preprocessing
+- Kraken layout/OCR with bounding boxes, reading order, and character confidence
+- ruled-table detection requiring a real grid; a table remains one reviewable region
+- rejection of blanks, low-ink fragments, borders/rules, consonant garbage strings, and overlapping duplicates
+- review scoring based on meaningful text plus OCR confidence, suspicious quality, and engine disagreement
+- preserved numbers, years, decimal commas, scales, identifiers, coordinates, and chemical formulas
+- scan/text review UI, overlays, crops, zoom, pagination, filters, correction editing, and history
+- correction memory (`wrong OCR → verified text`) without model retraining
+- mandatory TXT export, evidence-rich JSON export, and verified training-data JSON
+- per-run metrics at `GET /api/documents/{id}/processing-metrics`
+
+No authentication, S3, Celery, model training, or unmeasured OCR-accuracy claim is included.
 
 ## Architecture
 
 ```text
-Browser / Next.js 16 + TypeScript + Tailwind
-                  |
-                  v
-        FastAPI + BackgroundTasks
-          |                    |
-          v                    v
- PostgreSQL / SQLAlchemy   local storage
-                           | PDF originals
-                           | rendered pages
-                           | processed images
-                           + region crops
-                                  |
-                      PyMuPDF + OpenCV + Tesseract rus
+Next.js review UI
+       │
+       ▼
+FastAPI + BackgroundTasks ── PostgreSQL / SQLAlchemy
+       │
+       ├── local PDF/page/processed/crop/metrics storage
+       └── OCREngine
+            ├── KrakenEngine (primary)
+            └── TesseractEngine (fallback/comparison)
 ```
 
-The backend is deliberately synchronous and local-first for the MVP. SQLAlchemy models work with PostgreSQL in Docker; SQLite is used only by the isolated unit test configuration.
+## Run with Docker
 
-## Quick start (recommended)
-
-Requirements: Docker Desktop / Docker Engine with Compose.
+Requirements: Docker Desktop or Docker Engine with Compose. The first build is large because Kraken installs PyTorch and downloads the pinned model.
 
 ```bash
 docker compose up --build
@@ -59,43 +65,41 @@ docker compose up --build
 Open:
 
 - frontend: <http://localhost:3000>
-- API documentation: <http://localhost:8000/docs>
-- health check: <http://localhost:8000/api/health>
+- API docs: <http://localhost:8000/docs>
+- engine/model health: <http://localhost:8000/api/health>
 
-PostgreSQL data is kept in the `postgres_data` Docker volume. Uploaded and generated files are kept under `./storage`.
-
-Stop the services without deleting data:
+PostgreSQL remains in the `postgres_data` Docker volume. Uploaded/generated files remain under `./storage`.
 
 ```bash
 docker compose down
 ```
 
-## Local development without Docker
+## Local backend setup
 
-Use Python 3.13 (the Docker runtime) and Node.js 22+.
-
-Install Tesseract and Russian language data first:
+Use Python 3.13. Install Tesseract only if comparison/fallback is enabled:
 
 ```bash
-# macOS (Homebrew)
+# macOS
 brew install tesseract tesseract-lang
 
-# Debian / Ubuntu
+# Debian/Ubuntu
 sudo apt-get install tesseract-ocr tesseract-ocr-rus
 ```
 
-Confirm `rus` is listed:
+Then install Python dependencies and the Kraken model:
 
 ```bash
-tesseract --list-langs
+python3.13 -m venv .venv
+.venv/bin/pip install -r backend/requirements.txt
+.venv/bin/kraken get 10.5281/zenodo.21788410
 ```
 
-Start PostgreSQL, create a database/user matching `.env.example`, then:
+`kraken get` prints/stores the model under the user data directory. Set `KRAKEN_MODEL_PATH` to that `medium.safetensors` file; if it is omitted or missing, the backend also searches `~/.local/share/htrmopo/**/medium.safetensors`.
+
+Start PostgreSQL using the values in `.env.example`, then:
 
 ```bash
 cp .env.example .env
-python3.13 -m venv .venv
-.venv/bin/pip install -r backend/requirements.txt
 cd backend
 ../.venv/bin/uvicorn app.main:app --reload --port 8000
 ```
@@ -108,23 +112,25 @@ npm install
 NEXT_PUBLIC_API_URL=http://localhost:8000 npm run dev
 ```
 
-## Environment variables
+## OCR configuration
 
-| Variable | Default / Compose value | Purpose |
+| Variable | Compose value | Purpose |
 | --- | --- | --- |
-| `DATABASE_URL` | PostgreSQL URL in Compose | SQLAlchemy connection URL |
-| `STORAGE_DIR` | `/data` in Compose | Originals/pages/processed/crops root |
-| `FRONTEND_ORIGIN` | `http://localhost:3000` | CORS origin |
-| `NEXT_PUBLIC_API_URL` | `http://localhost:8000` | Browser-visible API URL |
-| `OCR_LANGUAGE` | `rus` | Tesseract language |
+| `OCR_PRIMARY_ENGINE` | `kraken` | `kraken` or `tesseract` |
+| `OCR_FALLBACK_ENGINE` | `tesseract` | Used only when the primary fails |
+| `OCR_COMPARE_ENGINES` | `true` | Store secondary output and use disagreement as a review signal |
+| `KRAKEN_MODEL_PATH` | `/models/medium.safetensors` | Pinned recognition model file |
+| `KRAKEN_MODEL_DOI` | `10.5281/zenodo.21788410` | Reproducible model identifier |
+| `KRAKEN_DEVICE` | `cpu` | Current default; CPU inference is slower than GPU |
+| `OCR_LANGUAGE` | `rus` | Tesseract fallback language |
 | `OCR_DPI` | `275` | PDF render DPI |
-| `MAX_UPLOAD_MB` | `50` | Upload cap |
+| `DATABASE_URL` | Compose PostgreSQL URL | SQLAlchemy connection |
+| `STORAGE_DIR` | `/data` | Originals/pages/processed/crops/metrics root |
+| `MAX_UPLOAD_MB` | `50` | Upload limit |
 
-Tables are created on backend startup for this MVP. Alembic migrations are the next step before production schema evolution.
+To run Tesseract only, set `OCR_PRIMARY_ENGINE=tesseract`, `OCR_FALLBACK_ENGINE=tesseract`, and `OCR_COMPARE_ENGINES=false`. To disable comparison but keep emergency fallback, only set `OCR_COMPARE_ENGINES=false`.
 
-## Tests and verification
-
-Backend unit/integration tests run in the same image that contains Russian Tesseract:
+## Tests and sample verification
 
 ```bash
 docker compose build backend
@@ -132,50 +138,45 @@ docker run --rm \
   -e DATABASE_URL=sqlite:///./storage/test.db \
   -e STORAGE_DIR=./storage/test-storage \
   aremca-backend python -m pytest -q
-```
 
-Frontend production check:
-
-```bash
 cd frontend
 npm run build
 ```
 
-Generate the raster-only two-page Russian acceptance PDF while Compose is running:
+Generate the two-page raster acceptance PDF:
 
 ```bash
 docker compose exec backend python tests/generate_sample.py /data/russian-archive-scan.pdf
 ```
 
-Upload `storage/russian-archive-scan.pdf` through the UI. The sample includes prose, a deliberate word error for correction-memory testing, scientific values, identifiers, a faint line, and a ruled chemical table.
+Upload it in the UI or call `POST /api/documents`. Reprocess an existing document with `POST /api/documents/{id}/reprocess`; inspect the latest counts at `GET /api/documents/{id}/processing-metrics`.
+
+### Measured 13-page sample run
+
+The repository's `8003_Report with tables.pdf` was reprocessed end to end on CPU. The previous Tesseract database state contained 195 regions and marked 193 for review. The final Kraken run detected 271 grouped candidates, stored 260 meaningful regions, rejected 11 garbage/duplicate regions, and marked 145 for review. Mean direct Kraken confidence was 0.8975; there were zero fallback pages, comparison failures, or page failures. The previous pipeline did not persist a run-level mean confidence, so no before-confidence value is claimed. These are workflow counts, not character-error-rate or OCR-accuracy measurements.
 
 ## API highlights
 
-- `POST /api/documents`
-- `GET /api/documents` and `GET /api/documents/{id}`
-- `GET /api/documents/{id}/pages` and `GET /api/pages/{id}`
+- `POST /api/documents` and `POST /api/documents/{id}/reprocess`
+- `GET /api/documents`, `/api/documents/{id}`, and `/api/documents/{id}/pages`
+- `GET /api/pages/{id}`
 - `PATCH /api/regions/{id}`
-- `POST /api/regions/{id}/suggest`
-- `GET /api/regions/{id}/history` and `/crop`
-- `GET /api/documents/{id}/export.txt`
-- `GET /api/documents/{id}/export.json`
-- `GET /api/documents/{id}/training-data.json`
+- `GET /api/regions/{id}/history`, `/crop`, and `/ocr-evidence`
+- `GET /api/documents/{id}/processing-metrics`
+- `GET /api/documents/{id}/export.txt` and `/export.json`
 
 ## Confidence and safety
 
-Region confidence is the arithmetic mean of non-negative Tesseract word confidences for the line, normalized to `0.0–1.0` and rounded to four decimal places. The UI groups it as high (`>= 0.90`), medium (`0.75–0.89`), and review (`< 0.75`). This is an OCR-engine signal, not a calibrated accuracy claim.
+Each `ocr_evidence` row keeps the engine's direct mean character/word confidence. The existing region `confidence` field is the review score: Kraken confidence, lowered when plausible text has suspicious script quality or Kraken and Tesseract disagree. Only meaningful regions are stored, so a low score on a rejected border/noise fragment cannot create a review task.
 
-Suggestions are non-destructive. Tokens containing digits and patterns resembling decimal values, percentages, scales, coordinates, alphanumeric identifiers, and chemical formulas are excluded from correction. Table regions still show low confidence and remain manually editable.
+Correction suggestions are non-destructive. The memory engine protects tokens containing digits and patterns resembling years, decimal values, scales, coordinates, alphanumeric identifiers, and chemical formulae. Engine disagreement never automatically replaces Kraken output.
 
 ## Known limitations
 
-- Tesseract is the only OCR engine and historical/typewritten scans may need substantial human review.
-- Table detection finds ruled zones but does not reconstruct cells or export a spreadsheet.
-- Handwriting, stamps, and signatures are not separately recognized.
-- Background work runs in the FastAPI process; deployments needing durability should add a queue.
-- Local filesystem storage and startup-time schema creation are intended for a single internal instance.
-- No OCR accuracy metric is shown because no labelled ground-truth corpus is bundled.
-
-## Future model-training path
-
-`GET /api/documents/{id}/training-data.json` exports verified region coordinates, source image paths, raw OCR, and verified text. That dataset is the integration point for future historical-OCR training or evaluation. Model retraining is intentionally outside this MVP.
+- The multilingual Kraken model is not fine-tuned on this collection; severely blurred scans can still confuse Cyrillic and Latin glyphs.
+- CPU inference is substantially slower and the Docker image is large because Kraken depends on PyTorch.
+- The default Kraken segmenter can emit invalid polygons on severely damaged graphics; Kraken skips those records and the garbage filter removes empty output.
+- Table review preserves a full ruled area but does not reconstruct cells or export spreadsheets.
+- Stamps/signatures are filtered heuristically, not by a dedicated graphic classifier.
+- Background work runs in the FastAPI process; local storage/startup schema creation target one internal instance.
+- OCR accuracy is not claimed because this repository has no labelled ground-truth corpus.

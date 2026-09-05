@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { apiFetch, API_BASE, mediaUrl } from "@/lib/api";
-import type { CorrectionHistory, DocumentRecord, PageRecord, PageSummary, Region } from "@/types";
+import type { CorrectionHistory, DocumentRecord, OCREvidence, PageRecord, PageSummary, Region } from "@/types";
 
 type Filter = "all" | "review" | "verified" | "tables";
 type MobilePanel = "scan" | "text";
@@ -31,6 +31,7 @@ export function ReviewWorkspace() {
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
   const [history, setHistory] = useState<CorrectionHistory[]>([]);
+  const [ocrEvidence, setOcrEvidence] = useState<OCREvidence[]>([]);
   const [zoom, setZoom] = useState(1);
   const [mobilePanel, setMobilePanel] = useState<MobilePanel>("scan");
   const [error, setError] = useState<string | null>(null);
@@ -69,7 +70,16 @@ export function ReviewWorkspace() {
     if (!selected) return;
     setDraft(displayText(selected));
     setEditing(false);
-    apiFetch<CorrectionHistory[]>(`/api/regions/${selected.id}/history`).then(setHistory).catch(() => setHistory([]));
+    Promise.all([
+      apiFetch<CorrectionHistory[]>(`/api/regions/${selected.id}/history`),
+      apiFetch<OCREvidence[]>(`/api/regions/${selected.id}/ocr-evidence`),
+    ]).then(([changes, evidence]) => {
+      setHistory(changes);
+      setOcrEvidence(evidence);
+    }).catch(() => {
+      setHistory([]);
+      setOcrEvidence([]);
+    });
   }, [selected]);
 
   const selectRegion = useCallback((regionId: string, revealText = false) => {
@@ -210,9 +220,10 @@ export function ReviewWorkspace() {
           </div>
 
           {selected && <aside className="region-inspector" aria-label="Редактор выбранного фрагмента">
-            <div className="inspector-header"><div><span className={`confidence-mark confidence-${selected.confidence >= 0.9 ? "high" : selected.confidence >= 0.75 ? "mid" : "low"}`} /><div><small>Уверенность OCR</small><strong>{Math.round(selected.confidence * 100)}% · {confidenceLabel(selected.confidence)}</strong></div></div><span>{selected.ocr_engine}</span></div>
+            <div className="inspector-header"><div><span className={`confidence-mark confidence-${selected.confidence >= 0.9 ? "high" : selected.confidence >= 0.75 ? "mid" : "low"}`} /><div><small>Оценка проверки</small><strong>{Math.round(selected.confidence * 100)}% · {confidenceLabel(selected.confidence)}</strong></div></div><span>{selected.ocr_engine}</span></div>
             <img className="region-crop" src={`${API_BASE}/api/regions/${selected.id}/crop`} alt={`Увеличенный фрагмент ${selected.reading_order + 1}`} />
             <div className="evidence-grid"><div><label>Неизменённый OCR</label><p>{selected.raw_ocr || "—"}</p></div><div><label>Подсказка памяти</label><p>{selected.suggested_text ?? "Нет подсказки"}</p></div></div>
+            {ocrEvidence.length > 1 && <details className="engine-evidence"><summary>Сравнение движков ({ocrEvidence.length})</summary>{ocrEvidence.map((item) => <div key={item.id}><span><b>{item.engine}</b><small>{Math.round(item.confidence * 100)}%{item.similarity !== null && item.engine !== selected.ocr_engine ? ` · сходство ${Math.round(item.similarity * 100)}%` : ""}</small></span><p>{item.raw_ocr || "—"}</p></div>)}</details>}
             <label className="editor-label" htmlFor="verified-editor">Проверенный текст</label>
             <textarea id="verified-editor" value={draft} readOnly={!editing} onChange={(event) => setDraft(event.target.value)} onKeyDown={editorKeyDown} rows={4} />
             <div className="editor-actions">

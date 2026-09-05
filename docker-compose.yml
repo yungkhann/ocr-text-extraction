@@ -23,6 +23,12 @@ services:
       FRONTEND_ORIGIN: http://localhost:3000
       OCR_LANGUAGE: rus
       OCR_DPI: 275
+      OCR_PRIMARY_ENGINE: kraken
+      OCR_FALLBACK_ENGINE: tesseract
+      OCR_COMPARE_ENGINES: "true"
+      KRAKEN_MODEL_PATH: /models/medium.safetensors
+      KRAKEN_MODEL_DOI: 10.5281/zenodo.21788410
+      KRAKEN_DEVICE: cpu
       MAX_UPLOAD_MB: 50
     volumes:
       - ./storage:/data

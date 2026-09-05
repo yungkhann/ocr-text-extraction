@@ -70,6 +70,7 @@ class Region(Base):
 
     page: Mapped[Page] = relationship(back_populates="regions")
     corrections: Mapped[list["Correction"]] = relationship(back_populates="region", cascade="all, delete-orphan")
+    ocr_evidence: Mapped[list["OCREvidence"]] = relationship(back_populates="region", cascade="all, delete-orphan")
 
     @property
     def display_text(self) -> str:
@@ -90,6 +91,22 @@ class Correction(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     region: Mapped[Region] = relationship(back_populates="corrections")
+
+
+class OCREvidence(Base):
+    """Immutable per-engine OCR evidence used for comparison and audit."""
+
+    __tablename__ = "ocr_evidence"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    region_id: Mapped[str] = mapped_column(ForeignKey("regions.id"), index=True)
+    engine: Mapped[str] = mapped_column(String(64))
+    raw_ocr: Mapped[str] = mapped_column(Text, default="")
+    confidence: Mapped[float] = mapped_column(Float, default=0.0)
+    similarity: Mapped[float | None] = mapped_column(Float, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+    region: Mapped[Region] = relationship(back_populates="ocr_evidence")
 
 
 class CorrectionPattern(Base):
@@ -116,4 +133,3 @@ class ProcessingRun(Base):
     error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     document: Mapped[Document] = relationship(back_populates="processing_runs")
-

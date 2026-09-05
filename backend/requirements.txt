@@ -8,7 +8,7 @@ PyMuPDF==1.26.4
 Pillow==11.3.0
 opencv-python-headless==4.12.0.88
 pytesseract==0.3.13
+kraken==7.1.1
 pytest==8.4.2
 httpx==0.28.1
 reportlab==4.4.3
-
