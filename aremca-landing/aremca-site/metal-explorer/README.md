@@ -52,5 +52,8 @@ The explorer uses the AREMCA site's design: white page, gold accents (#c9962c / 
 
 - The page includes one optional hook, `window.claude`, for refreshing stored data. It is only present on the original hosting platform. Elsewhere it is skipped automatically, and the page uses the built-in data.
 - Prices: USGS Mineral Commodity Summaries annual averages, 2016 to 2025, converted to US$/kg. "Live price" buttons link out to Shanghai Metals Market (metal.com).
-- Responsive from 360 px phones to wide desktops. Reduced-motion users can still see animations; this is intentional.
+- Responsive from 360 px phones to wide desktops.
+- Motion follows the device's `prefers-reduced-motion` setting: with it on, the loader, reveals, orbits, 3D crystals,
+  globe rotation and chart animations are skipped. A visitor can override it with the "Play animations" link in the
+  hero; that choice is stored in `localStorage` under `me-motion`.
 - File size is about 850 KB, mostly embedded data and map shapes. Enable gzip or brotli on the server; it compresses to roughly 200 KB.
