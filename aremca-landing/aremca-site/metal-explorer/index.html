@@ -1199,6 +1199,12 @@ html body footer#srcfoot .srcbox summary{border-color:rgba(0,0,0,.18)}
 html body footer#srcfoot .srcbox summary:hover{color:var(--a-ink)!important;border-color:var(--a-ink)}
 html body footer#srcfoot .srcbox.foot>p{border-left-color:rgba(0,0,0,.12)}
 html body footer#srcfoot .srcbox p>b:first-child{color:var(--a-head)!important}
+svg.map path.ctry:focus{outline:none}
+svg.map path.ctry:focus-visible{stroke:var(--focus)!important;stroke-width:2.6!important}
+.rank li button:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:2px}
+.rankkeys{position:absolute;inset:0;pointer-events:none}
+.rankkeys button{position:absolute;left:0;right:0;margin:0;padding:0;border:0;background:transparent;pointer-events:none;border-radius:4px}
+.rankkeys button:focus-visible{outline:3px solid var(--focus);outline-offset:-1px}
 /* gold ribbon drawn by scrolling */
 .a-zone{position:relative}
 #aribbon{position:absolute;left:calc(50% - 50vw);top:0;width:100vw;height:100%;z-index:0;pointer-events:none;overflow:visible}
@@ -1470,7 +1476,7 @@ document.addEventListener("pointerdown",e=>{
 },{passive:true});
 document.addEventListener("keydown",e=>{
   if(!cur||e.altKey||e.ctrlKey||e.metaKey) return; const tag=(e.target.tagName||"").toLowerCase(); if(["input","textarea","select"].includes(tag)) return;
-  if(e.target.closest&&e.target.closest("svg.tl")) return;
+  if(e.target.closest&&e.target.closest("svg.tl,svg.map")) return;
   if(e.key==="ArrowRight"){ const j=nextAvail(step,1); if(j>=0){ step=j; renderHead(); renderStep(); goStory(); } }
   if(e.key==="ArrowLeft"){ const j=nextAvail(step,-1); if(j>=0){ step=j; renderHead(); renderStep(); goStory(); } }
 });
@@ -2415,17 +2421,32 @@ function drawMap(t){
   const box=$("#mapbox"), r=ranked(t), byC={}; r.forEach(x=>byC[x.c]=x);
   const max=t&&!t.qual? Math.max(...r.map(x=>x.v))||1 : 1;
   const tval=x=> t.qual? Math.max(.35,1-(x.rank-1)*.2) : .12+.88*Math.sqrt(x.v/max);
-  let h=`<svg class="map" viewBox="0 0 960 470" role="img" aria-label="World map of ${t?t.label:""}"><path class="sphere" d="${MAPX.sphere}"/><path class="grat" d="${MAPX.grat}"/>`;
+  const said=c=>{ const x=byC[c]; return dn(c)+(x? (x.v!=null? `: ${num(x.v)} ${t.unit}${x.share?` (${(x.share*100).toFixed(x.share<.01?1:0)}%)`:""}`:`: ${x.note||"listed"}`):""); };
+  // Keyboard order: ranked countries by rank, then every other country alphabetically. One tab stop for the whole map.
+  const order=[...r.map(x=>x.c).filter(c=>WORLD[c]),...Object.keys(WORLD).filter(c=>!byC[c]).sort((a,b)=>dn(a).localeCompare(dn(b)))];
+  const stop=WORLD[selCountry]?selCountry:order[0];
+  let h=`<svg class="map" viewBox="0 0 960 470" role="group" aria-label="World map of ${t?t.label:""}. Arrow keys move between countries, Enter selects."><path class="sphere" d="${MAPX.sphere}"/><path class="grat" d="${MAPX.grat}"/>`;
   for(const [c,d] of Object.entries(WORLD)){ const x=byC[c];
-    h+=`<path d="${d}" data-c="${c}" class="ctry${x?" on":""}${c===selCountry?" sel":""}" fill="${x?rampColor(tval(x)):"var(--land)"}"/>`; }
-  r.slice(0,3).forEach((x,i)=>{ const p=MAPX.cent[x.c]; if(!p) return; h+=`<g class="badge" transform="translate(${p[0]},${p[1]})"><circle r="11"/><text y="4">${i+1}</text></g>`; });
+    h+=`<path d="${d}" data-c="${c}" class="ctry${x?" on":""}${c===selCountry?" sel":""}" fill="${x?rampColor(tval(x)):"var(--land)"}" role="button" tabindex="${c===stop?0:-1}" aria-pressed="${c===selCountry}" aria-label="${x?`#${x.rank} `:""}${said(c)}${x?"":", not listed"}"/>`; }
+  r.slice(0,3).forEach((x,i)=>{ const p=MAPX.cent[x.c]; if(!p) return; h+=`<g class="badge" aria-hidden="true" transform="translate(${p[0]},${p[1]})"><circle r="11"/><text y="4">${i+1}</text></g>`; });
   box.innerHTML=h+"</svg>";
+  const pathOf=c=>box.querySelector(`path.ctry[data-c="${CSS.escape(c)}"]`);
+  const choose=c=>{ selCountry=c; drawMap(t); renderSide(t); const p=$("#mapbox")&&$("#mapbox").querySelector(`path.ctry[data-c="${CSS.escape(c)}"]`); if(p) p.focus(); };
   box.querySelectorAll("path.ctry").forEach(p=>{
-    const c=p.dataset.c, x=byC[c];
-    p.addEventListener("pointermove",e=>showTip(e, dn(c)+(x? (x.v!=null? `: ${num(x.v)} ${t.unit}${x.share?` (${(x.share*100).toFixed(x.share<.01?1:0)}%)`:""}`:`: ${x.note||"listed"}`):"")));
+    const c=p.dataset.c;
+    p.addEventListener("pointermove",e=>showTip(e,said(c)));
     p.addEventListener("pointerleave",hideTip);
-    p.addEventListener("click",()=>{ selCountry=c; drawMap(t); renderSide(t); });
+    p.addEventListener("click",()=>choose(c));
   });
+  box.querySelector("svg").addEventListener("keydown",e=>{ const p=e.target.closest&&e.target.closest("path.ctry"); if(!p) return; const c=p.dataset.c;
+    if(e.key==="Enter"||e.key===" "){ e.preventDefault(); choose(c); return; }
+    let i=order.indexOf(c), j=null;
+    if(e.key==="ArrowRight"||e.key==="ArrowDown") j=Math.min(order.length-1,i+1);
+    else if(e.key==="ArrowLeft"||e.key==="ArrowUp") j=Math.max(0,i-1);
+    else if(e.key==="Home") j=0; else if(e.key==="End") j=order.length-1;
+    else if(/^\p{L}$/u.test(e.key)){ const k=e.key.toLowerCase(), n=order.length; for(let s=1;s<=n;s++){ const q=order[(i+s)%n]; if(dn(q).toLowerCase().startsWith(k)){ j=(i+s)%n; break; } } }
+    if(j==null) return; e.preventDefault(); e.stopPropagation();
+    const nx=pathOf(order[j]); if(!nx) return; p.tabIndex=-1; nx.tabIndex=0; nx.focus(); });
   const stops=[0,.25,.5,.75,1].map(k=>rampColor(.12+.88*k));
   $("#legend").innerHTML = t&&!t.qual? `<span>Less</span><span class="ramp" style="background:linear-gradient(90deg,${stops.join(",")})"></span><span>More</span><span class="lg2"><i class="sw"></i>not listed by USGS</span><span class="lg2"><i class="bd">1</i>world rank</span>`
      : `<span class="ramp" style="background:linear-gradient(90deg,${stops.slice(1).reverse().join(",")})"></span><span>Ranked importance (no quantities published)</span>`;
@@ -2443,16 +2464,26 @@ function renderSide(t){
   if(selCountry) h+=countryCard(selCountry);
   else h+=`<p class="src" style="margin-top:12px">Tap a country on the map or in the list to see what it is good at.</p>`;
   s.innerHTML=h;
-  s.querySelectorAll(".rank button").forEach(x=>x.onclick=()=>{ selCountry=x.dataset.c; drawMap(t); renderSide(t); });
+  const choose=(c,sel)=>{ selCountry=c; drawMap(t); renderSide(t); const b=$("#side")&&$("#side").querySelector(`${sel}[data-c="${CSS.escape(c)}"]`); if(b) b.focus(); };
+  s.querySelectorAll(".rank button").forEach(x=>x.onclick=()=>choose(x.dataset.c,".rank button"));
   killChart("rank");
   if(HAS_CHART&&!t.qual&&$("#rankc")){ const c=gcol(DATA.metals[cur].group); const useShare=!!t.world;
     CH.rank=new Chart($("#rankc"),{type:"bar",data:{labels:r.map(x=>dn(x.c)),datasets:[{data:r.map(x=>useShare?Math.round(x.share*1000)/10:x.v),backgroundColor:r.map(x=>x.c===selCountry?cv("--ink"):(mapView==="globe"&&hasGL()?barColor(x):rampColor(.12+.88*Math.sqrt(x.v/(r[0].v||1))))),borderRadius:0,maxBarThickness:20}]},
       options:{...baseOpts(),indexAxis:"y",onClick:(ev,els)=>{ if(els.length){ selCountry=r[els[0].index].c; drawMap(t); renderSide(t);} },
         onHover:(ev,els)=>{ ev.native.target.style.cursor=els.length?"pointer":"default"; },
         scales:{x:{grid:{color:cv("--line")},ticks:{color:cv("--muted"),callback:v=>useShare?v+"%":num(v)},border:{display:false}},y:{grid:{display:false},ticks:{color:cv("--ink"),font:{weight:"600"}},border:{color:cv("--line")}}},
-        plugins:{...baseOpts().plugins,tooltip:{...baseOpts().plugins.tooltip,callbacks:{label:i=>{const x=r[i.dataIndex]; return useShare?`${(x.share*100).toFixed(1)}% of the world (${num(x.v)} ${t.unit})`:`${num(x.v)} ${t.unit}`;}}}}}}); }
+        plugins:{...baseOpts().plugins,tooltip:{...baseOpts().plugins.tooltip,callbacks:{label:i=>{const x=r[i.dataIndex]; return useShare?`${(x.share*100).toFixed(1)}% of the world (${num(x.v)} ${t.unit})`:`${num(x.v)} ${t.unit}`;}}}}},
+      plugins:[{id:"rankkeys",afterLayout:ch=>placeRankKeys(ch)}]});
+    // The canvas cannot take focus, so each bar gets a transparent button laid over its row (pointer input still reaches the chart).
+    const keys=document.createElement("div"); keys.className="rankkeys";
+    keys.innerHTML=r.map(x=>`<button type="button" data-c="${x.c}" aria-pressed="${x.c===selCountry}" aria-label="#${x.rank} ${dn(x.c)}: ${x.share?`${(x.share*100).toFixed(1)}% of the world, `:""}${num(x.v)} ${t.unit}"></button>`).join("");
+    $("#rankc").parentElement.appendChild(keys); placeRankKeys(CH.rank);
+    keys.querySelectorAll("button").forEach(b=>b.onclick=()=>choose(b.dataset.c,".rankkeys button")); }
   s.querySelectorAll(".chip[data-s]").forEach(x=>x.onclick=()=>pick(x.dataset.s,STEPS.indexOf("Where it comes from")));
 }
+function placeRankKeys(ch){ const keys=ch&&ch.canvas.parentElement.querySelector(".rankkeys"), y=ch&&ch.scales.y; if(!keys||!y) return;
+  const n=ch.data.labels.length, band=(y.bottom-y.top)/Math.max(1,n);
+  keys.querySelectorAll("button").forEach((b,i)=>{ b.style.top=(y.getPixelForValue(i)-band/2)+"px"; b.style.height=band+"px"; }); }
 let CIDX=null;
 function buildIndex(){ CIDX={}; for(const [s,m] of Object.entries(DATA.metals)){ if(["Ru","Ir","Os","Y","Tb","Dy","Ho","Er","Tm","Yb","Lu"].includes(s)) continue; for(const k of ["res","mine","proc"]){ const t=(m.supply||{})[k]; if(!t||t.made) continue;
   if(m.group==="ree" && s!=="Nd") continue;
