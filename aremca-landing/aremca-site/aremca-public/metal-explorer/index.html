@@ -849,6 +849,7 @@ html.rm .reveal{opacity:1;transform:none;transition:none}html.rm .scrollcue i{an
 .e{fill:#EDF1F6}.e.v{fill:var(--cc);filter:drop-shadow(0 0 4px var(--cc))}
 .eo{animation:spin linear infinite;pointer-events:none}
 .nuc{cursor:pointer;filter:drop-shadow(0 0 18px rgba(255,255,255,.15))}
+.nuc:focus{outline:none}.nuc:focus-visible{stroke:var(--focus);stroke-width:3}
 .nsym{font-family:Inter,sans-serif;font-weight:800;fill:#fff;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:rgba(0,0,0,.4);stroke-width:2px}
 .hchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .hchips button{min-width:38px;padding:6px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--cc) 45%,transparent);background:rgba(255,255,255,.03);color:#E9EDF3;font:700 13px Inter,sans-serif;cursor:pointer;transition:background .2s,box-shadow .2s}
@@ -1522,11 +1523,11 @@ function renderHistStep(b,q){
       ${ans?`<div class="verdict"><span class="stamp s-${lg[1].toLowerCase()}">${lg[1]==="Debated"?"Still debated":lg[1]==="True"?"Fact":"Myth"}</span><div><p>${lg[2]}</p></div></div>`
            :`<div class="mbtns">${LV.map(v=>`<button type="button" class="btn ghost" data-v="${v}">${v==="True"?"Fact":v==="Myth"?"Myth":"Still debated"}</button>`).join("")}</div>`}</section>`; }
   // timeline
-  let svg=`<svg class="tl" viewBox="-24 0 1048 150" role="img" aria-label="Timeline of ${m.name}">`;
+  let svg=`<svg class="tl" viewBox="-24 0 1048 150" role="group" aria-label="Timeline of ${m.name}"><g aria-hidden="true">`;
   svg+=ERAS.map(([a,c,l],i)=>`<rect x="${yx(a)*W}" y="56" width="${(yx(c)-yx(a))*W}" height="34" class="era e${i}${!open&&st.hover===i?" hl":""}" data-era="${i}"/><text x="${(yx(a)+yx(c))/2*W}" y="78" class="eral">${l}</text>`).join("");
-  svg+=ticks.map(([y,l])=>`<line x1="${yx(y)*W}" x2="${yx(y)*W}" y1="90" y2="99" class="tk"/><text x="${yx(y)*W}" y="116" class="tkl">${l}</text>`).join("")+`<text x="1020" y="142" class="tkl tnote" text-anchor="end">Compressed time scale: each band covers a different length of time</text>`;
+  svg+=ticks.map(([y,l])=>`<line x1="${yx(y)*W}" x2="${yx(y)*W}" y1="90" y2="99" class="tk"/><text x="${yx(y)*W}" y="116" class="tkl">${l}</text>`).join("")+`<text x="1020" y="142" class="tkl tnote" text-anchor="end">Compressed time scale: each band covers a different length of time</text></g>`;
   svg+=H.map((h,i)=>{ const o=st.open.has(i); const x=o?xs[i]:(i/(H.length-1||1))*W*.9+W*.05;
-    return `<g class="ev${i===histSel?" on":""}${o?"":" sealed"}" data-i="${i}" tabindex="0" role="button" aria-label="${o?h[1]+": "+h[2]:"Sealed event "+(i+1)}"><line x1="${x}" x2="${x}" y1="36" y2="${o?56:48}"/><circle cx="${x}" cy="22" r="${i===histSel?18:14}"/><text x="${x}" y="27.5">${o?i+1:"?"}</text></g>`; }).join("");
+    return `<g class="ev${i===histSel?" on":""}${o?"":" sealed"}" data-i="${i}" tabindex="0" role="button" aria-pressed="${i===histSel}" aria-label="${o?h[1]+": "+h[2]:"Sealed event "+(i+1)}"><line x1="${x}" x2="${x}" y1="36" y2="${o?56:48}"/><circle cx="${x}" cy="22" r="${i===histSel?18:14}"/><text x="${x}" y="27.5">${o?i+1:"?"}</text></g>`; }).join("");
   svg+=`</svg>`;
   // event card
   let card;
@@ -2321,8 +2322,9 @@ const TECH=[
 
 let curTech=null, curTP=0, techFilter="All";
 function techSVG(t,withHs,uid){ const p=uid||t.id; let body=(TECH_DEFS+t.svg).replace(/§/g,p+"_");
-  if(withHs) body+=t.parts.map((q,i)=>`<g class="hs${i===curTP?" on":""}" data-i="${i}" tabindex="0" role="button" aria-label="${q.l}"><circle class="ring" cx="${q.x}" cy="${q.y}" r="10"/><circle class="dot" cx="${q.x}" cy="${q.y}" r="10"/><text x="${q.x}" y="${q.y+4}" text-anchor="middle">${i+1}</text></g>`).join("");
-  return `<svg viewBox="0 0 400 260" role="img" aria-label="Illustration: ${t.name}">${body}</svg>`; }
+  if(!withHs) return `<svg viewBox="0 0 400 260" role="img" aria-label="Illustration: ${t.name}">${body}</svg>`;
+  body=`<g aria-hidden="true">${body}</g>`+t.parts.map((q,i)=>`<g class="hs${i===curTP?" on":""}" data-i="${i}" tabindex="0" role="button" aria-pressed="${i===curTP}" aria-label="${q.l}"><circle class="ring" cx="${q.x}" cy="${q.y}" r="10"/><circle class="dot" cx="${q.x}" cy="${q.y}" r="10"/><text x="${q.x}" y="${q.y+4}" text-anchor="middle">${i+1}</text></g>`).join("");
+  return `<svg viewBox="0 0 400 260" role="group" aria-label="Illustration: ${t.name}">${body}</svg>`; }
 function symChips(list){ return `<span class="syms">${list.filter(s=>DATA.metals[s]).map(s=>`<span style="--cc:${col(DATA.metals[s].group)}">${s}</span>`).join("")}</span>`; }
 function renderTechGrid(list){
   $("#tgrid").innerHTML=list.map(t=>`<button type="button" class="tcard" data-id="${t.id}" aria-pressed="${t.id===curTech}">${techSVG(t,false,"g"+t.id)}<span class="tc"><span class="tg">${t.tag}</span><b>${t.name}</b>${symChips(t.metals)}</span></button>`).join("");
@@ -2622,7 +2624,10 @@ function heroAtom(i){ heroI=i; const [s,A]=HERO[i], m=DATA.metals[s], e=m.elem, 
   cap.innerHTML=def; document.getElementById("heroOpen").onclick=()=>pick(s,STEPS.indexOf("History"));
   host.querySelectorAll(".sh").forEach(c=>{ const k=+c.dataset.k; c.addEventListener("pointerenter",()=>{ host.querySelectorAll(".sh").forEach(x=>x.classList.toggle("hot",x===c)); cap.innerHTML=`<b>Shell ${SHELLS[k]}</b> (n = ${k+1}) holds <b>${e.shells[k]}</b> electron${e.shells[k]>1?"s":""}${k===e.shells.length-1?", the outer (valence) shell":""}. Its capacity is 2n² = ${2*(k+1)**2}.`; });
     c.addEventListener("pointerleave",()=>{ c.classList.remove("hot"); cap.innerHTML=def; document.getElementById("heroOpen").onclick=()=>pick(s,STEPS.indexOf("History")); }); });
-  host.querySelector(".nuc").addEventListener("click",()=>pick(s,0));
+  const svg=host.querySelector("svg"), nuc=host.querySelector(".nuc"); svg.setAttribute("role","group");
+  [...svg.children].forEach(c=>{ if(c!==nuc) c.setAttribute("aria-hidden","true"); });
+  nuc.setAttribute("tabindex","0"); nuc.setAttribute("role","button"); nuc.setAttribute("aria-label",`Open ${m.name}`);
+  nuc.addEventListener("click",()=>pick(s,0)); nuc.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pick(s,0); } });
   document.querySelectorAll("#hchips button").forEach((b,j)=>b.setAttribute("aria-selected",j===i)); }
 function buildOrrery(){
   const chips=document.getElementById("hchips"); if(!chips) return;
