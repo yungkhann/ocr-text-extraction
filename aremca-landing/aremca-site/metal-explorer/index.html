@@ -1231,7 +1231,7 @@ html body .groups .ptgrid button.pe:hover{transform:perspective(500px) translate
     <p class="tag">Every element has a story: how it was found, what it can do, where we mine it and what it is worth.</p>
     <div class="stats"><div><b data-n="118">118</b><span>Elements</span></div><div><b data-n="94">94</b><span>Found in nature</span></div></div>
     <a class="btn cta" href="#table">Explore the table</a></div>
-  <div class="hatom"><div class="orrery" id="orrery"></div><div class="hchips" id="hchips" role="tablist" aria-label="Choose an atom"></div><p class="hcap" id="hcap"></p><p class="hnote" id="motionnote" hidden>Animations are paused by your device's reduced-motion setting. <button type="button" class="linkbtn" onclick="setMotion(true)">Play animations</button></p></div></div>
+  <div class="hatom"><div class="orrery" id="orrery"></div><div class="hchips" id="hchips" role="tablist" aria-label="Choose an atom"></div><p class="hcap" id="hcap"></p><p class="hnote" id="motionnote" hidden>Animations are paused by your device's reduced-motion setting. <button type="button" class="linkbtn" onclick="setMotion(true)">Play animations</button></p><button type="button" class="mtoggle" aria-pressed="true"><i aria-hidden="true"></i><span>Motion on</span></button></div></div>
   <a class="scrollcue" href="#highlights" aria-label="Scroll to highlights"><i></i></a></section>
 <div class="wrap a-zone" id="azone"><svg id="aribbon" aria-hidden="true"><defs><linearGradient id="arg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3b452"/><stop offset=".5" stop-color="#c9962c"/><stop offset="1" stop-color="#9c6d14"/></linearGradient></defs><path id="aribbonPath" fill="none" stroke="url(#arg)" stroke-linecap="round"/></svg>
 <section id="highlights" class="reveal"><div class="sechead"><p class="eyebrow">Highlights</p><h2>Elements shaping <em>our future</em></h2></div>
@@ -2576,18 +2576,19 @@ setAsOf(""); renderPicker(); $("#tbtoggle").onclick=()=>{ setTable(!tableOpen); 
 /* ===== deep-space layer ===== */
 (function(){
   // starfield
-  const cv=document.getElementById("stars"); if(!cv) return; const cx=cv.getContext("2d"); let W=0,H=0,dpr=Math.min(2,devicePixelRatio||1), stars=[];
+  const cv=document.getElementById("stars"); if(!cv||getComputedStyle(cv).display==="none") return; const cx=cv.getContext("2d"); let W=0,H=0,dpr=Math.min(2,devicePixelRatio||1), stars=[];
   function size(){ W=innerWidth; H=innerHeight; cv.width=W*dpr; cv.height=H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
     const n=Math.round(W*H/5200); stars=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H*3,r:Math.random()<.92?Math.random()*.9+.2:Math.random()*1.6+.8,d:[.05,.15,.3][Math.floor(Math.random()*3)],t:Math.random()*6.28,s:.4+Math.random()*1.4,c:Math.random()<.15?"#BFD4FF":Math.random()<.08?"#FFD9B0":"#FFFFFF"})); }
-  let last=0, mx=0, my=0, dirty=true;
-  function draw(ts){ requestAnimationFrame(draw); if(document.hidden) return; if(RM&&!dirty) return; if(!RM&&ts-last<33) return; last=ts; dirty=false;
+  let last=0, mx=0, my=0, dirty=true, looping=false;
+  function loop(){ dirty=true; if(!looping){ looping=true; requestAnimationFrame(draw); } }
+  function draw(ts){ if(RM&&!dirty){ looping=false; return; } requestAnimationFrame(draw); if(document.hidden) return; if(!RM&&ts-last<33) return; last=ts; dirty=false;
     cx.clearRect(0,0,W,H); const sy=scrollY;
     for(const s of stars){ const y=((s.y-sy*s.d)%(H*3)+H*3)%(H*3); if(y>H) continue; const x=s.x+(RM?0:mx*s.d*30);
       const a=RM?.7:.45+.55*Math.abs(Math.sin(s.t+ts/1000*s.s)); cx.globalAlpha=a; cx.fillStyle=s.c; cx.beginPath(); cx.arc(x,y,s.r,0,6.283); cx.fill(); }
     cx.globalAlpha=1; }
-  size(); addEventListener("resize",()=>{size();dirty=true;}); addEventListener("scroll",()=>{dirty=true;},{passive:true}); addEventListener("motionchange",()=>{dirty=true;});
+  size(); addEventListener("resize",()=>{size();loop();}); addEventListener("scroll",loop,{passive:true}); addEventListener("motionchange",loop);
   addEventListener("pointermove",e=>{ mx=e.clientX/innerWidth-.5; my=e.clientY/innerHeight-.5; },{passive:true});
-  requestAnimationFrame(draw);
+  loop();
 })();
 const FAMS=["alk","ae","tm","ptm","mtd","nm","hal","ng","lan","act"];
 function famOf(s){ const e=PT.find(x=>x.s===(s==="NdPr"?"Nd":s)); return e?ckey(e.cat):"tm"; }
@@ -2609,22 +2610,21 @@ function shellAtom(sym,o){ // Bohr shell diagram with real electron counts
   return g+`</svg>`;
 }
 const HERO=[["H",1],["He",4],["C",12],["O",16],["Si",28],["Fe",56],["Cu",63],["Ag",107],["Au",197],["U",238]];
-let heroI=6, heroAuto=true;
+let heroI=6;
 function heroAtom(i){ heroI=i; const [s,A]=HERO[i], m=DATA.metals[s], e=m.elem, host=document.getElementById("orrery");
   host.innerHTML=shellAtom(s,{size:520,A,nuc0:16,nucK:5,pad:16,gap0:26,er:4.2,labels:true,sym:true,id:"ha",speed:9});
   host.classList.remove("swap"); void host.offsetWidth; if(!RM) host.classList.add("swap");
   const cap=document.getElementById("hcap"), def=`<button type="button" class="linkbtn" id="heroOpen">Open ${m.name.toLowerCase()} history</button>`;
   cap.innerHTML=def; document.getElementById("heroOpen").onclick=()=>pick(s,STEPS.indexOf("History"));
-  host.querySelectorAll(".sh").forEach(c=>{ const k=+c.dataset.k; c.addEventListener("pointerenter",()=>{ heroAuto=false; host.querySelectorAll(".sh").forEach(x=>x.classList.toggle("hot",x===c)); cap.innerHTML=`<b>Shell ${SHELLS[k]}</b> (n = ${k+1}) holds <b>${e.shells[k]}</b> electron${e.shells[k]>1?"s":""}${k===e.shells.length-1?", the outer (valence) shell":""}. Its capacity is 2n² = ${2*(k+1)**2}.`; });
+  host.querySelectorAll(".sh").forEach(c=>{ const k=+c.dataset.k; c.addEventListener("pointerenter",()=>{ host.querySelectorAll(".sh").forEach(x=>x.classList.toggle("hot",x===c)); cap.innerHTML=`<b>Shell ${SHELLS[k]}</b> (n = ${k+1}) holds <b>${e.shells[k]}</b> electron${e.shells[k]>1?"s":""}${k===e.shells.length-1?", the outer (valence) shell":""}. Its capacity is 2n² = ${2*(k+1)**2}.`; });
     c.addEventListener("pointerleave",()=>{ c.classList.remove("hot"); cap.innerHTML=def; document.getElementById("heroOpen").onclick=()=>pick(s,STEPS.indexOf("History")); }); });
   host.querySelector(".nuc").addEventListener("click",()=>pick(s,0));
   document.querySelectorAll("#hchips button").forEach((b,j)=>b.setAttribute("aria-selected",j===i)); }
 function buildOrrery(){
   const chips=document.getElementById("hchips"); if(!chips) return;
   chips.innerHTML=HERO.map(([s],i)=>`<button type="button" role="tab" style="--cc:${elemColor(s)}">${s}</button>`).join("");
-  chips.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{ heroAuto=false; heroAtom(i); });
+  chips.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>heroAtom(i));
   heroAtom(heroI);
-  setInterval(()=>{ if(heroAuto&&!RM&&!document.hidden) heroAtom((heroI+1)%HERO.length); },5200);
   const hero=document.querySelector(".hero"), host=document.getElementById("orrery");
   hero.addEventListener("pointermove",e=>{ if(RM) return; const r=hero.getBoundingClientRect(); const px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5; host.style.transform=`perspective(900px) rotateY(${px*12}deg) rotateX(${-py*12}deg)`; });
   hero.addEventListener("pointerleave",()=>{ host.style.transform=""; });

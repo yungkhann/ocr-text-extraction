@@ -54,6 +54,8 @@ The explorer uses the AREMCA site's design: white page, gold accents (#c9962c / 
 - Prices: USGS Mineral Commodity Summaries annual averages, 2016 to 2025, converted to US$/kg. "Live price" buttons link out to Shanghai Metals Market (metal.com).
 - Responsive from 360 px phones to wide desktops.
 - Motion follows the device's `prefers-reduced-motion` setting: with it on, the loader, reveals, orbits, 3D crystals,
-  globe rotation and chart animations are skipped. A visitor can override it with the "Play animations" link in the
-  hero; that choice is stored in `localStorage` under `me-motion`.
+  globe rotation and chart animations are skipped. The "Motion on/off" switch under the hero atom pauses or resumes
+  the looping animations for any visitor, and the "Play animations" link overrides the device setting. The choice is
+  stored in `localStorage` under `me-motion`. Nothing advances on its own: the hero atom changes only when a visitor
+  picks one.
 - File size is about 850 KB, mostly embedded data and map shapes. Enable gzip or brotli on the server; it compresses to roughly 200 KB.
