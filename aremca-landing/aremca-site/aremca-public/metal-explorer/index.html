@@ -1247,7 +1247,7 @@ html body .groups .ptgrid button.pe:hover{transform:perspective(500px) translate
 </section>
 
 <div id="sentinel" aria-hidden="true"></div>
-<div id="mini" class="mini" aria-hidden="true"></div>
+<div id="mini" class="mini" aria-hidden="true" inert></div>
 <section class="explore" id="explore" aria-live="polite" hidden>
   <div class="ehead">
     <div class="ename" id="ename"></div>
@@ -1473,7 +1473,11 @@ document.addEventListener("keydown",e=>{
   if(e.key==="ArrowRight"){ const j=nextAvail(step,1); if(j>=0){ step=j; renderHead(); renderStep(); goStory(); } }
   if(e.key==="ArrowLeft"){ const j=nextAvail(step,-1); if(j>=0){ step=j; renderHead(); renderStep(); goStory(); } }
 });
-new IntersectionObserver(([en])=>{ const mb=$("#mini"); if(!mb) return; const show=!!cur&&!en.isIntersecting&&en.boundingClientRect.top<0; mb.classList.toggle("show",show); mb.setAttribute("aria-hidden",!show); },{threshold:0}).observe(document.querySelector("#explore .ehead"));
+// The mini bar slides offscreen when the step header is visible; inert keeps its buttons out of the tab order then.
+new IntersectionObserver(([en])=>{ const mb=$("#mini"); if(!mb) return; const show=!!cur&&!en.isIntersecting&&en.boundingClientRect.top<0;
+  const had=!show&&mb.contains(document.activeElement), i=had?document.activeElement.dataset.i:null;
+  mb.classList.toggle("show",show); mb.setAttribute("aria-hidden",!show); mb.inert=!show;
+  if(had){ const t=(i!=null&&$(`#steps button:nth-child(${+i+1})`))||$("#steps [aria-current=step]"); if(t) t.focus({preventScroll:true}); } },{threshold:0}).observe(document.querySelector("#explore .ehead"));
 function miniH(){ const mb=$("#mini"); return mb&&mb.classList.contains("show")?mb.offsetHeight:0; }
 function goStory(toHead){ const t=toHead?$("#explore"):$("#body"); if(!t) return; const r=t.getBoundingClientRect(); const off=toHead?8:(56+8);
   const y=r.top+scrollY-off; if(r.top<off||r.top>innerHeight*.55) window.scrollTo({top:Math.max(0,y),behavior:RM?"auto":"smooth"}); }
