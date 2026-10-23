@@ -1200,6 +1200,8 @@ html body footer#srcfoot .srcbox summary:hover{color:var(--a-ink)!important;bord
 html body footer#srcfoot .srcbox.foot>p{border-left-color:rgba(0,0,0,.12)}
 html body footer#srcfoot .srcbox p>b:first-child{color:var(--a-head)!important}
 svg.map path.ctry:focus{outline:none}
+#ename h2[tabindex="-1"]:focus,#body [tabindex="-1"]:focus{outline:none}
+#ename h2[tabindex="-1"]:focus-visible,#body [tabindex="-1"]:focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:2px}
 svg.map path.ctry:focus-visible{stroke:var(--focus)!important;stroke-width:2.6!important}
 .rank li button:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:2px}
 .rankkeys{position:absolute;inset:0;pointer-events:none}
@@ -1345,7 +1347,7 @@ function renderPicker(){
   grid.addEventListener("pointerleave",()=>{ ptHover=null; ptShow(cur||null); });
   const leg=document.createElement("div"); leg.className="ptleg";
   leg.innerHTML=`<div class="plhead"><span>Element families</span>${ptCat?`<button type="button" class="plclear">Show all</button>`:`<small>Click a family to highlight it</small>`}</div><div class="plgrid">`+CATS.map(([c,k])=>`<button type="button" class="k-${k}" data-k="${k}" aria-pressed="${ptCat===k}"><i></i>${CATNAME[c]||c}</button>`).join("")+`</div>`;
-  const clr=leg.querySelector(".plclear"); if(clr) clr.onclick=()=>{ ptCat=null; renderPicker(); };
+  const clr=leg.querySelector(".plclear"); if(clr) clr.onclick=()=>{ ptCat=null; renderPicker(); wantFocus("#groups .ptleg button[data-k]"); };
   leg.querySelectorAll("button[data-k]").forEach(b=>{ b.onclick=()=>{ ptCat=ptCat===b.dataset.k?null:b.dataset.k; renderPicker(); };
     b.onmouseenter=()=>{ grid.dataset.cat=b.dataset.k; }; b.onmouseleave=()=>{ if(ptCat) grid.dataset.cat=ptCat; else delete grid.dataset.cat; }; });
   const wrap=document.createElement("div"); wrap.className="ptscroll"; wrap.appendChild(grid);
@@ -1353,7 +1355,7 @@ function renderPicker(){
   if(cur&&!ptHover) ptShow(cur);
 }
 
-function pick(s,st,keepScroll){ cur=s; step=st??0; selCountry=null; curTech=null; powerSel=0; histSel=0; mode=(DATA.metals[s].supply||{}).res?"res":((DATA.metals[s].supply||{}).mine?"mine":"proc"); if(!avail(step,s)) step=0; $("#intro").hidden=true; const first=$("#explore").hidden; $("#explore").hidden=false; if(first&&!RM){ $("#explore").classList.add("enter"); } renderPicker(); lastStep=step; renderHead(); renderStep(); setTable(first?false:tableOpen); if(!keepScroll) goStory(true); }
+function pick(s,st,keepScroll){ cur=s; step=st??0; selCountry=null; curTech=null; powerSel=0; histSel=0; mode=(DATA.metals[s].supply||{}).res?"res":((DATA.metals[s].supply||{}).mine?"mine":"proc"); if(!avail(step,s)) step=0; $("#intro").hidden=true; const first=$("#explore").hidden; $("#explore").hidden=false; if(first&&!RM){ $("#explore").classList.add("enter"); } renderPicker(); lastStep=step; renderHead(); renderStep(); setTable(first?false:tableOpen); if(!keepScroll) goStory(true); wantFocus("#ename h2"); }
 
 function renderHead(){
   const m=DATA.metals[cur], e=m.elem; $("#explore").style.setProperty("--c",col(m.group));
@@ -1366,7 +1368,7 @@ function renderHead(){
     ${v?(()=>{ const hh=p.hist, yy=hh?hh.years.filter((_,i)=>hh.usdkg[i]!=null):p.years, sv=hh?hh.usdkg.filter(x=>x!=null):v; return `<div class="dspark"><dt>Price ${yy[0]} to ${yy[yy.length-1]}</dt><dd><svg viewBox="0 0 90 26" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,26 ${spark(sv,90,26)} 90,26"/><polyline points="${spark(sv,90,26)}"/></svg></dd></div>`; })():""}</dl></div>`;
   const st=$("#steps"); st.innerHTML="";
   STEPS.forEach((l,i)=>{ const b=document.createElement("button"); b.type="button"; const ok=avail(i); b.className="step"+(i<step?" done":"")+(ok?"":" na"); if(!ok){ b.disabled=true; b.title="No data for this element"; }
-    if(i===step) b.setAttribute("aria-current","step"); b.innerHTML=`${tabIcon(l)}<span class="tl">${l}</span>`; b.onclick=()=>{ if(!ok) return; step=i;renderHead();renderStep();goStory();}; st.appendChild(b); });
+    if(i===step) b.setAttribute("aria-current","step"); b.innerHTML=`${tabIcon(l)}<span class="tl">${l}</span>`; b.onclick=()=>{ if(ok) goStep(i); }; st.appendChild(b); });
   afterHead(); buildMini();
 }
 
@@ -1392,7 +1394,7 @@ function tidyNotes(){
   items.forEach(x=>{ x.classList.remove("lead"); x.classList.add("src"); x.removeAttribute("style"); w.appendChild(x); });
   d.appendChild(w); const more=b.querySelector(":scope > .more"); more?b.insertBefore(d,more):b.appendChild(d);
 }
-function wireMore(){ tidyNotes(); const n=$("#nextStep"); if(!n) return; const j=nextAvail(step,1); if(j<0){ n.remove(); return; } n.textContent=NEXTLAB[STEPS[j]]||STEPS[j]; n.onclick=()=>{step=j;renderHead();renderStep();goStory();}; }
+function wireMore(){ tidyNotes(); const n=$("#nextStep"); if(!n) return; const j=nextAvail(step,1); if(j<0){ n.remove(); return; } n.textContent=NEXTLAB[STEPS[j]]||STEPS[j]; n.onclick=()=>goStep(j); }
 
 function renderStep(){
   ["price","cmp","donut","rank","scat"].forEach(killChart);
@@ -1436,6 +1438,36 @@ function setMotion(on,save=true){ RM=!on; if(save){ try{localStorage.setItem("me
   applyMotion(); window.dispatchEvent(new Event("motionchange")); }
 applyMotion();
 RMQ.addEventListener("change",()=>{ if(!savedMotion()) setMotion(!RMQ.matches,false); });
+
+/* ---------- focus continuity ----------
+   Most selections rebuild their controls with innerHTML, which drops keyboard focus to <body>.
+   After each click, key press or change, focus goes back to the same control (matched by id, data-* or position),
+   unless the handler asked for a destination with wantFocus() because the selection opened new content. */
+let pendingFocus=null, focusAfter=null;
+function focusKey(el){ if(!el||el===document.body||!el.closest) return null;
+  if(el.id) return {sel:"#"+CSS.escape(el.id),i:0};
+  const scope=el.parentElement&&el.parentElement.closest("[id]"), pre=scope?"#"+CSS.escape(scope.id)+" ":"", sc=scope?"#"+scope.id:null;
+  const tag=el.tagName.toLowerCase(), cls=el.classList&&el.classList[0]?"."+CSS.escape(el.classList[0]):"";
+  const a=[...el.attributes].find(x=>x.name.startsWith("data-"));
+  if(a) return {sel:`${pre}${tag}${cls}[${a.name}="${CSS.escape(a.value)}"]`,i:0,sc};
+  if(!scope) return null; const sel=pre+tag+cls; return {sel,i:[...document.querySelectorAll(sel)].indexOf(el),sc}; }
+function canFocus(el){ return !!el&&el.isConnected&&!el.disabled&&!el.closest("[inert],[hidden]")&&el.getClientRects().length>0; }
+function focusEl(el){ if(!el) return false; if(el.tabIndex<0&&!el.hasAttribute("tabindex")) el.setAttribute("tabindex","-1"); el.focus({preventScroll:true}); return document.activeElement===el; }
+function wantFocus(sel){ if(pendingFocus!==null) focusAfter=sel; }
+function resolveWant(sel){ if(sel==="#body") return $("#body h3.q")||$("#body :is(h2,h3,h4)")||$("#body"); return $(sel); }
+function settleFocus(){ const key=pendingFocus||null, want=focusAfter; pendingFocus=null; focusAfter=null;
+  if(want&&focusEl(resolveWant(want))) return;
+  const a=document.activeElement; if(!key||(a&&a!==document.body&&a.isConnected)) return;
+  let el=document.querySelectorAll(key.sel)[key.i];
+  if(el&&el.disabled) el=el.parentElement&&el.parentElement.querySelector("button:not([disabled])");
+  if(!canFocus(el)&&key.sc){ // the control is gone: stay in the same place on the page
+    const box=document.getElementById(key.sc.slice(1)); el=key.sc==="#body"?resolveWant("#body"):box&&[...box.querySelectorAll('button:not([disabled]),a[href],[tabindex="0"],input')].find(canFocus); }
+  if(canFocus(el)) focusEl(el); }
+["click","keydown","change"].forEach(type=>{
+  document.addEventListener(type,e=>{ const t=type==="click"?e.target.closest&&e.target.closest('button,a[href],summary,input,select,[tabindex]'):document.activeElement; pendingFocus=focusKey(t)||false; focusAfter=null; },true);
+  window.addEventListener(type,settleFocus); });
+function goStep(j){ const a=document.activeElement, from=a&&a.closest?a.closest("#steps")?"#steps":a.closest("#mini")?"#mini":null:null;
+  step=j; renderHead(); renderStep(); goStory(false,from?$("#steps"):null); wantFocus(from?`${from} [aria-current="step"]`:"#body"); }
 let lastStep=0, lastMetal=null, tableOpen=true;
 function staggerIn(root){
   if(RM) return;
@@ -1477,8 +1509,8 @@ document.addEventListener("pointerdown",e=>{
 document.addEventListener("keydown",e=>{
   if(!cur||e.altKey||e.ctrlKey||e.metaKey) return; const tag=(e.target.tagName||"").toLowerCase(); if(["input","textarea","select"].includes(tag)) return;
   if(e.target.closest&&e.target.closest("svg.tl,svg.map")) return;
-  if(e.key==="ArrowRight"){ const j=nextAvail(step,1); if(j>=0){ step=j; renderHead(); renderStep(); goStory(); } }
-  if(e.key==="ArrowLeft"){ const j=nextAvail(step,-1); if(j>=0){ step=j; renderHead(); renderStep(); goStory(); } }
+  if(e.key==="ArrowRight"){ const j=nextAvail(step,1); if(j>=0) goStep(j); }
+  if(e.key==="ArrowLeft"){ const j=nextAvail(step,-1); if(j>=0) goStep(j); }
 });
 // The mini bar slides offscreen when the step header is visible; inert keeps its buttons out of the tab order then.
 new IntersectionObserver(([en])=>{ const mb=$("#mini"); if(!mb) return; const show=!!cur&&!en.isIntersecting&&en.boundingClientRect.top<0;
@@ -1486,14 +1518,17 @@ new IntersectionObserver(([en])=>{ const mb=$("#mini"); if(!mb) return; const sh
   mb.classList.toggle("show",show); mb.setAttribute("aria-hidden",!show); mb.inert=!show;
   if(had){ const t=(i!=null&&$(`#steps button:nth-child(${+i+1})`))||$("#steps [aria-current=step]"); if(t) t.focus({preventScroll:true}); } },{threshold:0}).observe(document.querySelector("#explore .ehead"));
 function miniH(){ const mb=$("#mini"); return mb&&mb.classList.contains("show")?mb.offsetHeight:0; }
-function goStory(toHead){ const t=toHead?$("#explore"):$("#body"); if(!t) return; const r=t.getBoundingClientRect(); const off=toHead?8:(56+8);
-  const y=r.top+scrollY-off; if(r.top<off||r.top>innerHeight*.55) window.scrollTo({top:Math.max(0,y),behavior:RM?"auto":"smooth"}); }
+// Scroll offsets clear the sticky top bar so the heading or tab that receives focus is never hidden under it.
+function goStory(toHead,keep){ const t=toHead?$("#explore"):$("#body"); if(!t) return; const r=t.getBoundingClientRect();
+  const nav=$(".topnav"), nh=nav&&getComputedStyle(nav).position!=="static"?nav.offsetHeight:0, off=toHead?nh+8:Math.max(56,nh)+8;
+  let y=r.top+scrollY-off; if(keep) y=Math.min(y,keep.getBoundingClientRect().top+scrollY-nh-8);
+  if(r.top<off||r.top>innerHeight*.55) window.scrollTo({top:Math.max(0,y),behavior:RM?"auto":"smooth"}); }
 function buildMini(){ const mb=$("#mini"); if(!mb||!cur) return; const m=DATA.metals[cur]; mb.style.setProperty("--c",col(m.group));
   const pv=nextAvail(step,-1), nx=nextAvail(step,1);
   mb.innerHTML=`<div class="miniin"><button type="button" class="msym" title="Back to top of ${m.name}">${cur}</button><span class="mname">${m.name}</span>
    <nav class="msteps">${STEPS.map((l,i)=>`<button type="button" data-i="${i}" ${avail(i)?"":"disabled"} ${i===step?'aria-current="step"':""}>${tabIcon(l)}${l}</button>`).join("")}</nav>
    <span class="mnav"><button type="button" class="mprev" ${pv<0?"disabled":""} aria-label="Previous step">‹</button><button type="button" class="mnext" ${nx<0?"disabled":""} aria-label="Next step">›</button></span></div><i class="mprog" style="width:${(step+1)/STEPS.length*100}%"></i>`;
-  const go=i=>{ step=i; renderHead(); renderStep(); goStory(); };
+  const go=i=>goStep(i);
   mb.querySelectorAll(".msteps button").forEach(b=>b.onclick=()=>go(+b.dataset.i));
   mb.querySelector(".mprev").onclick=()=>{ if(pv>=0) go(pv); }; mb.querySelector(".mnext").onclick=()=>{ if(nx>=0) go(nx); };
   mb.querySelector(".msym").onclick=()=>goStory(true);
@@ -1553,10 +1588,10 @@ function renderHistStep(b,q){
     +moreBar("Look inside its atom","");
   const again=(fx)=>{ renderHistStep(b,q); wireMore(); if(!RM&&fx) b.querySelectorAll(fx).forEach(c=>c.classList.add("fxin")); };
   const go=i=>{ histSel=i; again(".hcard"); };
-  b.querySelectorAll(".ev").forEach(g=>{ g.addEventListener("click",()=>go(+g.dataset.i)); g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();go(+g.dataset.i);} if(e.key==="ArrowRight"&&histSel<H.length-1) go(histSel+1); if(e.key==="ArrowLeft"&&histSel>0) go(histSel-1); }); });
+  b.querySelectorAll(".ev").forEach(g=>{ g.addEventListener("click",()=>go(+g.dataset.i)); g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();go(+g.dataset.i);} if(e.key==="ArrowRight"&&histSel<H.length-1){ go(histSel+1); wantFocus(`#body svg.tl .ev[data-i="${histSel}"]`); } if(e.key==="ArrowLeft"&&histSel>0){ go(histSel-1); wantFocus(`#body svg.tl .ev[data-i="${histSel}"]`); } }); });
   b.querySelectorAll(".hlist li").forEach(li=>li.onclick=()=>go(+li.dataset.i));
   b.querySelectorAll(".mbtns button").forEach(x=>x.onclick=()=>{ st.legend=x.dataset.v; again(".verdict"); });
-  const unseal=g=>{ st.guess[histSel]=g; if(g===eraOf(ev[0])) st.right++; st.open.add(histSel); again(".hcard");
+  const unseal=g=>{ st.guess[histSel]=g; if(g===eraOf(ev[0])) st.right++; st.open.add(histSel); again(".hcard"); wantFocus("#body .hcard h4");
     const y=$("#hyear"); if(y&&!RM&&Math.abs(ev[0])>=100){ const target=ev[0], lab=ev[1], t0=performance.now(), from=2026;
       const tick=now=>{ const k=Math.min(1,(now-t0)/900), e=1-Math.pow(1-k,3), v=Math.round(from+(target-from)*e); y.textContent=v<0?Math.abs(v)+" BCE":String(v); if(k<1) requestAnimationFrame(tick); else y.textContent=lab; };
       requestAnimationFrame(tick); }
@@ -1900,7 +1935,7 @@ function renderUseStep(b,q){
     segs.forEach((x,i)=>{ x.onclick=()=>sel(i); x.onmouseenter=()=>sel(i); });
     w.querySelectorAll("i").forEach(c=>c.addEventListener("click",()=>sel(+c.dataset.i)));
     sel(0); }
-  b.querySelectorAll(".futrow button").forEach(x=>x.onclick=()=>{ curTech=x.dataset.t; const t=TECH.find(z=>z.id===curTech); curTP=Math.max(0,t.parts.findIndex(pt=>pt.m.some(y=>y[0]===cur))); step=STEPS.indexOf("Future tech"); renderHead(); renderStep(); goStory(); });
+  b.querySelectorAll(".futrow button").forEach(x=>x.onclick=()=>{ curTech=x.dataset.t; const t=TECH.find(z=>z.id===curTech); curTP=Math.max(0,t.parts.findIndex(pt=>pt.m.some(y=>y[0]===cur))); goStep(STEPS.indexOf("Future tech")); });
   b.querySelectorAll(".flip button").forEach(x=>x.onclick=()=>{ const u=m.uses[+x.dataset.i]; x.innerHTML=`<b>${u[0]}</b><span>${u[1]}</span>`; });
 }
 

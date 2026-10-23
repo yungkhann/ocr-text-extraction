@@ -58,4 +58,8 @@ The explorer uses the AREMCA site's design: white page, gold accents (#c9962c / 
   the looping animations for any visitor, and the "Play animations" link overrides the device setting. The choice is
   stored in `localStorage` under `me-motion`. Nothing advances on its own: the hero atom changes only when a visitor
   picks one.
+- Keyboard focus: most controls are re-rendered with `innerHTML`, so the "focus continuity" block in the script puts
+  focus back on the same control after every click, key press or change. When you add a handler, change steps with
+  `goStep(j)`, and call `wantFocus(selector)` when a selection opens new content, so focus lands on that content's
+  heading. The supply map is a single tab stop: the arrow keys move between countries and Enter selects.
 - File size is about 850 KB, mostly embedded data and map shapes. Enable gzip or brotli on the server; it compresses to roughly 200 KB.
