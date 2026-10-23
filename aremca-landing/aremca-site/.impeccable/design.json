@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-23T17:45:00Z",
+  "title": "Design System: AREMCA",
+  "extensions": {
+    "colorMeta": {
+      "gold": { "role": "primary", "displayName": "Assay Gold", "canonical": "#c9962c" },
+      "gold-deep": { "role": "primary", "displayName": "Deep Gold", "canonical": "#a97a1d" },
+      "gold-nav": { "role": "primary", "displayName": "Nav Gold", "canonical": "#ba8b2a" },
+      "gold-light": { "role": "primary", "displayName": "Lamp Gold", "canonical": "#e3b452" },
+      "accent-red": { "role": "secondary", "displayName": "Signal Red", "canonical": "#fc5f45" },
+      "accent-teal": { "role": "secondary", "displayName": "Survey Teal", "canonical": "#38c695" },
+      "accent-violet": { "role": "secondary", "displayName": "Spectral Violet", "canonical": "#b27cf5" },
+      "accent-amber": { "role": "secondary", "displayName": "Amber Ore", "canonical": "#f2a93b" },
+      "ink": { "role": "neutral", "displayName": "Ledger Ink", "canonical": "#1d1d1f" },
+      "stone": { "role": "neutral", "displayName": "Stone", "canonical": "#f3f2ee" },
+      "night": { "role": "neutral", "displayName": "Night", "canonical": "#121214" },
+      "space": { "role": "neutral", "displayName": "Deep Space", "canonical": "#02040a" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headlines only (Cormorant SC)." },
+      "headline": { "displayName": "Headline", "purpose": "Section statements with one italic gold phrase (Libre Baskerville)." },
+      "label": { "displayName": "Eyebrow", "purpose": "Uppercase section labels with a leading dot." }
+    },
+    "shadows": [
+      { "name": "paper-lift", "value": "0 0 25px rgba(0,0,0,.05)", "purpose": "Cards and person tiles at rest." },
+      { "name": "hover-lift", "value": "0 24px 50px -24px rgba(0,0,0,.25)", "purpose": "Cards on hover." }
+    ],
+    "motion": [
+      { "name": "ease-house", "value": "cubic-bezier(.22,1,.36,1)", "purpose": "Reveals, header, button dot; all motion on the company page." },
+      { "name": "ease-explorer", "value": "cubic-bezier(.2,.7,.2,1)", "purpose": "Explorer step and stagger transitions." }
+    ],
+    "breakpoints": [
+      { "name": "phone", "value": "560px" },
+      { "name": "nav-collapse", "value": "860px" },
+      { "name": "tablet", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Gold Button",
+      "kind": "button",
+      "refersTo": "button-gold",
+      "description": "Primary action pill with a leading dot.",
+      "html": "<a class=\"ds-btn-gold\" href=\"#\">Active licences</a>",
+      "css": ".ds-btn-gold{display:inline-flex;align-items:center;gap:10px;font-family:Poppins,Arial,sans-serif;font-weight:500;font-size:14px;letter-spacing:.06em;text-transform:uppercase;height:50px;padding:0 30px;border-radius:30px;text-decoration:none;color:#fff;background:#c9962c;transition:transform .4s cubic-bezier(.22,1,.36,1)} .ds-btn-gold::before{content:\"\";width:7px;height:7px;border-radius:50%;background:currentColor;transition:transform .4s cubic-bezier(.22,1,.36,1)} .ds-btn-gold:hover{transform:translateY(-2px)} .ds-btn-gold:hover::before{transform:scale(1.6)} .ds-btn-gold:focus-visible{outline:2px solid #c9962c;outline-offset:3px}"
+    },
+    {
+      "name": "Dark Button",
+      "kind": "button",
+      "refersTo": "button-dark",
+      "description": "Secondary action pill.",
+      "html": "<a class=\"ds-btn-dark\" href=\"#\">Our platform</a>",
+      "css": ".ds-btn-dark{display:inline-flex;align-items:center;gap:10px;font-family:Poppins,Arial,sans-serif;font-weight:500;font-size:14px;letter-spacing:.06em;text-transform:uppercase;height:50px;padding:0 30px;border-radius:30px;text-decoration:none;color:#fff;background:#2d2e2d} .ds-btn-dark::before{content:\"\";width:7px;height:7px;border-radius:50%;background:currentColor} .ds-btn-dark:hover{transform:translateY(-2px)} .ds-btn-dark:focus-visible{outline:2px solid #c9962c;outline-offset:3px}"
+    },
+    {
+      "name": "Eyebrow",
+      "kind": "custom",
+      "description": "Uppercase section label with a leading dot.",
+      "html": "<div class=\"ds-eyebrow\">Our services</div>",
+      "css": ".ds-eyebrow{font-family:Poppins,Arial,sans-serif;font-weight:500;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#a97a1d;display:flex;align-items:center;gap:10px} .ds-eyebrow::before{content:\"\";width:8px;height:8px;border-radius:50%;background:currentColor}"
+    },
+    {
+      "name": "Base-rule Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "White card with a soft shadow and a 3px accent rule along the bottom.",
+      "html": "<div class=\"ds-card\" style=\"--c:#38c695\"><h5>Data-Driven Targeting</h5><p>AI reads ~50M archive pages in under 1% of manual time.</p></div>",
+      "css": ".ds-card{background:#fff;border-radius:16px;box-shadow:0 0 25px rgba(0,0,0,.05);border-bottom:3px solid var(--c);padding:34px 28px 30px;font-family:Poppins,Arial,sans-serif;color:#5f5f5f;max-width:280px;transition:box-shadow .5s} .ds-card:hover{box-shadow:0 24px 50px -24px rgba(0,0,0,.25)} .ds-card h5{font-weight:500;font-size:20px;line-height:1.45;color:#313131;margin:0 0 8px} .ds-card p{margin:0;font-size:14.5px;line-height:1.75}"
+    },
+    {
+      "name": "Nav Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Gold header link with a growing underline.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">About us</a><a href=\"#\">Licences</a><a href=\"#\">Metal Explorer</a></nav>",
+      "css": ".ds-nav{display:flex;gap:26px;font-family:Poppins,Arial,sans-serif} .ds-nav a{text-decoration:none;color:#ba8b2a;font-weight:500;font-size:14.5px;position:relative} .ds-nav a::after{content:\"\";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.22,1,.36,1)} .ds-nav a:hover::after{transform:scaleX(1);transform-origin:left} .ds-nav a:focus-visible{outline:2px solid #c9962c;outline-offset:3px}"
+    },
+    {
+      "name": "Explorer Step Tab",
+      "kind": "chip",
+      "refersTo": "explorer-step-current",
+      "description": "Learning-trail step on the dark stage; current step is a gold chip.",
+      "html": "<div class=\"ds-steps\"><button class=\"ds-step\" aria-current=\"step\">Meet it</button><button class=\"ds-step\">History</button><button class=\"ds-step\">Price story</button></div>",
+      "css": ".ds-steps{display:flex;gap:4px;background:#121214;padding:8px;border-radius:12px} .ds-step{font-family:Poppins,Arial,sans-serif;font-size:13.5px;font-weight:500;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:#AEB8C6;cursor:pointer} .ds-step[aria-current]{background:#c9962c;color:#fff} .ds-step:focus-visible{outline:2px solid #FFD36B;outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Lamplit Ledger",
+    "overview": "AREMCA reads like a well-bound investor document that has learnt to move. The pages are white and stone-grey paper. Large serif headlines carry one italic gold phrase, and small uppercase gold labels mark each section. Cards are white with soft shadows and a thin coloured rule along the bottom. Interactive and data-heavy moments sit on dark rounded \"stages\", like exhibits under a lamp: the licence globe, the Explorer's hero, its periodic table and its element viewer. A gold ribbon drawn by scrolling ties sections together.",
+    "keyCharacteristics": [
+      "Paper and stone surfaces, with dark stages reserved for interactive or data content.",
+      "Serif headlines with one italic gold phrase. Poppins does all the UI and body work.",
+      "Four accent colours (red, teal, violet, amber). They mark categories as base rules and icons, never as large fills.",
+      "Gold pill buttons with a small leading dot.",
+      "Motion is staged: loader, rise-in reveals and the scroll ribbon. All of it must stand down for reduced motion."
+    ],
+    "rules": [
+      { "name": "The One Gold Phrase Rule", "body": "Each headline puts at most one phrase in italic Deep Gold (or Lamp Gold on dark). The gold marks the point of the sentence.", "section": "colors" },
+      { "name": "The Accents-Are-Rules Rule", "body": "Red, teal, violet and amber appear as 3–4 px base rules, icons and small labels. They never fill large surfaces.", "section": "colors" },
+      { "name": "The Serif States, Sans Works Rule", "body": "Serifs are for statements and names. Poppins is for anything you read in order to act: buttons, labels, data and body copy.", "section": "typography" },
+      { "name": "The Lamp-Not-Shadow Rule", "body": "Dark stages get light from inner radial glows, not from outer shadows.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep company copy and data exactly as sourced from the pitch deck and USGS. Change design, not facts.",
+      "Do use Deep Gold (#a97a1d), not Assay Gold, for small gold text on paper. Assay Gold is for fills, rules and large type.",
+      "Do keep source and attribution notes visible wherever data is shown.",
+      "Do gate every looping or auto-advancing animation behind reduced motion, and give it a pause control.",
+      "Do reuse the base-rule card, the gold pill and the eyebrow before inventing new patterns."
+    ],
+    "donts": [
+      "Don't use red, teal, violet or amber as text on white at body sizes. They fail WCAG contrast (2.0–3.1:1).",
+      "Don't put white text on Assay Gold below large-text size. It measures 2.66:1.",
+      "Don't add new Explorer-only colour or font layers. The Explorer currently stacks about 15 theme layers with about 221 !important rules, and it asks for Inter, which is never loaded. Fold new work into the AREMCA tokens above.",
+      "Don't hide content with display:none!important overrides. Remove the content or design it in."
+    ]
+  }
+}
