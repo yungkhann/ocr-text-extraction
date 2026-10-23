@@ -2427,11 +2427,11 @@ function drawMap(t){
   const stop=WORLD[selCountry]?selCountry:order[0];
   let h=`<svg class="map" viewBox="0 0 960 470" role="group" aria-label="World map of ${t?t.label:""}. Arrow keys move between countries, Enter selects."><path class="sphere" d="${MAPX.sphere}"/><path class="grat" d="${MAPX.grat}"/>`;
   for(const [c,d] of Object.entries(WORLD)){ const x=byC[c];
-    h+=`<path d="${d}" data-c="${c}" class="ctry${x?" on":""}${c===selCountry?" sel":""}" fill="${x?rampColor(tval(x)):"var(--land)"}" role="button" tabindex="${c===stop?0:-1}" aria-pressed="${c===selCountry}" aria-label="${x?`#${x.rank} `:""}${said(c)}${x?"":", not listed"}"/>`; }
+    h+=`<path d="${d}" data-c="${c}" class="ctry${x?" on":""}${c===selCountry?" sel":""}" fill="${x?rampColor(tval(x)):"var(--land)"}" role="button"${c===stop?' tabindex="0"':""} aria-pressed="${c===selCountry}" aria-label="${x?`#${x.rank} `:""}${said(c)}${x?"":", not listed"}"/>`; }
   r.slice(0,3).forEach((x,i)=>{ const p=MAPX.cent[x.c]; if(!p) return; h+=`<g class="badge" aria-hidden="true" transform="translate(${p[0]},${p[1]})"><circle r="11"/><text y="4">${i+1}</text></g>`; });
   box.innerHTML=h+"</svg>";
   const pathOf=c=>box.querySelector(`path.ctry[data-c="${CSS.escape(c)}"]`);
-  const choose=c=>{ selCountry=c; drawMap(t); renderSide(t); const p=$("#mapbox")&&$("#mapbox").querySelector(`path.ctry[data-c="${CSS.escape(c)}"]`); if(p) p.focus(); };
+  const choose=c=>{ const kb=e=>e&&e.matches&&e.matches(":focus-visible"), was=kb(document.activeElement); selCountry=c; drawMap(t); renderSide(t); const p=$("#mapbox")&&$("#mapbox").querySelector(`path.ctry[data-c="${CSS.escape(c)}"]`); if(p&&was) p.focus({preventScroll:true}); };
   box.querySelectorAll("path.ctry").forEach(p=>{
     const c=p.dataset.c;
     p.addEventListener("pointermove",e=>showTip(e,said(c)));
@@ -2446,7 +2446,7 @@ function drawMap(t){
     else if(e.key==="Home") j=0; else if(e.key==="End") j=order.length-1;
     else if(/^\p{L}$/u.test(e.key)){ const k=e.key.toLowerCase(), n=order.length; for(let s=1;s<=n;s++){ const q=order[(i+s)%n]; if(dn(q).toLowerCase().startsWith(k)){ j=(i+s)%n; break; } } }
     if(j==null) return; e.preventDefault(); e.stopPropagation();
-    const nx=pathOf(order[j]); if(!nx) return; p.tabIndex=-1; nx.tabIndex=0; nx.focus(); });
+    const nx=pathOf(order[j]); if(!nx) return; p.removeAttribute("tabindex"); nx.setAttribute("tabindex","0"); nx.focus(); });
   const stops=[0,.25,.5,.75,1].map(k=>rampColor(.12+.88*k));
   $("#legend").innerHTML = t&&!t.qual? `<span>Less</span><span class="ramp" style="background:linear-gradient(90deg,${stops.join(",")})"></span><span>More</span><span class="lg2"><i class="sw"></i>not listed by USGS</span><span class="lg2"><i class="bd">1</i>world rank</span>`
      : `<span class="ramp" style="background:linear-gradient(90deg,${stops.slice(1).reverse().join(",")})"></span><span>Ranked importance (no quantities published)</span>`;
@@ -2464,7 +2464,7 @@ function renderSide(t){
   if(selCountry) h+=countryCard(selCountry);
   else h+=`<p class="src" style="margin-top:12px">Tap a country on the map or in the list to see what it is good at.</p>`;
   s.innerHTML=h;
-  const choose=(c,sel)=>{ selCountry=c; drawMap(t); renderSide(t); const b=$("#side")&&$("#side").querySelector(`${sel}[data-c="${CSS.escape(c)}"]`); if(b) b.focus(); };
+  const choose=(c,sel)=>{ selCountry=c; drawMap(t); renderSide(t); const b=$("#side")&&$("#side").querySelector(`${sel}[data-c="${CSS.escape(c)}"]`); if(b) b.focus({preventScroll:true}); };
   s.querySelectorAll(".rank button").forEach(x=>x.onclick=()=>choose(x.dataset.c,".rank button"));
   killChart("rank");
   if(HAS_CHART&&!t.qual&&$("#rankc")){ const c=gcol(DATA.metals[cur].group); const useShare=!!t.world;
