@@ -1,0 +1,84 @@
+---
+/**
+ * Global footer (DESIGN_SYSTEM.md §11.5): every header destination, the five
+ * domain deep links, legal links and language — on the Spruce ground.
+ */
+import Brand from './Brand.astro';
+import LangSwitch from './LangSwitch.astro';
+import Link from '../ui/Link.astro';
+import Icon from '../ui/Icon.astro';
+import Container from '../layout/Container.astro';
+import { homeDomains } from '../../lib/homeData.ts';
+import { mapHref } from '../../lib/mapState.ts';
+import { ABOUT } from '../../i18n/about.ts';
+import { localePath, type Locale } from '../../i18n/locales.ts';
+import { s } from '../../i18n/strings.ts';
+import { legacyHref, EXTERNAL } from '../../config/site.ts';
+
+interface Props {
+  locale: Locale;
+  route: '' | 'map';
+}
+const { locale, route } = Astro.props;
+const mapBase = localePath(locale, 'map');
+// First sentence of the product's own description (src/i18n/about.ts).
+const blurb = (ABOUT.description2[locale].replace(/<0>.*?<\/0>\s*/s, '').split('. ')[0] ?? '') + '.';
+const link =
+  'inline-flex min-h-8 items-center gap-2 text-salt no-underline hover:underline hover:decoration-gold hover:underline-offset-[0.25em]';
+const legalLink = link.replace('text-salt', 'text-wormwood');
+const colTitle = 't-label mb-4 text-wormwood';
+---
+
+<footer data-ground="dark" class="relative z-1 bg-spruce pt-(--section-y) pb-8 text-salt [--lang-underline:var(--color-gold)]">
+  <Container class="grid gap-x-(--grid-gap) gap-y-12 sm:grid-cols-2 lg:grid-cols-[4fr_2.5fr_3fr_2.5fr]">
+    <div>
+      <Brand href={localePath(locale, '')} label={`TABIGAT.GOV.KZ — ${s('navHome', locale)}`} />
+      <p class="mt-6 max-w-[34ch] text-ui-s text-wormwood">{blurb}</p>
+    </div>
+
+    <nav aria-labelledby="f-domains">
+      <h2 id="f-domains" class={colTitle}>{s('footerDomains', locale)}</h2>
+      <ul role="list" class="grid gap-2 text-mist">
+        <li><a class={link} href={mapBase}>{s('navMap', locale)}</a></li>
+        {homeDomains(locale).map((d) => <li><a class={link} href={mapHref(mapBase, { domain: d.key })}>{d.name}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav aria-labelledby="f-services">
+      <h2 id="f-services" class={colTitle}>{s('navServices', locale)}</h2>
+      <ul role="list" class="grid gap-2 text-mist">
+        <li><a class={link} href={legacyHref(locale, '/online-buy-fishing')}>{s('serviceFishing', locale)}</a></li>
+        <li><Link href={EXTERNAL.treesMap} variant="plain" nudge={false} class={link}>{s('serviceTrees', locale)}</Link></li>
+        <li>
+          {s('servicePoymay', locale)}:{' '}
+          <Link href={EXTERNAL.poymayGooglePlay} variant="plain" icon="none" class={link}>Google Play</Link>{' · '}
+          <Link href={EXTERNAL.poymayAppStore} variant="plain" icon="none" class={link}>App Store</Link>
+        </li>
+        <li>
+          <a class={link} href={legacyHref(locale, '/portal/services')}>
+            {s('navGovServices', locale)} <Icon name="lock" size="s" /><span class="sr-only"> — {s('signInRequired', locale)}</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <nav aria-labelledby="f-platform">
+      <h2 id="f-platform" class={colTitle}>{s('footerPlatform', locale)}</h2>
+      <ul role="list" class="grid gap-2 text-mist">
+        <li><a class={link} href={legacyHref(locale, '/about')}>{s('navAbout', locale)}</a></li>
+        <li><a class={link} href={legacyHref(locale, '/instructions')}>{s('navInstructions', locale)}</a></li>
+        <li><a class={link} href={legacyHref(locale, '/contacts')}>{s('navContacts', locale)}</a></li>
+        <li><Link href={EXTERNAL.feedbackTelegram} variant="plain" nudge={false} class={link}>{s('navFeedback', locale)} · Telegram</Link></li>
+        <li><a class={link} href={legacyHref(locale, '/login')}>{s('navLogin', locale)}</a></li>
+      </ul>
+    </nav>
+  </Container>
+
+  <Container class="mt-24 flex flex-wrap items-center justify-between gap-4 border-t border-line-dark pt-6">
+    <ul role="list" class="flex flex-wrap gap-x-8 gap-y-2 text-ui-s">
+      <li><a class={legalLink} href={legacyHref(locale, '/privacy')}>{s('footerPrivacy', locale)}</a></li>
+      <li><a class={legalLink} href={legacyHref(locale, '/responsibility')}>{s('footerResponsibility', locale)}</a></li>
+    </ul>
+    <LangSwitch locale={locale} route={route} />
+  </Container>
+</footer>

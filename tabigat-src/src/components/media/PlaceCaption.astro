@@ -1,0 +1,57 @@
+---
+/**
+ * The signature: every photograph is a place on the map (DESIGN_DIRECTION.md §11).
+ * Place · Region · coordinates · credit + licence, and a link that opens the
+ * map there. Use `as="div"` when the caption is not inside a <figure>.
+ */
+import Link from '../ui/Link.astro';
+import type { Photo } from '../../lib/photos.ts';
+import { formatLatLon } from '../../lib/format.ts';
+import { mapHref } from '../../lib/mapState.ts';
+import { localePath, type Locale } from '../../i18n/locales.ts';
+import { s } from '../../i18n/strings.ts';
+
+interface Props {
+  photo: Photo;
+  locale: Locale;
+  /** Zoom level the map opens at. */
+  zoom?: number;
+  as?: 'figcaption' | 'div';
+  /** "Show on map" link: pushed to the row end (default), inline, or at the end only below 1024 px. */
+  linkAlign?: 'end' | 'inline' | 'end-below-desktop';
+  class?: string;
+  style?: string;
+}
+const { photo, locale, zoom = 9, as: Tag = 'figcaption', linkAlign = 'end', class: className, style } = Astro.props;
+const [lat, lon] = photo.coords;
+const href = mapHref(localePath(locale, 'map'), { at: { lat, lon, zoom } });
+const creditLink =
+  'text-inherit underline decoration-1 underline-offset-[0.2em] decoration-[color-mix(in_srgb,currentColor_40%,transparent)]';
+---
+
+<Tag class:list={['t-caption flex flex-wrap items-baseline gap-x-6 gap-y-1 text-(--text-3)', className]} style={style}>
+  <span class="inline-flex flex-wrap gap-x-2">
+    <span class="text-(--text)">{photo.place[locale]}</span>
+    <span class="opacity-60" aria-hidden="true">·</span>
+    <span>{photo.region[locale]}</span>
+    <span class="opacity-60" aria-hidden="true">·</span>
+    <span>{formatLatLon(lat, lon, locale)}</span>
+  </span>
+  <span class="inline-flex flex-wrap gap-x-2">
+    <span>{s('photoCredit', locale)}:</span>
+    {photo.commonsUrl ? <Link href={photo.commonsUrl} variant="plain" icon="none" class={creditLink}>{photo.author}</Link> : <span>{photo.author}</span>}
+    <span aria-hidden="true">·</span>
+    {
+      photo.licenseUrl ? (
+        <Link href={photo.licenseUrl} variant="plain" icon="none" rel="noopener license" class={creditLink}>
+          {photo.license}
+        </Link>
+      ) : (
+        <span>{photo.license}</span>
+      )
+    }
+  </span>
+  <Link href={href} variant="standalone" icon="arrow" class:list={['text-(--text)', linkAlign === 'end' && 'sm:ms-auto', linkAlign === 'end-below-desktop' && 'sm:ms-auto lg:ms-0']}>
+    {s('showOnMap', locale)}
+  </Link>
+</Tag>

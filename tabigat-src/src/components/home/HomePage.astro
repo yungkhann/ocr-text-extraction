@@ -1,0 +1,42 @@
+---
+/**
+ * Atlas home (HOMEPAGE_PLAN.md, option A of decision D1): photograph →
+ * functional → photograph → functional → quiet → dark.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../nav/SiteHeader.astro';
+import SiteFooter from '../nav/SiteFooter.astro';
+import Hero from './Hero.astro';
+import DomainIndex from './DomainIndex.astro';
+import Spotlight from './Spotlight.astro';
+import Regions from './Regions.astro';
+import Services from './Services.astro';
+import AboutHelp from './AboutHelp.astro';
+import { getImage } from 'astro:assets';
+import { firstPhoto } from '../../lib/photos.ts';
+import { seasonFor } from '../../lib/season.ts';
+import type { Locale } from '../../i18n/locales.ts';
+import { s } from '../../i18n/strings.ts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const season = seasonFor(new Date());
+const hero = firstPhoto(`hero-${season}`, 'hero-summer', 'hero-autumn', 'hero-spring', 'hero-winter');
+const og = hero ? await getImage({ src: hero.image, width: 1200, height: 630, fit: 'cover', format: 'jpg' }) : undefined;
+const title = `${s('heroTitle', locale)} · TABIGAT.GOV.KZ`;
+---
+
+<BaseLayout locale={locale} route="" title={title} description={s('heroLead', locale)} register="atlas" ogImage={og?.src}>
+  <SiteHeader locale={locale} route="" variant="photo" />
+  <main id="main">
+    <Hero locale={locale} photo={hero} />
+    <DomainIndex locale={locale} />
+    <Spotlight locale={locale} season={season} />
+    <Regions locale={locale} />
+    <Services locale={locale} />
+    <AboutHelp locale={locale} />
+  </main>
+  <SiteFooter locale={locale} route="" />
+</BaseLayout>

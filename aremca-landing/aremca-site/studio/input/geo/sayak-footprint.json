@@ -1,0 +1,163 @@
+{
+ "note": "Written by tools/make-sayak.py. Pixel positions are in the 2400 x 1600 master; t is a fraction of the edge.",
+ "crs": "EPSG:32643",
+ "resolutionM": 10,
+ "size": [
+  2400,
+  1600
+ ],
+ "boundsUTM": [
+  634260.0,
+  5217860.0,
+  658260.0,
+  5233860.0
+ ],
+ "centre": [
+  76.93,
+  47.17
+ ],
+ "corners": {
+  "nw": [
+   76.77412,
+   47.24449
+  ],
+  "ne": [
+   77.09105,
+   47.23914
+  ],
+  "sw": [
+   76.76933,
+   47.10058
+  ],
+  "se": [
+   77.08541,
+   47.09526
+  ]
+ },
+ "tallCrop": [
+  750,
+  1650
+ ],
+ "ticks": {
+  "top": [
+   {
+    "v": 76.8,
+    "t": 0.08166
+   },
+   {
+    "v": 76.85,
+    "t": 0.23941
+   },
+   {
+    "v": 76.9,
+    "t": 0.39716
+   },
+   {
+    "v": 76.95,
+    "t": 0.55492
+   },
+   {
+    "v": 77.0,
+    "t": 0.71268
+   },
+   {
+    "v": 77.05,
+    "t": 0.87046
+   }
+  ],
+  "bottom": [
+   {
+    "v": 76.8,
+    "t": 0.09703
+   },
+   {
+    "v": 76.85,
+    "t": 0.2552
+   },
+   {
+    "v": 76.9,
+    "t": 0.41338
+   },
+   {
+    "v": 76.95,
+    "t": 0.57156
+   },
+   {
+    "v": 77.0,
+    "t": 0.72976
+   },
+   {
+    "v": 77.05,
+    "t": 0.88796
+   }
+  ],
+  "left": [
+   {
+    "v": 47.15,
+    "t": 0.65658
+   },
+   {
+    "v": 47.2,
+    "t": 0.30913
+   }
+  ],
+  "right": [
+   {
+    "v": 47.1,
+    "t": 0.96704
+   },
+   {
+    "v": 47.15,
+    "t": 0.61954
+   },
+   {
+    "v": 47.2,
+    "t": 0.27202
+   }
+  ]
+ },
+ "scene": {
+  "id": "S2A_43TFN_20260829_0_L2A",
+  "datetime": "2026-08-29T05:56:08.984000Z",
+  "cloudCover": 0,
+  "sunAzimuth": 157.869365295569,
+  "sunElevation": 50.1369530766335,
+  "product": "S2A_MSIL2A_20260829T055251_N0512_R048_T43TFN_20260829T105216.SAFE",
+  "bands": [
+   "B04",
+   "B03",
+   "B02"
+  ],
+  "hrefs": [
+   "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/T/FN/2026/8/S2A_43TFN_20260829_0_L2A/B04.tif",
+   "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/T/FN/2026/8/S2A_43TFN_20260829_0_L2A/B03.tif",
+   "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/T/FN/2026/8/S2A_43TFN_20260829_0_L2A/B02.tif"
+  ]
+ },
+ "dem": "Copernicus DEM GLO-30 (COG, AWS open data), tiles Copernicus_DSM_COG_10_N47_00_E076_00_DEM.tif, Copernicus_DSM_COG_10_N47_00_E077_00_DEM.tif",
+ "archive": "PLACEHOLDER: assets/img/platform-archive.webp scaled to cover; not registered",
+ "outline": {
+  "source": "red anomaly of the placeholder (colour threshold)",
+  "path": "M951 790L952 771L954 752L958 733L963 715L969 696L976 678L984 661L993 644L999 625L1001 601L1005 576L1015 556L1030 538L1045 522L1061 505L1080 492L1100 482L1117 463L1133 432L1153 410L1178 399L1203 385L1230 367L1259 348L1290 331L1324 315L1361 297L1401 283L1443 273L1486 266L1530 266L1569 278L1600 303L1625 336L1645 372L1663 408L1679 443L1685 484L1679 530L1664 576L1644 619L1619 659L1595 694L1579 722L1564 747L1548 770L1532 791L1516 809L1500 825L1485 840L1474 854L1467 868L1457 880L1446 891L1436 903L1429 915L1421 927L1413 938L1403 949L1394 960L1386 973L1378 987L1370 1002L1361 1018L1352 1037L1341 1058L1329 1080L1315 1103L1298 1127L1279 1158L1257 1192L1231 1211L1204 1213L1170 1247L1120 1332L1063 1398L1013 1415L966 1414L922 1403L885 1377L857 1340L833 1301L815 1258L809 1208L813 1154L822 1102L842 1050L869 1001L890 960L905 928L917 899L927 874L936 851L943 830L949 810Z",
+  "centre": [
+   1232,
+   789
+  ],
+  "box": [
+   809,
+   266,
+   1685,
+   1415
+  ]
+ },
+ "bytes": {
+  "satellite-1200.webp": 113974,
+  "satellite-1800.webp": 223248,
+  "satellite-2400.webp": 337622,
+  "satellite-tall-900.webp": 135762,
+  "archive-1200.webp": 45136,
+  "archive-1800.webp": 71000,
+  "archive-2400.webp": 98552,
+  "archive-tall-900.webp": 53972
+ }
+}

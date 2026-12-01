@@ -1,0 +1,46 @@
+---
+/**
+ * Section (DESIGN_SYSTEM.md §17.1): one idea per section, on one ground.
+ * - ground: light (Salt) · mist · dark (Spruce) · pine · forest-mist · sage —
+ *   re-themes everything inside (DESIGN_SYSTEM.md §2.6, §2.7)
+ * - spacing: default (64–128 px) · large (96–192 px, around major photography) · none
+ * - overlap: sits above a sticky curtain hero (section transition, MOTION_SYSTEM.md §5.2)
+ * - rule: hairline on top (consecutive light sections)
+ * - sentinel: the photo header turns solid when this section reaches it
+ */
+import type { HTMLAttributes } from 'astro/types';
+import HeaderSentinel from './HeaderSentinel.astro';
+
+type Props = Omit<HTMLAttributes<'section'>, 'class'> & {
+  as?: 'section' | 'div' | 'aside';
+  ground?: 'light' | 'mist' | 'dark' | 'pine' | 'forest-mist' | 'sage';
+  spacing?: 'default' | 'large' | 'none';
+  overlap?: boolean;
+  rule?: boolean;
+  sentinel?: boolean;
+  labelledby?: string;
+  class?: string;
+};
+const {
+  as: Tag = 'section',
+  ground = 'light',
+  spacing = 'default',
+  overlap = true,
+  rule = false,
+  sentinel = false,
+  labelledby,
+  class: className,
+  ...rest
+} = Astro.props;
+const spacings = { default: 'py-(--section-y)', large: 'py-(--section-y-l)', none: '' };
+---
+
+<Tag
+  data-ground={ground}
+  aria-labelledby={labelledby}
+  class:list={[spacings[spacing], overlap && 'relative z-1', rule && 'border-t border-(--rule)', className]}
+  {...rest}
+>
+  {sentinel && <HeaderSentinel />}
+  <slot />
+</Tag>

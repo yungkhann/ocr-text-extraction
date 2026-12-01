@@ -1,0 +1,38 @@
+---
+/**
+ * Seasonal spotlight (HOMEPAGE_PLAN.md §6) — a MediaBand: one place, one
+ * domain, one existing layer group. Hides its map link if the group disappears.
+ */
+import Section from '../layout/Section.astro';
+import MediaBand from '../media/MediaBand.astro';
+import DomainMark from '../ui/DomainMark.astro';
+import Button from '../ui/Button.astro';
+import { SPOTLIGHTS } from '../../config/seasons.ts';
+import { domainByKey } from '../../config/domains.ts';
+import { findGroup, homeDomains } from '../../lib/homeData.ts';
+import { getPhoto } from '../../lib/photos.ts';
+import { mapHref } from '../../lib/mapState.ts';
+import type { Season } from '../../lib/season.ts';
+import { localePath, type Locale } from '../../i18n/locales.ts';
+
+interface Props {
+  locale: Locale;
+  season: Season;
+}
+const { locale, season } = Astro.props;
+const spot = SPOTLIGHTS[season];
+const photo = getPhoto(spot.photoSlot) ?? getPhoto(`domain-${spot.domain}`);
+const group = findGroup(locale, spot.domain, spot.groupKk);
+const domainName = homeDomains(locale).find((d) => d.key === spot.domain)?.name ?? domainByKey(spot.domain).name[locale];
+const body = spot.body[locale].replace('{layer}', group?.name ?? spot.groupKk);
+const href = group ? mapHref(localePath(locale, 'map'), { domain: spot.domain, group: group.id }) : null;
+---
+
+<Section spacing="none" labelledby="spotlight-title" class="pb-(--section-y)">
+  <MediaBand photo={photo} locale={locale} title={spot.title[locale]} titleId="spotlight-title">
+    <DomainMark slot="eyebrow-icon" domain={spot.domain} size="s" tone="mono" />
+    <Fragment slot="eyebrow">{domainName}</Fragment>
+    <p class="t-lead">{body}</p>
+    {href && <Button href={href} variant="text" class="mt-6">{spot.cta[locale]}</Button>}
+  </MediaBand>
+</Section>

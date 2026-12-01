@@ -1,0 +1,29 @@
+---
+/**
+ * Domain mark: the domain icon in its colour (on-dark variant on dark and photo
+ * grounds), optionally followed by the name. Colour is never the only signal.
+ */
+import Icon from './Icon.astro';
+import type { DomainKey } from '../../config/domains.ts';
+import { domainTextClass } from '../../lib/domainClasses.ts';
+
+interface Props {
+  domain: DomainKey;
+  size?: 's' | 'm' | 'l' | 'xl';
+  /** mono: the icon follows the text colour (e.g. eyebrows on photographs). */
+  tone?: 'color' | 'mono';
+  /** Space between icon and name: 2 (8 px) or 4 (16 px, for display-size names). */
+  gap?: 2 | 4;
+  class?: string;
+}
+const { domain, size = 'm', tone = 'color', gap = 2, class: className } = Astro.props;
+---
+
+<span class:list={['inline-flex items-center', gap === 4 ? 'gap-4' : 'gap-2', className]}
+  ><Icon
+    name={`d-${domain}`}
+    size={size}
+    strokeWidth={size === 'xl' ? 1.25 : 1.5}
+    class={tone === 'color' ? domainTextClass[domain] : undefined}
+  /><slot /></span
+>

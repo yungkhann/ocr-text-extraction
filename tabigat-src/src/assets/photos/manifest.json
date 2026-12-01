@@ -1,0 +1,530 @@
+{
+  "hero-spring": {
+    "file": "hero-spring.jpg",
+    "commonsTitle": "File:Согдийские тюльпаны 04.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BE%D0%B3%D0%B4%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B5_%D1%82%D1%8E%D0%BB%D1%8C%D0%BF%D0%B0%D0%BD%D1%8B_04.jpg",
+    "author": "Максат79",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "place": {
+      "kk": "Ақтау-Бозашы қорықшасы",
+      "ru": "Актау-Бузачинский заказник"
+    },
+    "region": {
+      "kk": "Маңғыстау облысы",
+      "ru": "Мангистауская область"
+    },
+    "coords": [
+      44.624686,
+      51.450348
+    ],
+    "coordsSource": "place",
+    "alt": {
+      "kk": "Көк аспан астында жартасты үстірттің етегіндегі жасыл шөп арасында ақ жабайы қызғалдақтар гүлдеп тұр.",
+      "ru": "Белые дикие тюльпаны цветут среди зелёной травы у подножия скалистого плато под голубым небом."
+    },
+    "horizon": 0.4,
+    "focalDesktop": "50% 50%",
+    "focalMobile": "30% 55%",
+    "dominant": "#666c48",
+    "textSafeTopLeft": false,
+    "season": "spring",
+    "width": 2560,
+    "height": 1440
+  },
+  "hero-summer": {
+    "file": "hero-summer.jpg",
+    "commonsTitle": "File:Ebita steppes.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Ebita_steppes.jpg",
+    "author": "Dameblader",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "place": {
+      "kk": "Эбита",
+      "ru": "Эбита"
+    },
+    "region": {
+      "kk": "Ақтөбе облысы",
+      "ru": "Актюбинская область"
+    },
+    "coords": [
+      50.871357,
+      58.287749
+    ],
+    "coordsSource": "place",
+    "alt": {
+      "kk": "Будақ бұлтты биік аспан астында көкжиекке дейін созылған жасыл дала.",
+      "ru": "Ровная зелёная степь тянется до горизонта под высоким небом с кучевыми облаками."
+    },
+    "horizon": 0.57,
+    "focalDesktop": "50% 50%",
+    "focalMobile": "50% 55%",
+    "dominant": "#ccd0e1",
+    "textSafeTopLeft": true,
+    "season": "summer",
+    "width": 2560,
+    "height": 1440
+  },
+  "hero-autumn": {
+    "file": "hero-autumn.jpg",
+    "commonsTitle": "File:Золотая осень Имантау.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%B0%D1%8F_%D0%BE%D1%81%D0%B5%D0%BD%D1%8C_%D0%98%D0%BC%D0%B0%D0%BD%D1%82%D0%B0%D1%83.jpg",
+    "author": "Natgeokz",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "place": {
+      "kk": "Имантау көлі",
+      "ru": "Озеро Имантау"
+    },
+    "region": {
+      "kk": "Солтүстік Қазақстан облысы",
+      "ru": "Северо-Казахстанская область"
+    },
+    "coords": [
+      52.990517,
+      68.277908
+    ],
+    "coordsSource": "exif",
+    "alt": {
+      "kk": "Ашық аспан астында тынық көк көлдің жағасындағы алтын түсті күзгі жапырақты ағаштар жолағы.",
+      "ru": "Полоса деревьев в золотой осенней листве на берегу спокойного синего озера под ясным небом."
+    },
+    "horizon": 0.6,
+    "focalDesktop": "40% 58%",
+    "focalMobile": "22% 55%",
+    "dominant": "#4ca7fb",
+    "textSafeTopLeft": true,
+    "season": "autumn",
+    "width": 2560,
+    "height": 1920
+  },
+  "hero-winter": {
+    "file": "hero-winter.jpg",
+    "commonsTitle": "File:Burabay winter.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Burabay_winter.jpg",
+    "author": "Казбеков Нуржан Есенгельдиевич",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "place": {
+      "kk": "Бурабай ұлттық паркі",
+      "ru": "Национальный парк «Бурабай»"
+    },
+    "region": {
+      "kk": "Ақмола облысы",
+      "ru": "Акмолинская область"
+    },
+    "coords": [
+      53.086667,
+      70.257778
+    ],
+    "coordsSource": "exif",
+    "alt": {
+      "kk": "Сұр қысқы аспан астында қараңғы қылқан жапырақты орманның үстінде қар басқан жартас көтеріліп тұр.",
+      "ru": "Заснеженная скала поднимается над тёмным хвойным лесом под серым зимним небом."
+    },
+    "horizon": 0.62,
+    "focalDesktop": "60% 50%",
+    "focalMobile": "62% 55%",
+    "dominant": "#95a4c1",
+    "textSafeTopLeft": true,
+    "season": "winter",
+    "width": 2560,
+    "height": 1280
+  },
+  "domain-ecology": {
+    "file": "domain-ecology.jpg",
+    "commonsTitle": "File:Korgalzhinskiy Nature Reserve.JPG",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Korgalzhinskiy_Nature_Reserve.JPG",
+    "author": "Tomiris",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "place": {
+      "kk": "Қорғалжын қорығы",
+      "ru": "Коргалжынский заповедник"
+    },
+    "region": {
+      "kk": "Ақмола облысы",
+      "ru": "Акмолинская область"
+    },
+    "coords": [
+      50.43333333,
+      69.18888889
+    ],
+    "coordsSource": "place",
+    "alt": {
+      "kk": "Бұлтты ашық аспан астындағы алтын-жасыл шөпті жазық жаға, қамыс жолағы және көл суы.",
+      "ru": "Плоский берег с золотистой и зелёной травой, полоса тростника и вода озера под светлым пасмурным небом."
+    },
+    "horizon": 0.5,
+    "focalDesktop": "50% 55%",
+    "focalMobile": "35% 55%",
+    "dominant": "#a2b2b4",
+    "textSafeTopLeft": true,
+    "season": "summer",
+    "width": 2560,
+    "height": 1920
+  },
+  "domain-forest": {
+    "file": "domain-forest.jpg",
+    "commonsTitle": "File:Пейзаж с елками.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D0%B9%D0%B7%D0%B0%D0%B6_%D1%81_%D0%B5%D0%BB%D0%BA%D0%B0%D0%BC%D0%B8.jpg",
+    "author": "Elana Lyssenko",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "place": {
+      "kk": "Шынтүрген шыршалары",
+      "ru": "Чинтургенские ельники"
+    },
+    "region": {
+      "kk": "Алматы облысы",
+      "ru": "Алматинская область"
+    },
+    "coords": [
+      43.203111,
+      77.68836
+    ],
+    "coordsSource": "place",
+    "alt": {
+      "kk": "Кешкі жарықтағы жасыл алаңқайлары бар таулы аңғар беткейлеріндегі Тянь-Шань шыршалары.",
+      "ru": "Тянь-шаньские ели на склонах горной долины с зелёными полянами в вечернем свете."
+    },
+    "horizon": 0.32,
+    "focalDesktop": "50% 60%",
+    "focalMobile": "50% 60%",
+    "dominant": "#929685",
+    "textSafeTopLeft": false,
+    "season": "summer",
+    "width": 2560,
+    "height": 1707
+  },
+  "domain-animal": {
+    "file": "domain-animal.jpg",
+    "commonsTitle": "File:Окот Алтын Дала.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%BA%D0%BE%D1%82_%D0%90%D0%BB%D1%82%D1%8B%D0%BD_%D0%94%D0%B0%D0%BB%D0%B0.jpg",
+    "author": "AleksandrPutilin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "place": {
+      "kk": "«Алтын дала» мемлекеттік табиғи резерваты",
+      "ru": "Резерват «Алтын Дала»"
+    },
+    "region": {
+      "kk": "Қостанай облысы",
+      "ru": "Костанайская область"
+    },
+    "coords": [
+      49.60003,
+      65.179138
+    ],
+    "coordsSource": "place",
+    "alt": {
+      "kk": "Төлдері бар ақбөкендер табыны құрғақ дала шөбінің үстімен келе жатыр.",
+      "ru": "Стадо сайгаков с детёнышами идёт по сухой степной траве."
+    },
+    "horizon": 0.28,
+    "focalDesktop": "50% 50%",
+    "focalMobile": "55% 55%",
+    "dominant": "#a28b6d",
+    "textSafeTopLeft": false,
+    "season": "spring",
+    "width": 2560,
+    "height": 1707
+  },
+  "domain-water": {
+    "file": "domain-water.jpg",
+    "commonsTitle": "File:Kaindy lake.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Kaindy_lake.jpg",
+    "author": "Katariyakartikey",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "place": {
+      "kk": "Қайыңды көлі",
+      "ru": "Озеро Каинды"
+    },
+    "region": {
+      "kk": "Алматы облысы",
+      "ru": "Алматинская область"
+    },
+    "coords": [
+      42.987958,
+      78.461539
+    ],
+    "coordsSource": "exif",
+    "alt": {
+      "kk": "Бұлтты аспан астында орманды беткейлер арасындағы таулы көлдің жасыл суынан су басқан шыршалардың діңдері шығып тұр.",
+      "ru": "Стволы затопленных елей торчат из зелёной воды горного озера среди лесистых склонов под облачным небом."
+    },
+    "horizon": null,
+    "focalDesktop": "50% 62%",
+    "focalMobile": "45% 62%",
+    "dominant": "#52583c",
+    "textSafeTopLeft": false,
+    "season": "summer",
+    "width": 2560,
+    "height": 1920
+  },
+  "domain-fire": {
+    "file": "domain-fire.jpg",
+    "commonsTitle": "File:Пал восточнее Державинска1.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BB_%D0%B2%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%B5%D0%B5_%D0%94%D0%B5%D1%80%D0%B6%D0%B0%D0%B2%D0%B8%D0%BD%D1%81%D0%BA%D0%B01.jpg",
+    "author": "Ghilarovus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "place": {
+      "kk": "Есіл террасасы, Кенесары маңы",
+      "ru": "Терраса Ишима у Кенесары"
+    },
+    "region": {
+      "kk": "Ақмола облысы",
+      "ru": "Акмолинская область"
+    },
+    "coords": [
+      51.1,
+      66.316667
+    ],
+    "coordsSource": "place",
+    "alt": {
+      "kk": "Құрғақ селеулі далада төмен от жолағы жылжып барады, оның артында күйген жер мен түтін тұманы.",
+      "ru": "Низкая кромка огня идёт по сухой ковыльной степи, за ней — выгоревшая полоса и дымка."
+    },
+    "horizon": 0.5,
+    "focalDesktop": "50% 60%",
+    "focalMobile": "45% 62%",
+    "dominant": "#c7dce4",
+    "textSafeTopLeft": true,
+    "season": "summer",
+    "width": 2560,
+    "height": 1920
+  },
+  "spotlight-spring": {
+    "file": "spotlight-spring.jpg",
+    "commonsTitle": "File:Река Или.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B5%D0%BA%D0%B0_%D0%98%D0%BB%D0%B8.jpg",
+    "author": "Alessandro893",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "place": {
+      "kk": "Іле өзені",
+      "ru": "Река Или"
+    },
+    "region": {
+      "kk": "Алматы облысы",
+      "ru": "Алматинская область"
+    },
+    "coords": [
+      43.950103,
+      77.063508
+    ],
+    "coordsSource": "exif",
+    "alt": {
+      "kk": "Тынық өзен суында жартасты беткейлер мен аспан шағылысады, таяздан түптегі тастар көрінеді.",
+      "ru": "В спокойной воде реки отражаются скалистые склоны и небо, на мелководье видны камни дна."
+    },
+    "horizon": 0.5,
+    "focalDesktop": "50% 50%",
+    "focalMobile": "40% 50%",
+    "dominant": "#6a686a",
+    "textSafeTopLeft": false,
+    "season": "spring",
+    "width": 2560,
+    "height": 1920
+  },
+  "spotlight-summer": {
+    "file": "spotlight-summer.jpg",
+    "commonsTitle": "File:Ulutay 2.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Ulutay_2.jpg",
+    "author": "AlyonaKaptyonkina",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "place": {
+      "kk": "«Ұлытау» ұлттық табиғи паркі",
+      "ru": "Национальный парк «Улытау»"
+    },
+    "region": {
+      "kk": "Ұлытау облысы",
+      "ru": "Улытауская область"
+    },
+    "coords": [
+      48.6356,
+      66.9026
+    ],
+    "coordsSource": "place",
+    "alt": {
+      "kk": "Таза көк аспан астындағы тасты таулардың етегінде ағаштар жолағы бар құрғақ жазғы дала.",
+      "ru": "Сухая летняя степь с полосой деревьев у подножия каменистых гор под чистым синим небом."
+    },
+    "horizon": 0.5,
+    "focalDesktop": "50% 55%",
+    "focalMobile": "45% 60%",
+    "dominant": "#707c92",
+    "textSafeTopLeft": true,
+    "season": "summer",
+    "width": 2560,
+    "height": 1707
+  },
+  "spotlight-autumn": {
+    "file": "spotlight-autumn.jpg",
+    "commonsTitle": "File:Сайгаки Мангистау.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%B9%D0%B3%D0%B0%D0%BA%D0%B8_%D0%9C%D0%B0%D0%BD%D0%B3%D0%B8%D1%81%D1%82%D0%B0%D1%83.jpg",
+    "author": "Ezra Sheyner",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "place": {
+      "kk": "Жабайұшқан қорықшасы",
+      "ru": "Заказник «Жабайушкан»"
+    },
+    "region": {
+      "kk": "Маңғыстау облысы",
+      "ru": "Мангистауская область"
+    },
+    "coords": [
+      43.427528,
+      54.087612
+    ],
+    "coordsSource": "place",
+    "alt": {
+      "kk": "Ашық аспан астында күзгі сарғыш далада бірнеше ақбөкен тұр.",
+      "ru": "Несколько сайгаков стоят в рыжей осенней степи под светлым небом."
+    },
+    "horizon": 0.44,
+    "focalDesktop": "55% 50%",
+    "focalMobile": "60% 50%",
+    "dominant": "#c9985d",
+    "textSafeTopLeft": true,
+    "season": "autumn",
+    "width": 2560,
+    "height": 1369
+  },
+  "spotlight-winter": {
+    "file": "spotlight-winter.jpg",
+    "commonsTitle": "File:Smog over Almaty.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Smog_over_Almaty.jpg",
+    "author": "Igors Jefimovs",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "place": {
+      "kk": "Алматы",
+      "ru": "Алматы"
+    },
+    "region": {
+      "kk": "Алматы қаласы",
+      "ru": "город Алматы"
+    },
+    "coords": [
+      43.234069,
+      76.975056
+    ],
+    "coordsSource": "exif",
+    "alt": {
+      "kk": "Алматының көпқабатты үйлерінің үстінде қалың қоңыр түтін-тұман қабаты жатыр, оның үстінде қарлы жоталар мен таза аспан көрінеді.",
+      "ru": "Над многоэтажной застройкой Алматы лежит плотный бурый слой смога, выше видны заснеженные хребты и чистое небо."
+    },
+    "horizon": 0.27,
+    "focalDesktop": "50% 45%",
+    "focalMobile": "40% 50%",
+    "dominant": "#4a4a53",
+    "textSafeTopLeft": true,
+    "season": "winter",
+    "width": 2560,
+    "height": 1707
+  },
+  "services": {
+    "file": "services.jpg",
+    "commonsTitle": "File:Пойма реки Иртыш рыбаки.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D0%B9%D0%BC%D0%B0_%D1%80%D0%B5%D0%BA%D0%B8_%D0%98%D1%80%D1%82%D1%8B%D1%88_%D1%80%D1%8B%D0%B1%D0%B0%D0%BA%D0%B8.jpg",
+    "author": "Ivan ideia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "place": {
+      "kk": "«Ертіс жағалауы» мемлекеттік табиғи қаумалы",
+      "ru": "Заказник «Пойма реки Иртыш»"
+    },
+    "region": {
+      "kk": "Павлодар облысы",
+      "ru": "Павлодарская область"
+    },
+    "coords": [
+      52.46993,
+      76.795747
+    ],
+    "coordsSource": "exif",
+    "alt": {
+      "kk": "Өзендегі екі үрмелі қайықта балықшылар, арғы жағада жалаңаш ағаштар мен қар қалдықтары.",
+      "ru": "Рыбаки в двух надувных лодках на реке, на дальнем берегу — голые деревья и остатки снега."
+    },
+    "horizon": 0.5,
+    "focalDesktop": "50% 62%",
+    "focalMobile": "60% 65%",
+    "dominant": "#9d9795",
+    "textSafeTopLeft": false,
+    "season": "spring",
+    "width": 2560,
+    "height": 1569
+  },
+  "detail-feathergrass": {
+    "file": "detail-feathergrass.jpg",
+    "commonsTitle": "File:Бурабай,национальный парк.Ковыль.Лесной массив вокруг озера Щучье.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%83%D1%80%D0%B0%D0%B1%D0%B0%D0%B9,%D0%BD%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B0%D1%80%D0%BA.%D0%9A%D0%BE%D0%B2%D1%8B%D0%BB%D1%8C.%D0%9B%D0%B5%D1%81%D0%BD%D0%BE%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%D0%B2%D0%BE%D0%BA%D1%80%D1%83%D0%B3_%D0%BE%D0%B7%D0%B5%D1%80%D0%B0_%D0%A9%D1%83%D1%87%D1%8C%D0%B5.jpg",
+    "author": "EvNikol",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "place": {
+      "kk": "Бурабай ұлттық паркі",
+      "ru": "Национальный парк «Бурабай»"
+    },
+    "region": {
+      "kk": "Ақмола облысы",
+      "ru": "Акмолинская область"
+    },
+    "coords": [
+      53.08333334,
+      70.30000001
+    ],
+    "coordsSource": "place",
+    "alt": {
+      "kk": "Қараңғы қылқан жапырақты орман мен таулар аясында жарыққа шағылысқан селеудің үлпілдек шашақтары.",
+      "ru": "Пушистые метёлки ковыля в контровом свете на фоне тёмного хвойного леса и гор."
+    },
+    "horizon": 0.08,
+    "focalDesktop": "50% 60%",
+    "focalMobile": "50% 60%",
+    "dominant": "#59574e",
+    "textSafeTopLeft": false,
+    "season": "summer",
+    "width": 2560,
+    "height": 1707
+  },
+  "charyn": {
+    "file": "charyn.jpg",
+    "commonsTitle": "File:Чарынский каньон, Долина Замков 3.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:%D0%A7%D0%B0%D1%80%D1%8B%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B0%D0%BD%D1%8C%D0%BE%D0%BD,_%D0%94%D0%BE%D0%BB%D0%B8%D0%BD%D0%B0_%D0%97%D0%B0%D0%BC%D0%BA%D0%BE%D0%B2_3.jpg",
+    "author": "Avustfel",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "place": {
+      "kk": "Шарын шатқалы, Қамалдар аңғары",
+      "ru": "Чарынский каньон, Долина замков"
+    },
+    "region": {
+      "kk": "Алматы облысы",
+      "ru": "Алматинская область"
+    },
+    "coords": [
+      43.355077,
+      79.059088
+    ],
+    "coordsSource": "exif",
+    "alt": {
+      "kk": "Қамалдар аңғарының қызыл жартастары, артында шөлейт төбелер мен бұлтты аспан астындағы қарлы жота.",
+      "ru": "Красные скалы Долины замков, за ними пустынные холмы и заснеженный хребет под облачным небом."
+    },
+    "horizon": 0.32,
+    "focalDesktop": "50% 55%",
+    "focalMobile": "50% 60%",
+    "dominant": "#978471",
+    "textSafeTopLeft": false,
+    "season": "spring",
+    "width": 2560,
+    "height": 1707
+  }
+}

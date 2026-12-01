@@ -1,0 +1,62 @@
+---
+/**
+ * Link (DESIGN_SYSTEM.md §9).
+ *  - inline:     underlined, for running text
+ *  - standalone: no underline at rest; hover underline; optional → / ↗
+ *  - plain:      unstyled (the parent styles it), still handles external links
+ * External links open in a new tab, announce it, and show ↗ (unless icon="none").
+ */
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+import { isExternalHref, localeFromUrl } from '../../i18n/locales.ts';
+import { s } from '../../i18n/strings.ts';
+
+type Props = Omit<HTMLAttributes<'a'>, 'class'> & {
+  href: string;
+  variant?: 'inline' | 'standalone' | 'plain';
+  /** auto: ↗ for external links only; arrow: → (or ↗ if external); none. */
+  icon?: 'auto' | 'arrow' | 'none';
+  iconSize?: 's' | 'm';
+  /** Animate the icon on hover/focus (rows, menus); off for quiet lists like the footer. */
+  nudge?: boolean;
+  external?: boolean;
+  class?: string;
+};
+const {
+  href,
+  variant = 'standalone',
+  icon = 'auto',
+  iconSize = 's',
+  nudge = true,
+  external,
+  class: className,
+  ...rest
+} = Astro.props;
+const isExternal = external ?? isExternalHref(href, Astro.site);
+const showIcon = icon === 'arrow' || (icon === 'auto' && isExternal);
+const note = isExternal ? s('opensNewTab', localeFromUrl(Astro.url)) : null;
+const variants = {
+  inline:
+    'underline decoration-1 underline-offset-[0.18em] transition-[text-decoration-color,text-decoration-thickness] duration-(--dur-fast) ease-out hover:decoration-2 hover:decoration-(--accent-text)',
+  standalone:
+    'inline-flex min-h-11 items-center gap-2 no-underline hover:underline hover:decoration-1 hover:underline-offset-[0.25em]',
+  plain: '',
+};
+---
+
+<a
+  class:list={['group/action', variants[variant], className]}
+  href={href}
+  target={isExternal ? '_blank' : undefined}
+  rel={isExternal ? 'noopener' : undefined}
+  {...rest}
+><slot />{note && <span class="sr-only"> {note}</span>}{
+    showIcon && (
+      <Icon
+        name={isExternal ? 'arrow-up-right' : 'arrow-right'}
+        size={iconSize}
+        nudge={nudge ? (isExternal ? 'diag' : 'x') : undefined}
+      />
+    )
+  }</a
+>

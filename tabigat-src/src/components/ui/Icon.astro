@@ -1,0 +1,45 @@
+---
+/**
+ * Line icon from the inline sprite (IconSprite.astro): 24 px grid, 1.5 px
+ * stroke, square caps — set as SVG attributes, so no CSS is needed.
+ * Arrows are always icons: Commissioner has no arrow glyphs.
+ *
+ * `nudge` moves the icon when the nearest `group/action` ancestor (Button,
+ * Link, IndexRow) is hovered or keyboard-focused (MOTION_SYSTEM.md §6).
+ */
+interface Props {
+  name: string;
+  size?: 's' | 'm' | 'l' | 'xl';
+  nudge?: 'x' | 'diag';
+  class?: string;
+  /** Accessible label; omit for decorative icons. */
+  label?: string;
+  strokeWidth?: number;
+}
+const { name, size = 'm', nudge, class: className, label, strokeWidth = 1.5 } = Astro.props;
+const id = name.startsWith('d-') ? name : `i-${name}`;
+const sizes = {
+  s: 'size-[1em]',
+  m: 'size-[1.25em]',
+  l: 'size-6',
+  xl: 'size-(--size-domain-icon)',
+};
+const nudges = {
+  x: 'transition-transform duration-(--dur-base) ease-out motion-safe:group-hover/action:translate-x-1 motion-safe:group-focus-visible/action:translate-x-1',
+  diag: 'transition-transform duration-(--dur-base) ease-out motion-safe:group-hover/action:translate-x-0.5 motion-safe:group-hover/action:-translate-y-0.5 motion-safe:group-focus-visible/action:translate-x-0.5 motion-safe:group-focus-visible/action:-translate-y-0.5',
+};
+---
+
+<svg
+  class:list={['icon shrink-0', sizes[size], nudge && nudges[nudge], className]}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={strokeWidth}
+  stroke-linecap="square"
+  stroke-linejoin="miter"
+  aria-hidden={label ? undefined : 'true'}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  focusable="false"><use href={`#${id}`}></use></svg
+>

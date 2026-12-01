@@ -1,0 +1,81 @@
+---
+/**
+ * About & help (HOMEPAGE_PLAN.md §9). The about text is the product's own,
+ * verbatim (src/i18n/about.ts); help links point at the real instruction assets.
+ */
+import Section from '../layout/Section.astro';
+import Container from '../layout/Container.astro';
+import Split from '../layout/Split.astro';
+import SectionHeader from '../layout/SectionHeader.astro';
+import IndexList from '../ui/IndexList.astro';
+import IndexRow from '../ui/IndexRow.astro';
+import Button from '../ui/Button.astro';
+import Link from '../ui/Link.astro';
+import DomainMark from '../ui/DomainMark.astro';
+import { ABOUT } from '../../i18n/about.ts';
+import { DOMAINS } from '../../config/domains.ts';
+import { legacyHref, legacyAsset, EXTERNAL, INSTRUCTION_ASSETS } from '../../config/site.ts';
+import type { Locale } from '../../i18n/locales.ts';
+import { s } from '../../i18n/strings.ts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+/** Render "<0>url</0>" placeholders from the live strings as links. */
+function withLink(text: string): { before: string; url: string | null; after: string } {
+  const m = text.match(/^(.*?)<0>(.*?)<\/0>(.*)$/s);
+  if (!m) return { before: text, url: null, after: '' };
+  return { before: m[1] ?? '', url: m[2] ?? null, after: m[3] ?? '' };
+}
+const p1 = withLink(ABOUT.description1[locale]);
+const p2 = withLink(ABOUT.description2[locale]);
+const pages = s('pdfPages', locale);
+---
+
+<Section labelledby="about-title">
+  <Container>
+    <Split a={6} gap={1} b={5}>
+      <Fragment slot="start">
+        <SectionHeader eyebrow={s('aboutEyebrow', locale)} title={s('aboutTitle', locale)} titleId="about-title" titleClass="max-w-[16ch]" />
+        <div class="t-body mt-8 max-w-(--measure) space-y-4 text-(--text-2)">
+          <p>{p2.before}{p2.url && <Link href={p2.url} variant="inline" external={false}>{p2.url.replace('https://', '')}</Link>}{p2.after}</p>
+          <ul role="list" class="flex flex-wrap gap-x-6 gap-y-2 font-sans text-(length:--text-ui) text-(--text)">
+            {
+              ABOUT.directions[locale].map((d, i) => (
+                <li class="flex">{DOMAINS[i] ? <DomainMark domain={DOMAINS[i].key} size="s">{d}</DomainMark> : d}</li>
+              ))
+            }
+          </ul>
+          <p>{p1.before}{p1.url && <Link href={EXTERNAL.ndbEcology} variant="inline" icon="none">{p1.url.replace('https://', '')}</Link>}{p1.after}</p>
+        </div>
+        <Button href={legacyHref(locale, '/about')} variant="text" class="mt-8 self-start">{s('aboutMore', locale)}</Button>
+      </Fragment>
+      <div slot="end" class="lg:pt-16">
+        <h3 class="t-heading-m mb-6">{s('helpTitle', locale)}</h3>
+        <IndexList>
+          <IndexRow
+            href={legacyAsset(INSTRUCTION_ASSETS.registrationPdf.path)}
+            title={s('helpRegistrationPdf', locale)}
+            meta={`PDF · ${INSTRUCTION_ASSETS.registrationPdf.pages} ${pages}`}
+            icon="download"
+            iconSize="s"
+            density="snug"
+          />
+          <IndexRow
+            href={legacyAsset(INSTRUCTION_ASSETS.manualPdf.path)}
+            title={s('helpManualPdf', locale)}
+            meta={`PDF · ${INSTRUCTION_ASSETS.manualPdf.pages} ${pages}`}
+            icon="download"
+            iconSize="s"
+            density="snug"
+          />
+          <IndexRow href={legacyHref(locale, '/instructions')} title={s('helpAllInstructions', locale)} iconSize="s" density="snug" />
+          <IndexRow href={legacyHref(locale, '/contacts')} title={s('navContacts', locale)} iconSize="s" density="snug" />
+          <IndexRow href={EXTERNAL.feedbackTelegram} title={`${s('navFeedback', locale)} · Telegram`} iconSize="s" density="snug" />
+        </IndexList>
+      </div>
+    </Split>
+  </Container>
+</Section>

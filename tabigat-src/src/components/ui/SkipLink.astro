@@ -1,0 +1,13 @@
+---
+/** Skip link: the first focusable element; visible only on keyboard focus. */
+interface Props {
+  href: string;
+}
+const { href } = Astro.props;
+---
+
+<a
+  href={href}
+  class="fixed top-2 left-2 z-1000 -translate-y-[200%] bg-gold px-4 py-3 font-medium text-ink no-underline focus-visible:translate-y-0 focus-visible:shadow-none focus-visible:outline-2 focus-visible:outline-ink"
+  ><slot /></a
+>

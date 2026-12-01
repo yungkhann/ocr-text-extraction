@@ -1,0 +1,24 @@
+---
+/**
+ * Home hero (HOMEPAGE_PLAN.md §4) — a PageHero: the land, one line about what
+ * Tabigat is, and the way into the map.
+ */
+import PageHero from '../media/PageHero.astro';
+import Button from '../ui/Button.astro';
+import type { Photo } from '../../lib/photos.ts';
+import { localePath, type Locale } from '../../i18n/locales.ts';
+import { s } from '../../i18n/strings.ts';
+
+interface Props {
+  locale: Locale;
+  photo: Photo | undefined;
+}
+const { locale, photo } = Astro.props;
+---
+
+<PageHero photo={photo} locale={locale} title={s('heroTitle', locale)} lead={s('heroLead', locale)}>
+  <Fragment slot="actions">
+    <Button href={localePath(locale, 'map')} size="l" class="max-sm:w-full">{s('openMap', locale)}</Button>
+    <Button href="#services" variant="text">{s('onlineServices', locale)}</Button>
+  </Fragment>
+</PageHero>

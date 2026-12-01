@@ -1,0 +1,42 @@
+---
+/**
+ * Section header — the repeated Atlas rhythm (DESIGN_DIRECTION.md §9):
+ * eyebrow (true category) → one-sentence heading → short lead. Reveals as a
+ * staggered group (MOTION_SYSTEM.md §3.1).
+ */
+import Heading from '../ui/Heading.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  titleId?: string;
+  lead?: string;
+  level?: 2 | 3;
+  size?: 'display-l' | 'display-m' | 'heading-l';
+  /** Max heading width (Tailwind class, e.g. "max-w-[18ch]"). */
+  titleClass?: string;
+  leadMeasure?: 'narrow' | 'default' | 'none';
+  reveal?: boolean;
+  class?: string;
+}
+const {
+  eyebrow,
+  title,
+  titleId,
+  lead,
+  level = 2,
+  size = 'display-m',
+  titleClass,
+  leadMeasure = 'narrow',
+  reveal = true,
+  class: className,
+} = Astro.props;
+const measures = { narrow: 'max-w-(--measure-narrow)', default: 'max-w-(--measure)', none: '' };
+---
+
+<header data-reveal={reveal ? '' : undefined} class={className}>
+  {eyebrow && <span class="t-label mb-4 block text-(--text-3)">{eyebrow}</span>}
+  <Heading level={level} size={size} id={titleId} class={titleClass}>{title}</Heading>
+  {lead && <p class:list={['t-lead mt-6', measures[leadMeasure]]}>{lead}</p>}
+  <slot />
+</header>

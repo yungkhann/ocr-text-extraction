@@ -1,118 +1,705 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-23T17:45:00Z",
+  "generatedAt": "2026-12-02T00:00:00Z",
   "title": "Design System: AREMCA",
   "extensions": {
     "colorMeta": {
-      "gold": { "role": "primary", "displayName": "Assay Gold", "canonical": "#c9962c" },
-      "gold-deep": { "role": "primary", "displayName": "Deep Gold", "canonical": "#a97a1d" },
-      "gold-nav": { "role": "primary", "displayName": "Nav Gold", "canonical": "#ba8b2a" },
-      "gold-light": { "role": "primary", "displayName": "Lamp Gold", "canonical": "#e3b452" },
-      "accent-red": { "role": "secondary", "displayName": "Signal Red", "canonical": "#fc5f45" },
-      "accent-teal": { "role": "secondary", "displayName": "Survey Teal", "canonical": "#38c695" },
-      "accent-violet": { "role": "secondary", "displayName": "Spectral Violet", "canonical": "#b27cf5" },
-      "accent-amber": { "role": "secondary", "displayName": "Amber Ore", "canonical": "#f2a93b" },
-      "ink": { "role": "neutral", "displayName": "Ledger Ink", "canonical": "#1d1d1f" },
-      "stone": { "role": "neutral", "displayName": "Stone", "canonical": "#f3f2ee" },
-      "night": { "role": "neutral", "displayName": "Night", "canonical": "#121214" },
-      "space": { "role": "neutral", "displayName": "Deep Space", "canonical": "#02040a" }
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(38% 0.000 89.9)",
+          "oklch(49% 0.000 89.9)",
+          "oklch(61% 0.000 89.9)",
+          "oklch(72% 0.000 89.9)",
+          "oklch(84% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "chalk": {
+        "role": "neutral",
+        "displayName": "Chalk",
+        "canonical": "#f6f8f9",
+        "tonalRamp": [
+          "oklch(15% 0.003 228.8)",
+          "oklch(26% 0.003 228.8)",
+          "oklch(38% 0.003 228.8)",
+          "oklch(49% 0.003 228.8)",
+          "oklch(61% 0.003 228.8)",
+          "oklch(72% 0.003 228.8)",
+          "oklch(84% 0.003 228.8)",
+          "oklch(95% 0.003 228.8)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#eef2f5",
+        "tonalRamp": [
+          "oklch(15% 0.006 239.8)",
+          "oklch(26% 0.006 239.8)",
+          "oklch(38% 0.006 239.8)",
+          "oklch(49% 0.006 239.8)",
+          "oklch(61% 0.006 239.8)",
+          "oklch(72% 0.006 239.8)",
+          "oklch(84% 0.006 239.8)",
+          "oklch(95% 0.006 239.8)"
+        ]
+      },
+      "sky": {
+        "role": "neutral",
+        "displayName": "Sky",
+        "canonical": "#e9eef2",
+        "tonalRamp": [
+          "oklch(15% 0.008 241.7)",
+          "oklch(26% 0.008 241.7)",
+          "oklch(38% 0.008 241.7)",
+          "oklch(49% 0.008 241.7)",
+          "oklch(61% 0.008 241.7)",
+          "oklch(72% 0.008 241.7)",
+          "oklch(84% 0.008 241.7)",
+          "oklch(95% 0.008 241.7)"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "#061433",
+        "tonalRamp": [
+          "oklch(15% 0.065 262.9)",
+          "oklch(26% 0.065 262.9)",
+          "oklch(38% 0.065 262.9)",
+          "oklch(49% 0.065 262.9)",
+          "oklch(61% 0.065 262.9)",
+          "oklch(72% 0.065 262.9)",
+          "oklch(84% 0.065 262.9)",
+          "oklch(95% 0.065 262.9)"
+        ]
+      },
+      "space": {
+        "role": "neutral",
+        "displayName": "Deep Space",
+        "canonical": "#030a1d",
+        "tonalRamp": [
+          "oklch(15% 0.043 262.5)",
+          "oklch(26% 0.043 262.5)",
+          "oklch(38% 0.043 262.5)",
+          "oklch(49% 0.043 262.5)",
+          "oklch(61% 0.043 262.5)",
+          "oklch(72% 0.043 262.5)",
+          "oklch(84% 0.043 262.5)",
+          "oklch(95% 0.043 262.5)"
+        ]
+      },
+      "map-ground": {
+        "role": "neutral",
+        "displayName": "Map Ground",
+        "canonical": "#061426",
+        "tonalRamp": [
+          "oklch(15% 0.042 254.9)",
+          "oklch(26% 0.042 254.9)",
+          "oklch(38% 0.042 254.9)",
+          "oklch(49% 0.042 254.9)",
+          "oklch(61% 0.042 254.9)",
+          "oklch(72% 0.042 254.9)",
+          "oklch(84% 0.042 254.9)",
+          "oklch(95% 0.042 254.9)"
+        ]
+      },
+      "navy": {
+        "role": "primary",
+        "displayName": "Brand Navy",
+        "canonical": "#002060",
+        "tonalRamp": [
+          "oklch(15% 0.120 261.3)",
+          "oklch(26% 0.120 261.3)",
+          "oklch(38% 0.120 261.3)",
+          "oklch(49% 0.120 261.3)",
+          "oklch(61% 0.120 261.3)",
+          "oklch(72% 0.120 261.3)",
+          "oklch(84% 0.120 261.3)",
+          "oklch(95% 0.120 261.3)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0a1633",
+        "tonalRamp": [
+          "oklch(15% 0.060 264.8)",
+          "oklch(26% 0.060 264.8)",
+          "oklch(38% 0.060 264.8)",
+          "oklch(49% 0.060 264.8)",
+          "oklch(61% 0.060 264.8)",
+          "oklch(72% 0.060 264.8)",
+          "oklch(84% 0.060 264.8)",
+          "oklch(95% 0.060 264.8)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#46526b",
+        "tonalRamp": [
+          "oklch(15% 0.044 264.7)",
+          "oklch(26% 0.044 264.7)",
+          "oklch(38% 0.044 264.7)",
+          "oklch(49% 0.044 264.7)",
+          "oklch(61% 0.044 264.7)",
+          "oklch(72% 0.044 264.7)",
+          "oklch(84% 0.044 264.7)",
+          "oklch(95% 0.044 264.7)"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "#687489",
+        "tonalRamp": [
+          "oklch(15% 0.036 261.6)",
+          "oklch(26% 0.036 261.6)",
+          "oklch(38% 0.036 261.6)",
+          "oklch(49% 0.036 261.6)",
+          "oklch(61% 0.036 261.6)",
+          "oklch(72% 0.036 261.6)",
+          "oklch(84% 0.036 261.6)",
+          "oklch(95% 0.036 261.6)"
+        ]
+      },
+      "ink-4": {
+        "role": "neutral",
+        "displayName": "Ink 4",
+        "canonical": "#858fa3",
+        "tonalRamp": [
+          "oklch(15% 0.032 264.3)",
+          "oklch(26% 0.032 264.3)",
+          "oklch(38% 0.032 264.3)",
+          "oklch(49% 0.032 264.3)",
+          "oklch(61% 0.032 264.3)",
+          "oklch(72% 0.032 264.3)",
+          "oklch(84% 0.032 264.3)",
+          "oklch(95% 0.032 264.3)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#f2f5f8",
+        "tonalRamp": [
+          "oklch(15% 0.005 247.9)",
+          "oklch(26% 0.005 247.9)",
+          "oklch(38% 0.005 247.9)",
+          "oklch(49% 0.005 247.9)",
+          "oklch(61% 0.005 247.9)",
+          "oklch(72% 0.005 247.9)",
+          "oklch(84% 0.005 247.9)",
+          "oklch(95% 0.005 247.9)"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Paper 2",
+        "canonical": "#a9b6cf",
+        "tonalRamp": [
+          "oklch(15% 0.039 263.6)",
+          "oklch(26% 0.039 263.6)",
+          "oklch(38% 0.039 263.6)",
+          "oklch(49% 0.039 263.6)",
+          "oklch(61% 0.039 263.6)",
+          "oklch(72% 0.039 263.6)",
+          "oklch(84% 0.039 263.6)",
+          "oklch(95% 0.039 263.6)"
+        ]
+      },
+      "soft-white": {
+        "role": "neutral",
+        "displayName": "Soft",
+        "canonical": "#e8edf2",
+        "tonalRamp": [
+          "oklch(15% 0.009 247.9)",
+          "oklch(26% 0.009 247.9)",
+          "oklch(38% 0.009 247.9)",
+          "oklch(49% 0.009 247.9)",
+          "oklch(61% 0.009 247.9)",
+          "oklch(72% 0.009 247.9)",
+          "oklch(84% 0.009 247.9)",
+          "oklch(95% 0.009 247.9)"
+        ]
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#8294a5",
+        "tonalRamp": [
+          "oklch(15% 0.033 246.8)",
+          "oklch(26% 0.033 246.8)",
+          "oklch(38% 0.033 246.8)",
+          "oklch(49% 0.033 246.8)",
+          "oklch(61% 0.033 246.8)",
+          "oklch(72% 0.033 246.8)",
+          "oklch(84% 0.033 246.8)",
+          "oklch(95% 0.033 246.8)"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#b4c0cc",
+        "tonalRamp": [
+          "oklch(15% 0.022 248.1)",
+          "oklch(26% 0.022 248.1)",
+          "oklch(38% 0.022 248.1)",
+          "oklch(49% 0.022 248.1)",
+          "oklch(61% 0.022 248.1)",
+          "oklch(72% 0.022 248.1)",
+          "oklch(84% 0.022 248.1)",
+          "oklch(95% 0.022 248.1)"
+        ]
+      },
+      "copper": {
+        "role": "accent",
+        "displayName": "Copper",
+        "canonical": "#c87945",
+        "tonalRamp": [
+          "oklch(15% 0.120 52.4)",
+          "oklch(26% 0.120 52.4)",
+          "oklch(38% 0.120 52.4)",
+          "oklch(49% 0.120 52.4)",
+          "oklch(61% 0.120 52.4)",
+          "oklch(72% 0.120 52.4)",
+          "oklch(84% 0.120 52.4)",
+          "oklch(95% 0.120 52.4)"
+        ]
+      },
+      "copper-highlight": {
+        "role": "accent",
+        "displayName": "Copper Highlight",
+        "canonical": "#e5a16d",
+        "tonalRamp": [
+          "oklch(15% 0.106 57.8)",
+          "oklch(26% 0.106 57.8)",
+          "oklch(38% 0.106 57.8)",
+          "oklch(49% 0.106 57.8)",
+          "oklch(61% 0.106 57.8)",
+          "oklch(72% 0.106 57.8)",
+          "oklch(84% 0.106 57.8)",
+          "oklch(95% 0.106 57.8)"
+        ]
+      },
+      "copper-text": {
+        "role": "accent",
+        "displayName": "Copper Text",
+        "canonical": "#a35d2f",
+        "tonalRamp": [
+          "oklch(15% 0.110 51.8)",
+          "oklch(26% 0.110 51.8)",
+          "oklch(38% 0.110 51.8)",
+          "oklch(49% 0.110 51.8)",
+          "oklch(61% 0.110 51.8)",
+          "oklch(72% 0.110 51.8)",
+          "oklch(84% 0.110 51.8)",
+          "oklch(95% 0.110 51.8)"
+        ]
+      },
+      "copper-ring": {
+        "role": "accent",
+        "displayName": "Copper Ring",
+        "canonical": "rgba(200,121,69,.55)",
+        "tonalRamp": [
+          "oklch(15% 0.120 52.4)",
+          "oklch(26% 0.120 52.4)",
+          "oklch(38% 0.120 52.4)",
+          "oklch(49% 0.120 52.4)",
+          "oklch(61% 0.120 52.4)",
+          "oklch(72% 0.120 52.4)",
+          "oklch(84% 0.120 52.4)",
+          "oklch(95% 0.120 52.4)"
+        ]
+      },
+      "anomaly-deep": {
+        "role": "data",
+        "displayName": "Anomaly Deep",
+        "canonical": "#b3202f",
+        "tonalRamp": [
+          "oklch(15% 0.160 22.3)",
+          "oklch(26% 0.160 22.3)",
+          "oklch(38% 0.160 22.3)",
+          "oklch(49% 0.160 22.3)",
+          "oklch(61% 0.160 22.3)",
+          "oklch(72% 0.160 22.3)",
+          "oklch(84% 0.160 22.3)",
+          "oklch(95% 0.160 22.3)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "rgba(0,32,96,.13)",
+        "tonalRamp": [
+          "oklch(15% 0.120 261.3)",
+          "oklch(26% 0.120 261.3)",
+          "oklch(38% 0.120 261.3)",
+          "oklch(49% 0.120 261.3)",
+          "oklch(61% 0.120 261.3)",
+          "oklch(72% 0.120 261.3)",
+          "oklch(84% 0.120 261.3)",
+          "oklch(95% 0.120 261.3)"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Line Strong",
+        "canonical": "rgba(0,32,96,.3)",
+        "tonalRamp": [
+          "oklch(15% 0.120 261.3)",
+          "oklch(26% 0.120 261.3)",
+          "oklch(38% 0.120 261.3)",
+          "oklch(49% 0.120 261.3)",
+          "oklch(61% 0.120 261.3)",
+          "oklch(72% 0.120 261.3)",
+          "oklch(84% 0.120 261.3)",
+          "oklch(95% 0.120 261.3)"
+        ]
+      },
+      "line-night": {
+        "role": "neutral",
+        "displayName": "Line Night",
+        "canonical": "rgba(216,221,227,.16)",
+        "tonalRamp": [
+          "oklch(15% 0.010 252.8)",
+          "oklch(26% 0.010 252.8)",
+          "oklch(38% 0.010 252.8)",
+          "oklch(49% 0.010 252.8)",
+          "oklch(61% 0.010 252.8)",
+          "oklch(72% 0.010 252.8)",
+          "oklch(84% 0.010 252.8)",
+          "oklch(95% 0.010 252.8)"
+        ]
+      },
+      "line-night-strong": {
+        "role": "neutral",
+        "displayName": "Line Night Strong",
+        "canonical": "rgba(216,221,227,.34)",
+        "tonalRamp": [
+          "oklch(15% 0.010 252.8)",
+          "oklch(26% 0.010 252.8)",
+          "oklch(38% 0.010 252.8)",
+          "oklch(49% 0.010 252.8)",
+          "oklch(61% 0.010 252.8)",
+          "oklch(72% 0.010 252.8)",
+          "oklch(84% 0.010 252.8)",
+          "oklch(95% 0.010 252.8)"
+        ]
+      },
+      "scrim-1": {
+        "role": "neutral",
+        "displayName": "Scrim 1",
+        "canonical": "rgba(6,20,51,.35)",
+        "tonalRamp": [
+          "oklch(15% 0.065 262.9)",
+          "oklch(26% 0.065 262.9)",
+          "oklch(38% 0.065 262.9)",
+          "oklch(49% 0.065 262.9)",
+          "oklch(61% 0.065 262.9)",
+          "oklch(72% 0.065 262.9)",
+          "oklch(84% 0.065 262.9)",
+          "oklch(95% 0.065 262.9)"
+        ]
+      },
+      "scrim-2": {
+        "role": "neutral",
+        "displayName": "Scrim 2",
+        "canonical": "rgba(6,20,51,.6)",
+        "tonalRamp": [
+          "oklch(15% 0.065 262.9)",
+          "oklch(26% 0.065 262.9)",
+          "oklch(38% 0.065 262.9)",
+          "oklch(49% 0.065 262.9)",
+          "oklch(61% 0.065 262.9)",
+          "oklch(72% 0.065 262.9)",
+          "oklch(84% 0.065 262.9)",
+          "oklch(95% 0.065 262.9)"
+        ]
+      },
+      "scrim-3": {
+        "role": "neutral",
+        "displayName": "Scrim 3",
+        "canonical": "rgba(6,20,51,.75)",
+        "tonalRamp": [
+          "oklch(15% 0.065 262.9)",
+          "oklch(26% 0.065 262.9)",
+          "oklch(38% 0.065 262.9)",
+          "oklch(49% 0.065 262.9)",
+          "oklch(61% 0.065 262.9)",
+          "oklch(72% 0.065 262.9)",
+          "oklch(84% 0.065 262.9)",
+          "oklch(95% 0.065 262.9)"
+        ]
+      },
+      "scrim-4": {
+        "role": "neutral",
+        "displayName": "Scrim 4",
+        "canonical": "rgba(6,20,51,.94)",
+        "tonalRamp": [
+          "oklch(15% 0.065 262.9)",
+          "oklch(26% 0.065 262.9)",
+          "oklch(38% 0.065 262.9)",
+          "oklch(49% 0.065 262.9)",
+          "oklch(61% 0.065 262.9)",
+          "oklch(72% 0.065 262.9)",
+          "oklch(84% 0.065 262.9)",
+          "oklch(95% 0.065 262.9)"
+        ]
+      },
+      "capsule-light": {
+        "role": "neutral",
+        "displayName": "Capsule Chalk",
+        "canonical": "rgba(246,248,249,.96)",
+        "tonalRamp": [
+          "oklch(15% 0.003 228.8)",
+          "oklch(26% 0.003 228.8)",
+          "oklch(38% 0.003 228.8)",
+          "oklch(49% 0.003 228.8)",
+          "oklch(61% 0.003 228.8)",
+          "oklch(72% 0.003 228.8)",
+          "oklch(84% 0.003 228.8)",
+          "oklch(95% 0.003 228.8)"
+        ]
+      },
+      "capsule-dark": {
+        "role": "neutral",
+        "displayName": "Capsule Night",
+        "canonical": "rgba(6,20,51,.92)",
+        "tonalRamp": [
+          "oklch(15% 0.003 228.8)",
+          "oklch(26% 0.003 228.8)",
+          "oklch(38% 0.003 228.8)",
+          "oklch(49% 0.003 228.8)",
+          "oklch(61% 0.003 228.8)",
+          "oklch(72% 0.003 228.8)",
+          "oklch(84% 0.003 228.8)",
+          "oklch(95% 0.003 228.8)"
+        ]
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Hero headlines only (Cormorant SC)." },
-      "headline": { "displayName": "Headline", "purpose": "Section statements with one italic gold phrase (Libre Baskerville)." },
-      "label": { "displayName": "Eyebrow", "purpose": "Uppercase section labels with a leading dot." }
+      "hero": {
+        "displayName": "Hero",
+        "purpose": "The hero headline, two lines in the sky of the photograph."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Chapter titles, on the grid's left edge."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The About statement."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Titles of methods, people and the funnel stages."
+      },
+      "small-title": {
+        "displayName": "Small title",
+        "purpose": "Claim and factor titles (Why AREMCA, Evaluate)."
+      },
+      "section-lead": {
+        "displayName": "Section lead",
+        "purpose": "A chapter's lead or note beside its title."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Nav links, roles, row labels; sentence case."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Buttons."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Group labels only (the sources, the boards, the map); never an eyebrow above a heading."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Martian Mono for coordinates, deposit codes and measurements, and the Metal Explorer's figures in table cells and data sheets. Never a label or heading."
+      }
     },
     "shadows": [
-      { "name": "paper-lift", "value": "0 0 25px rgba(0,0,0,.05)", "purpose": "Cards and person tiles at rest." },
-      { "name": "hover-lift", "value": "0 24px 50px -24px rgba(0,0,0,.25)", "purpose": "Cards on hover." }
+      {
+        "name": "text-shade",
+        "value": "text-shadow: 0 1px 24px var(--scrim-1)",
+        "purpose": "The hero headline over the photograph; the second line takes var(--scrim-2)."
+      },
+      {
+        "name": "map-halo",
+        "value": "text-shadow: var(--halo)",
+        "purpose": "Place names over satellite imagery."
+      },
+      {
+        "name": "sheet",
+        "value": "0 0 0 1px var(--line), 0 18px 40px -26px var(--scrim-1)",
+        "purpose": "The archive sheet, a document lifted off the chalk ground."
+      }
     ],
     "motion": [
-      { "name": "ease-house", "value": "cubic-bezier(.22,1,.36,1)", "purpose": "Reveals, header, button dot; all motion on the company page." },
-      { "name": "ease-explorer", "value": "cubic-bezier(.2,.7,.2,1)", "purpose": "Explorer step and stagger transitions." }
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Every move: reveals, the button wipe, the nav underline and dot."
+      },
+      {
+        "name": "ease-q",
+        "value": "cubic-bezier(.39,.575,.565,1)",
+        "purpose": "Colour and opacity."
+      },
+      {
+        "name": "fill",
+        "value": "0.35s",
+        "purpose": "The button wipe."
+      },
+      {
+        "name": "title-rise",
+        "value": "SplitText lines, once",
+        "purpose": "Chapter titles."
+      },
+      {
+        "name": "edge-rise",
+        "value": "scaleY via --rise, scrubbed",
+        "purpose": "Horizon edges rise from flat as the boundary scrolls up; static without motion."
+      }
     ],
     "breakpoints": [
-      { "name": "phone", "value": "560px" },
-      { "name": "nav-collapse", "value": "860px" },
-      { "name": "tablet", "value": "1024px" }
+      {
+        "name": "menu",
+        "value": "1080px"
+      },
+      {
+        "name": "split-heads",
+        "value": "1024px"
+      },
+      {
+        "name": "flow",
+        "value": "899px"
+      },
+      {
+        "name": "phone",
+        "value": "599px"
+      }
     ]
   },
   "components": [
     {
-      "name": "Gold Button",
+      "name": "Primary Button",
       "kind": "button",
-      "refersTo": "button-gold",
-      "description": "Primary action pill with a leading dot.",
-      "html": "<a class=\"ds-btn-gold\" href=\"#\">Active licences</a>",
-      "css": ".ds-btn-gold{display:inline-flex;align-items:center;gap:10px;font-family:Poppins,Arial,sans-serif;font-weight:500;font-size:14px;letter-spacing:.06em;text-transform:uppercase;height:50px;padding:0 30px;border-radius:30px;text-decoration:none;color:#fff;background:#c9962c;transition:transform .4s cubic-bezier(.22,1,.36,1)} .ds-btn-gold::before{content:\"\";width:7px;height:7px;border-radius:50%;background:currentColor;transition:transform .4s cubic-bezier(.22,1,.36,1)} .ds-btn-gold:hover{transform:translateY(-2px)} .ds-btn-gold:hover::before{transform:scale(1.6)} .ds-btn-gold:focus-visible{outline:2px solid #c9962c;outline-offset:3px}"
+      "refersTo": "button-primary",
+      "description": "The main action on light grounds: Brand Navy, a Copper Highlight panel wipes up under pointer or focus.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">See the four licences <span class=\"ds-arrow\"></span></a>",
+      "css": ".ds-btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:14px;min-height:44px;padding:0 20px;border:0;border-radius:6px;font-family:\"EB Garamond\",Garamond,\"Times New Roman\",serif;font-size:15px;font-weight:500;line-height:1;text-decoration:none;cursor:pointer;transition:color .3s cubic-bezier(.39,.575,.565,1)} .ds-btn::before{content:\"\";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:var(--wipe);transform:translateY(101%);transition:transform .35s cubic-bezier(.16,1,.3,1)} .ds-btn:hover::before,.ds-btn:focus-visible::before{transform:none} .ds-btn:focus-visible{outline:2px solid var(--ring);outline-offset:3px} .ds-arrow{position:relative;width:16px;height:1px;background:currentColor} .ds-arrow::after{content:\"\";position:absolute;right:0;top:-3px;width:6px;height:6px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)} .ds-btn-primary{--wipe:#e5a16d;--ring:#002060;background:#002060;color:#fff} .ds-btn-primary:hover,.ds-btn-primary:focus-visible{color:#061433}"
     },
     {
-      "name": "Dark Button",
+      "name": "Primary Button on Dark",
       "kind": "button",
-      "refersTo": "button-dark",
-      "description": "Secondary action pill.",
-      "html": "<a class=\"ds-btn-dark\" href=\"#\">Our platform</a>",
-      "css": ".ds-btn-dark{display:inline-flex;align-items:center;gap:10px;font-family:Poppins,Arial,sans-serif;font-weight:500;font-size:14px;letter-spacing:.06em;text-transform:uppercase;height:50px;padding:0 30px;border-radius:30px;text-decoration:none;color:#fff;background:#2d2e2d} .ds-btn-dark::before{content:\"\";width:7px;height:7px;border-radius:50%;background:currentColor} .ds-btn-dark:hover{transform:translateY(-2px)} .ds-btn-dark:focus-visible{outline:2px solid #c9962c;outline-offset:3px}"
+      "refersTo": "button-primary-on-dark",
+      "description": "The main action on night grounds (the hero, the close): Copper Highlight with a Night label, a Paper panel wipes up.",
+      "html": "<div style=\"background:#061433;padding:24px\"><a class=\"ds-btn ds-btn-dark\" href=\"#\">See the four licences <span class=\"ds-arrow\"></span></a></div>",
+      "css": ".ds-btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:14px;min-height:44px;padding:0 20px;border:0;border-radius:6px;font-family:\"EB Garamond\",Garamond,\"Times New Roman\",serif;font-size:15px;font-weight:500;line-height:1;text-decoration:none;cursor:pointer;transition:color .3s cubic-bezier(.39,.575,.565,1)} .ds-btn::before{content:\"\";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:var(--wipe);transform:translateY(101%);transition:transform .35s cubic-bezier(.16,1,.3,1)} .ds-btn:hover::before,.ds-btn:focus-visible::before{transform:none} .ds-btn:focus-visible{outline:2px solid var(--ring);outline-offset:3px} .ds-arrow{position:relative;width:16px;height:1px;background:currentColor} .ds-arrow::after{content:\"\";position:absolute;right:0;top:-3px;width:6px;height:6px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)} .ds-btn-dark{--wipe:#f2f5f8;--ring:#e5a16d;background:#e5a16d;color:#061433}"
     },
     {
-      "name": "Eyebrow",
-      "kind": "custom",
-      "description": "Uppercase section label with a leading dot.",
-      "html": "<div class=\"ds-eyebrow\">Our services</div>",
-      "css": ".ds-eyebrow{font-family:Poppins,Arial,sans-serif;font-weight:500;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#a97a1d;display:flex;align-items:center;gap:10px} .ds-eyebrow::before{content:\"\";width:8px;height:8px;border-radius:50%;background:currentColor}"
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "The second action: an outline that wipes to Ink.",
+      "html": "<a class=\"ds-btn ds-btn-ghost\" href=\"#\">How we evaluate ground <span class=\"ds-arrow\"></span></a>",
+      "css": ".ds-btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:14px;min-height:44px;padding:0 20px;border:0;border-radius:6px;font-family:\"EB Garamond\",Garamond,\"Times New Roman\",serif;font-size:15px;font-weight:500;line-height:1;text-decoration:none;cursor:pointer;transition:color .3s cubic-bezier(.39,.575,.565,1)} .ds-btn::before{content:\"\";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:var(--wipe);transform:translateY(101%);transition:transform .35s cubic-bezier(.16,1,.3,1)} .ds-btn:hover::before,.ds-btn:focus-visible::before{transform:none} .ds-btn:focus-visible{outline:2px solid var(--ring);outline-offset:3px} .ds-arrow{position:relative;width:16px;height:1px;background:currentColor} .ds-arrow::after{content:\"\";position:absolute;right:0;top:-3px;width:6px;height:6px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)} .ds-btn-ghost{--wipe:#0a1633;--ring:#002060;background:transparent;color:#0a1633;box-shadow:inset 0 0 0 1px rgba(0,32,96,.3)} .ds-btn-ghost:hover,.ds-btn-ghost:focus-visible{color:#fff}"
     },
     {
-      "name": "Base-rule Card",
-      "kind": "card",
-      "refersTo": "card",
-      "description": "White card with a soft shadow and a 3px accent rule along the bottom.",
-      "html": "<div class=\"ds-card\" style=\"--c:#38c695\"><h5>Data-Driven Targeting</h5><p>AI reads ~50M archive pages in under 1% of manual time.</p></div>",
-      "css": ".ds-card{background:#fff;border-radius:16px;box-shadow:0 0 25px rgba(0,0,0,.05);border-bottom:3px solid var(--c);padding:34px 28px 30px;font-family:Poppins,Arial,sans-serif;color:#5f5f5f;max-width:280px;transition:box-shadow .5s} .ds-card:hover{box-shadow:0 24px 50px -24px rgba(0,0,0,.25)} .ds-card h5{font-weight:500;font-size:20px;line-height:1.45;color:#313131;margin:0 0 8px} .ds-card p{margin:0;font-size:14.5px;line-height:1.75}"
-    },
-    {
-      "name": "Nav Link",
+      "name": "Capsule Navigation",
       "kind": "nav",
-      "refersTo": "nav-link",
-      "description": "Gold header link with a growing underline.",
-      "html": "<nav class=\"ds-nav\"><a href=\"#\">About us</a><a href=\"#\">Licences</a><a href=\"#\">Metal Explorer</a></nav>",
-      "css": ".ds-nav{display:flex;gap:26px;font-family:Poppins,Arial,sans-serif} .ds-nav a{text-decoration:none;color:#ba8b2a;font-weight:500;font-size:14.5px;position:relative} .ds-nav a::after{content:\"\";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.22,1,.36,1)} .ds-nav a:hover::after{transform:scaleX(1);transform-origin:left} .ds-nav a:focus-visible{outline:2px solid #c9962c;outline-offset:3px}"
+      "refersTo": "capsule",
+      "description": "The floating capsule header: a solid Chalk (or Night) fill with an inset hairline, no blur or shadow; six 44px links, a copper dot under the section in view, Contact as the one button.",
+      "html": "<nav class=\"ds-cap\"><b class=\"ds-logo\">AREMCA</b><a href=\"#\" aria-current=\"true\">About</a><a href=\"#\">Archives</a><a href=\"#\">Method</a><a class=\"ds-cta\" href=\"#\">Contact</a></nav>",
+      "css": ".ds-cap{display:flex;align-items:center;gap:26px;min-height:60px;padding:0 8px 0 20px;border-radius:20px;background:rgba(246,248,249,.96);box-shadow:inset 0 0 0 1px rgba(0,32,96,.1);font-family:\"EB Garamond\",Garamond,\"Times New Roman\",serif;font-size:14px;font-weight:500} .ds-logo{margin-right:auto;color:#002060;letter-spacing:.04em} .ds-cap a{position:relative;display:flex;align-items:center;min-height:44px;color:#0a1633;text-decoration:none} .ds-cap a[aria-current]::before{content:\"\";position:absolute;left:50%;bottom:0;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#c87945} .ds-cap a:focus-visible{outline:2px solid #002060;outline-offset:2px} .ds-cap .ds-cta{padding:0 16px;border-radius:6px;background:#002060;color:#fff}"
     },
     {
-      "name": "Explorer Step Tab",
-      "kind": "chip",
-      "refersTo": "explorer-step-current",
-      "description": "Learning-trail step on the dark stage; current step is a gold chip.",
-      "html": "<div class=\"ds-steps\"><button class=\"ds-step\" aria-current=\"step\">Meet it</button><button class=\"ds-step\">History</button><button class=\"ds-step\">Price story</button></div>",
-      "css": ".ds-steps{display:flex;gap:4px;background:#121214;padding:8px;border-radius:12px} .ds-step{font-family:Poppins,Arial,sans-serif;font-size:13.5px;font-weight:500;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:#AEB8C6;cursor:pointer} .ds-step[aria-current]{background:#c9962c;color:#fff} .ds-step:focus-visible{outline:2px solid #FFD36B;outline-offset:2px}"
+      "name": "Ruled Rows",
+      "kind": "custom",
+      "description": "The page's list pattern: a label column and a text column, hairlines above and between (About, the codes, the sources, the A to D ledger).",
+      "html": "<dl class=\"ds-rows\"><div><dt>What</dt><dd>Exploration for heavy rare earths, niobium, zirconium, beryllium, molybdenum, gold and copper on four licences in Kazakhstan.</dd></div><div><dt>How</dt><dd>A proprietary AI platform reads Soviet-era geological archives in the original Russian.</dd></div></dl>",
+      "css": ".ds-rows{margin:0;border-top:1px solid rgba(0,32,96,.13);font-family:\"EB Garamond\",Garamond,\"Times New Roman\",serif;} .ds-rows>div{display:grid;grid-template-columns:120px 1fr;gap:6px 24px;padding:18px 0;border-bottom:1px solid rgba(0,32,96,.13)} .ds-rows dt{font-size:15px;font-weight:600;color:#0a1633} .ds-rows dd{margin:0;color:#46526b;font-size:16px;line-height:1.5}"
+    },
+    {
+      "name": "Hairline Columns",
+      "kind": "custom",
+      "description": "Groups of claims (Why AREMCA, the six factors): columns opened by a stronger hairline, no fill, radius or shadow.",
+      "html": "<div class=\"ds-cols\"><div><h4>Vast resources</h4><p>Tier-1 potential in rare earths (REE), copper, gold and tungsten.</p></div><div><h4>Local relationships</h4><p>Seven years of trust at every level of government.</p></div></div>",
+      "css": ".ds-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;font-family:\"EB Garamond\",Garamond,\"Times New Roman\",serif;} .ds-cols>div{padding-top:18px;border-top:1px solid rgba(0,32,96,.3)} .ds-cols h4{margin:0 0 10px;font-size:21px;font-weight:500;color:#0a1633} .ds-cols p{margin:0;font-size:16px;line-height:1.5;color:#46526b}"
+    },
+    {
+      "name": "Licence Card",
+      "kind": "card",
+      "description": "Each licence is the map's button for its site: name with its copper key, metals in words, the approved symbols in mono, then a square Sentinel-2 plate; the top rule draws in copper when selected.",
+      "html": "<div style=\"background:#061426;padding:20px\"><div class=\"ds-site\" aria-pressed=\"true\"><b>Sayak</b><span>Gold, copper, molybdenum</span><code>Skarn Au-Cu-Mo</code><i></i></div></div>",
+      "css": ".ds-site{position:relative;display:grid;gap:6px;max-width:300px;padding:20px;border-radius:20px;background:rgba(6,20,38,.84);box-shadow:inset 0 0 0 1px rgba(216,221,227,.16);font-family:\"EB Garamond\",Garamond,\"Times New Roman\",serif;color:#e8edf2} .ds-site b{font-size:24px;font-weight:400;color:#e5a16d} .ds-site b::before{content:\"\";display:inline-block;width:7px;height:7px;margin-right:10px;border-radius:50%;background:#e5a16d;vertical-align:middle} .ds-site span{font-size:15px} .ds-site code{font:500 11px/1.4 \"Martian Mono\",monospace;color:#a9b6cf} .ds-site i{display:block;height:120px;margin-top:10px;background:linear-gradient(135deg,#6b5a3e,#a08a62)} .ds-site::after{content:\"\";position:absolute;left:20px;right:20px;top:0;height:1px;background:#e5a16d}"
+    },
+    {
+      "name": "Chapter Head",
+      "kind": "custom",
+      "description": "Every chapter: the title on the grid's left edge, its lead or note beside it from 1024px.",
+      "html": "<div class=\"ds-head\"><h2>AREMCA exploration licences: four prioritised sites.</h2><p>All four are in Kazakhstan. A licence is government permission to explore an area.</p></div>",
+      "css": ".ds-head{display:grid;grid-template-columns:7fr 5fr;gap:24px;align-items:end;font-family:\"EB Garamond\",Garamond,\"Times New Roman\",serif;} .ds-head h2{margin:0;font-size:48px;font-weight:400;line-height:.98;letter-spacing:-.015em;color:#0a1633;text-wrap:balance} .ds-head p{margin:0;font-size:18px;line-height:1.45;color:#46526b}"
     }
   ],
   "narrative": {
-    "northStar": "The Lamplit Ledger",
-    "overview": "AREMCA reads like a well-bound investor document that has learnt to move. The pages are white and stone-grey paper. Large serif headlines carry one italic gold phrase, and small uppercase gold labels mark each section. Cards are white with soft shadows and a thin coloured rule along the bottom. Interactive and data-heavy moments sit on dark rounded \"stages\", like exhibits under a lamp: the licence globe, the Explorer's hero, its periodic table and its element viewer. A gold ribbon drawn by scrolling ties sections together.",
+    "northStar": "Read the Ground",
+    "overview": "A plain company page with one photograph to open it and one night chapter in the middle. The ground itself carries the design: real elevation transects cut the boundaries, real archive sheets and satellite plates are the pictures, and the interface adds only rules, one family of type and one accent.",
     "keyCharacteristics": [
-      "Paper and stone surfaces, with dark stages reserved for interactive or data content.",
-      "Serif headlines with one italic gold phrase. Poppins does all the UI and body work.",
-      "Four accent colours (red, teal, violet, amber). They mark categories as base rules and icons, never as large fills.",
-      "Gold pill buttons with a small leading dot.",
-      "Motion is staged: loader, rise-in reveals and the scroll ribbon. All of it must stand down for reduced motion."
+      "**Order**: hero, About (with Why AREMCA), Archives (with the sources), Method (three methods, then how they combine), Evaluate, the traction funnel, Licences, Management, Contact.",
+      "**Grounds**: white and chalk for the light chapters; Night for the hero and the close; Map Ground for the night chapter (Evaluate, the funnel and the licences read as one ground, no seam).",
+      "**Horizon edges**: every boundary between night and light is cut along a real elevation transect of the Sayak hills. Boundaries between two light grounds are straight.",
+      "**One voice**: EB Garamond, the Garamond of the AREMCA wordmark (lining figures). Display at regular weight; titles, labels and controls a step heavier (500) in sentence case; small capitals (600) for metadata only. Martian Mono for data only.",
+      "**One accent**: copper, spent where something is happening or can be done (list below)."
     ],
     "rules": [
-      { "name": "The One Gold Phrase Rule", "body": "Each headline puts at most one phrase in italic Deep Gold (or Lamp Gold on dark). The gold marks the point of the sentence.", "section": "colors" },
-      { "name": "The Accents-Are-Rules Rule", "body": "Red, teal, violet and amber appear as 3–4 px base rules, icons and small labels. They never fill large surfaces.", "section": "colors" },
-      { "name": "The Serif States, Sans Works Rule", "body": "Serifs are for statements and names. Poppins is for anything you read in order to act: buttons, labels, data and body copy.", "section": "typography" },
-      { "name": "The Lamp-Not-Shadow Rule", "body": "Dark stages get light from inner radial glows, not from outer shadows.", "section": "elevation" }
+      {
+        "name": "The One Accent Rule",
+        "body": "Copper #c87945 and Copper Highlight #e5a16d; as text on light, Copper Text #a35d2f (5.1:1 on white). Copper is spent only on:",
+        "section": "colors"
+      },
+      {
+        "name": "The Floor Rule",
+        "body": "The floor is 11px on screen and 44px for targets, on both pages, including SVG lettering (measured with the drawing's scale). - Tabular figures where figures stand in columns or count; proportional in prose, except a `.fig` figure. - Acronyms with a title (`<abbr>`) carry a dotted underline, except in the team's names and roles.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ruled List Rule",
+        "body": "Lists are ruled rows: a hairline above and between, a label column and a text column (`.about-how`, `.code-list`, `.src-list`, the A to D ledger). Groups of claims are hairline-topped columns (Why AREMCA, the six factors). - Breakpoints: 1080px (the capsule becomes logo and menu), 1023px, 899px (Method stacks; grids reflow), 599px (phones).",
+        "section": "layout"
+      },
+      {
+        "name": "The Radius Rule",
+        "body": "One rule, in tokens: Documents are square (0): the archive sheet, the Sentinel-2 split and its band tags, the licence plates, the survey, the map. Photographs and panels take `--r-l` (12px on phones to 20px on desktop): the field photographs, the platform screen, the capsule, the open menu, the licence cards. Controls take `--r-s` (6px): buttons, the capsule's call to action, crops inside a panel. Dots and pins are round. No other radius literals are used.",
+        "section": "radius"
+      }
     ],
     "dos": [
-      "Do keep company copy and data exactly as sourced from the pitch deck and USGS. Change design, not facts.",
-      "Do use Deep Gold (#a97a1d), not Assay Gold, for small gold text on paper. Assay Gold is for fills, rules and large type.",
-      "Do keep source and attribution notes visible wherever data is shown.",
-      "Do gate every looping or auto-advancing animation behind reduced motion, and give it a pause control.",
-      "Do reuse the base-rule card, the gold pill and the eyebrow before inventing new patterns."
+      "Show real places and documents. Keep the edge profiles data-true; regenerate them, never draw them.",
+      "Spend copper only on the list above. Keep Brand Navy to its three uses.",
+      "Use the tokens: grounds, text, scrims and radii. Keep text at 11px or more and targets at 44px.",
+      "Keep every section readable without JS and calm under reduced motion."
     ],
     "donts": [
-      "Don't use red, teal, violet or amber as text on white at body sizes. They fail WCAG contrast (2.0–3.1:1).",
-      "Don't put white text on Assay Gold below large-text size. It measures 2.66:1.",
-      "Don't add new Explorer-only colour or font layers. The Explorer currently stacks about 15 theme layers with about 221 !important rules, and it asks for Inter, which is never loaded. Fold new work into the AREMCA tokens above.",
-      "Don't hide content with display:none!important overrides. Remove the content or design it in."
+      "Box lists or claims in filled, rounded, shadowed cards; use rules.",
+      "Set a word or line of a heading in copper.",
+      "Translate `.fz-step` downward in a reveal.",
+      "Draw Kazakhstan outside the licences section.",
+      "Use generated or procedural 3D, or AI imagery."
     ]
   }
 }

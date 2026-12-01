@@ -1,0 +1,29 @@
+---
+/**
+ * Segmented control: a radio group drawn as joined buttons (e.g. the two map
+ * search modes). Native radios keep keyboard behaviour (arrow keys).
+ */
+interface Props {
+  name: string;
+  label: string;
+  options: { value: string; label: string }[];
+  value?: string;
+  class?: string;
+}
+const { name, label, options, value = options[0]?.value, class: className } = Astro.props;
+---
+
+<div
+  role="radiogroup"
+  aria-label={label}
+  class:list={['grid auto-cols-fr grid-flow-col rounded-control border border-line-strong', className]}
+>
+  {
+    options.map((o) => (
+      <label class="relative flex min-h-11 cursor-pointer items-center justify-center px-3 py-2 text-center text-ui-s leading-[1.25] not-first:border-l not-first:border-line-strong has-checked:bg-ink has-checked:font-medium has-checked:text-salt has-focus-visible:shadow-[0_0_0_2px_var(--color-gold)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink">
+        <input type="radio" name={name} value={o.value} checked={o.value === value} class="absolute inset-0 m-0 size-full cursor-pointer opacity-0" />
+        {o.label}
+      </label>
+    ))
+  }
+</div>

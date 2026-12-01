@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A fictional repair workshop used to test Website Studio locally.">
+  <link rel="icon" href="data:,">
+  <title>Fieldwork repair workshop | Studio fixture</title>
+  <style>
+    :root { --paper:#edf3ee; --ink:#183f31; --accent:#a3331a; --line:#9eb5a7; --space:clamp(1.25rem,4vw,4rem); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.6 system-ui,sans-serif; }
+    a { color:inherit; text-underline-offset:.25em; }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid var(--accent); outline-offset:5px; }
+    .skip { position:absolute; left:1rem; top:-5rem; } .skip:focus { top:1rem; background:white; z-index:2; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; padding:1.25rem var(--space); border-bottom:1px solid var(--line); }
+    .brand { font-weight:750; letter-spacing:-.04em; font-size:1.4rem; text-decoration:none; }
+    nav { display:flex; gap:1.5rem; }
+    main { max-width:1320px; margin:auto; padding:var(--space); }
+    .hero { display:grid; grid-template-columns:1.5fr 1fr; gap:var(--space); align-items:end; padding:3rem 0 5rem; }
+    .hero > * { min-width:0; }
+    h1 { font-size:clamp(3rem,7.5vw,7rem); line-height:1.03; letter-spacing:-.065em; font-weight:650; margin:0 0 1.5rem; max-width:11ch; }
+    .lead { font-size:1.2rem; max-width:36ch; }
+    .workbench { border:2px solid var(--ink); padding:clamp(.75rem,3vw,2rem); min-height:16rem; display:flex; flex-direction:column; justify-content:space-between; background:#d3e3d7; }
+    .workbench strong { font-size:clamp(2rem,4vw,3.5rem); line-height:1.1; letter-spacing:-.04em; }
+    .workbench span { padding-top:1rem; }
+    h2 { font-size:clamp(1.6rem,3vw,2.4rem); line-height:1.2; letter-spacing:-.03em; margin:0 0 1rem; }
+    section { border-top:1px solid var(--line); padding:2.5rem 0; }
+    .service { display:grid; grid-template-columns:1fr 2fr; gap:2rem; }
+    p { margin:0 0 1rem; max-width:60ch; }
+    label { display:block; font-weight:650; margin-bottom:.5rem; }
+    input { font:inherit; background:white; color:var(--ink); border:1px solid var(--ink); padding:.8rem; width:min(100%,25rem); }
+    button { font:inherit; font-weight:650; cursor:pointer; background:var(--ink); color:white; border:1px solid var(--ink); padding:.8rem 1.3rem; }
+    .form-row { display:flex; align-items:stretch; gap:.7rem; flex-wrap:wrap; }
+    #feedback { margin-top:1rem; font-weight:650; }
+    footer { padding:1.5rem var(--space); border-top:1px solid var(--line); font-size:.9rem; }
+    @media(max-width:700px) { .hero { grid-template-columns:1fr; padding:2rem 0 3rem; } .workbench { min-height:12rem; } .workbench strong { font-size:clamp(1.75rem,6vw,2.5rem); } .service { grid-template-columns:1fr; gap:.4rem; } nav { gap:1rem; } }
+    @media(prefers-reduced-motion:no-preference) { .workbench { animation:arrive .45s ease-out both; } @keyframes arrive { from { transform:translateY(10px); opacity:.4; } to { transform:none; opacity:1; } } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><a class="brand" href="/">Fieldwork</a><nav aria-label="Main"><a href="#services">Repairs</a><a href="#contact">Contact</a></nav></header>
+  <main id="main" tabindex="-1">
+    <div class="hero"><div><h1>Keep good things going.</h1><p class="lead">A fictional workshop for repairing everyday outdoor equipment.</p><a href="#contact">Ask about a repair</a></div><div class="workbench"><strong>Mend.<br>Maintain.<br>Use again.</strong><span>Equipment deserves another season.</span></div></div>
+    <section id="services" class="service"><h2>What we repair</h2><div><p>Fabric tears, broken zips and worn straps. Bring the item, and we will discuss what is possible before any work starts.</p><p>This is sample content for a local test fixture.</p></div></section>
+    <section id="contact"><h2>Ask about a repair</h2><p>This demo form shows local feedback. It sends no messages.</p><form id="enquiry"><label for="email">Your email</label><div class="form-row"><input id="email" name="email" type="email" autocomplete="email" required><button type="submit">Request details</button></div><p id="feedback" role="status"></p></form></section>
+  </main>
+  <footer>Fieldwork is a fictional business. Local Website Studio test fixture.</footer>
+  <script>
+    document.querySelector('#enquiry').addEventListener('submit', event => {
+      event.preventDefault();
+      document.querySelector('#feedback').textContent = 'Demo request recorded locally. No email was sent.';
+    });
+  </script>
+</body>
+</html>

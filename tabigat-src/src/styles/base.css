@@ -1,0 +1,232 @@
+/*
+ * Global base behaviour — only what Tailwind utilities cannot express:
+ * semantic grounds, body defaults, focus rings, and the typography roles
+ * (reused everywhere, so defined once as Tailwind utilities).
+ * Tailwind's preflight provides the reset.
+ */
+
+@layer base {
+  /*
+   * Grounds: one attribute re-themes everything inside a section
+   * (DESIGN_SYSTEM.md §2.7). Components read these roles through Tailwind's
+   * variable shorthand, e.g. `text-(--text-3)`, `bg-(--primary-bg)`.
+   */
+  :root,
+  [data-ground='light'] {
+    --bg: var(--color-salt);
+    --text: var(--color-ink);
+    --text-2: var(--color-ink-2);
+    --text-3: var(--color-ink-3);
+    --rule: var(--color-line);
+    --control-border: var(--color-line-strong);
+    --hover-fill: var(--color-mist);
+    --accent-text: var(--color-gold-ink);
+    --primary-bg: var(--color-spruce);
+    --primary-bg-hover: var(--color-ink);
+    --primary-text: var(--color-salt);
+    --focus-ring: 0 0 0 2px var(--color-gold);
+    --focus-outline: 2px solid var(--color-ink);
+    --error: var(--color-error);
+  }
+  [data-ground='mist'] {
+    --bg: var(--color-mist);
+    /* Gold-ink fails AA on Mist (4.29:1): accent text falls back to Ink. */
+    --accent-text: var(--color-ink);
+    --hover-fill: var(--color-salt);
+  }
+  [data-ground='dark'],
+  [data-ground='photo'] {
+    --bg: var(--color-spruce);
+    --text: var(--color-salt);
+    --text-2: var(--color-mist);
+    --text-3: var(--color-wormwood);
+    --rule: var(--color-line-dark);
+    --control-border: var(--color-line-dark);
+    --hover-fill: var(--color-spruce-2);
+    --accent-text: var(--color-gold);
+    --primary-bg: var(--color-gold);
+    --primary-bg-hover: var(--color-gold-hover);
+    --primary-text: var(--color-ink);
+    --focus-ring: none;
+    --focus-outline: 2px solid var(--color-gold);
+    --error: var(--color-error-on-dark);
+  }
+  [data-ground='photo'] {
+    --bg: transparent;
+    --control-border: var(--color-salt);
+  }
+  /* Forest-forward grounds (DESIGN_SYSTEM.md §2.1A, §2.6). Text roles verified:
+     Pine — Salt 7.92:1, Mist 7.00:1 (Sage 4.03 / Wormwood 3.83 fail for small text);
+     Forest Mist — Ink 15.05, Ink-2 6.67, Ink-3 4.84 (Gold-ink 4.49 fails → Ink);
+     Sage — only Ink passes (8.29); no forms, captions or data on Sage. */
+  [data-ground='pine'] {
+    --bg: var(--color-pine);
+    --text: var(--color-salt);
+    --text-2: var(--color-mist);
+    --text-3: var(--color-mist);
+    --rule: var(--color-moss);
+    --control-border: var(--color-sage);
+    --hover-fill: color-mix(in srgb, var(--color-pine) 85%, var(--color-salt));
+    --accent-text: var(--color-salt);
+    --primary-bg: var(--color-gold);
+    --primary-bg-hover: var(--color-gold-hover);
+    --primary-text: var(--color-ink);
+    --focus-ring: none;
+    --focus-outline: 2px solid var(--color-gold);
+    --error: var(--color-salt);
+  }
+  [data-ground='forest-mist'] {
+    --bg: var(--color-forest-mist);
+    --accent-text: var(--color-ink);
+    --hover-fill: var(--color-salt);
+  }
+  [data-ground='sage'] {
+    --bg: var(--color-sage);
+    --text-2: var(--color-ink);
+    --text-3: var(--color-ink);
+    --rule: var(--color-moss);
+    --control-border: var(--color-ink-2);
+    --hover-fill: var(--color-forest-mist);
+    --accent-text: var(--color-ink);
+  }
+  [data-ground] {
+    color: var(--text);
+    background-color: var(--bg);
+  }
+
+  html {
+    background: var(--color-salt);
+    color: var(--color-ink);
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
+  body {
+    min-height: 100svh;
+    font-family: var(--font-sans);
+    font-size: var(--text-ui);
+    line-height: 1.4;
+    font-variation-settings: 'FLAR' 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-kerning: normal;
+  }
+  :where(p, h1, h2, h3, h4, li, dd, figcaption) {
+    overflow-wrap: break-word;
+  }
+  :lang(ru) :is(h1, h2, h3) {
+    hyphens: auto;
+  }
+
+  /* Focus: always visible for keyboard users (DESIGN_SYSTEM.md §7.4). */
+  :focus-visible {
+    outline: var(--focus-outline);
+    outline-offset: 2px;
+    box-shadow: var(--focus-ring);
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline: 2px solid Highlight;
+    }
+  }
+}
+
+/* ── Typography roles (DESIGN_SYSTEM.md §3.2) ─────────────────────────────── */
+@utility t-display-xl {
+  font-family: var(--font-sans);
+  font-variation-settings: 'FLAR' 100;
+  letter-spacing: var(--tracking-display);
+  font-weight: 250;
+  font-size: var(--text-display-xl);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+@utility t-display-l {
+  font-family: var(--font-sans);
+  font-variation-settings: 'FLAR' 100;
+  letter-spacing: var(--tracking-display);
+  font-weight: 300;
+  font-size: var(--text-display-l);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+@utility t-display-m {
+  font-family: var(--font-sans);
+  font-variation-settings: 'FLAR' 100;
+  letter-spacing: var(--tracking-display);
+  font-weight: 300;
+  font-size: var(--text-display-m);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+@utility t-heading-l {
+  font-family: var(--font-sans);
+  font-variation-settings: 'FLAR' 50;
+  letter-spacing: var(--tracking-heading);
+  font-weight: 400;
+  font-size: var(--text-heading-l);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+@utility t-heading-m {
+  font-family: var(--font-sans);
+  font-variation-settings: 'FLAR' 50;
+  letter-spacing: var(--tracking-heading);
+  font-weight: 400;
+  font-size: var(--text-heading-m);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+@utility t-heading-s {
+  font-family: var(--font-sans);
+  font-variation-settings: 'FLAR' 50;
+  letter-spacing: var(--tracking-heading);
+  font-weight: 400;
+  font-size: var(--text-heading-s);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+@utility t-lead {
+  font-family: var(--font-serif);
+  font-size: var(--text-lead);
+  line-height: 1.45;
+  font-weight: 380;
+  text-wrap: pretty;
+}
+@utility t-lead-sans {
+  font-family: var(--font-sans);
+  font-size: var(--text-lead);
+  line-height: 1.45;
+  font-weight: 300;
+  text-wrap: pretty;
+}
+@utility t-body {
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+@utility t-label {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  line-height: 1.3;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  font-variation-settings: 'FLAR' 0;
+}
+@utility t-caption {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+/* Cartographic italics: water names and Latin species names (DESIGN_DIRECTION.md §7.3). */
+@utility t-hydronym {
+  font-family: var(--font-serif);
+  font-style: italic;
+}

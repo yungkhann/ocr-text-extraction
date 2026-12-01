@@ -1,0 +1,32 @@
+---
+/**
+ * Numbered steps — only for a real sequence (e.g. the fishing-permit flow);
+ * never as decoration (DESIGN_DIRECTION.md §13).
+ */
+interface Props {
+  items: readonly string[];
+  label: string;
+  columns?: 1 | 2;
+  class?: string;
+}
+const { items, label, columns = 1, class: className } = Astro.props;
+---
+
+<ol
+  aria-label={label}
+  class:list={['grid gap-x-6 gap-y-2 text-(--text-2)', columns === 2 && 'sm:grid-cols-2', className]}
+>
+  {
+    items.map((item, i) => (
+      <li class="flex items-baseline gap-3">
+        <span
+          class="inline-grid size-6 shrink-0 place-items-center rounded-full border border-(--control-border) font-mono text-[0.75rem]"
+          aria-hidden="true"
+        >
+          {i + 1}
+        </span>
+        {item}
+      </li>
+    ))
+  }
+</ol>

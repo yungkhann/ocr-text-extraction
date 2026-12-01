@@ -1,0 +1,67 @@
+---
+/**
+ * Entry — the system's only card, and it is borderless (DESIGN_SYSTEM.md §10.1):
+ * photograph → (place caption) → title → one line. No box, border, shadow or
+ * radius. The whole entry is one link (the title's link stretches over it);
+ * caption links stay clickable above it. Use for collections of places, pages
+ * or stories — not for navigation lists (use IndexRow).
+ */
+import Photo from '../media/Photo.astro';
+import type { Photo as PhotoData } from '../../lib/photos.ts';
+import type { Locale } from '../../i18n/locales.ts';
+
+interface Props {
+  href: string;
+  title: string;
+  text?: string;
+  photo?: PhotoData;
+  locale: Locale;
+  aspect?: '3/2' | '4/5';
+  level?: 2 | 3 | 4;
+  caption?: boolean;
+  sizes?: string;
+  class?: string;
+}
+const {
+  href,
+  title,
+  text,
+  photo,
+  locale,
+  aspect = '3/2',
+  level = 3,
+  caption = false,
+  sizes = '(min-width: 64rem) 30vw, 100vw',
+  class: className,
+} = Astro.props;
+const Title = `h${level}` as 'h2' | 'h3' | 'h4';
+---
+
+<article
+  class:list={[
+    'group/entry relative grid content-start gap-3 has-[a.entry-link:focus-visible]:[outline:var(--focus-outline)] has-[a.entry-link:focus-visible]:outline-offset-4',
+    className,
+  ]}
+>
+  {
+    photo && (
+      <Photo
+        photo={photo}
+        locale={locale}
+        sizes={sizes}
+        aspect={aspect}
+        caption={caption ? 'below' : 'none'}
+        imgClass="transition-transform duration-[600ms] ease-out motion-safe:group-hover/entry:scale-(--hover-scale)"
+        captionClass="relative z-1"
+        widths={[480, 768, 1080, 1440]}
+      />
+    )
+  }
+  <Title class="t-heading-m">
+    <a
+      class="entry-link text-inherit no-underline group-hover/entry:underline group-hover/entry:decoration-1 group-hover/entry:underline-offset-[0.2em] after:absolute after:inset-0 focus-visible:shadow-none focus-visible:outline-none"
+      href={href}>{title}</a
+    >
+  </Title>
+  {text && <p class="text-ui-s text-(--text-2)">{text}</p>}
+</article>

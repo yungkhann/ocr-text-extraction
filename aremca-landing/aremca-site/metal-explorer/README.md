@@ -20,9 +20,16 @@ Open `index.html` in any modern browser, or upload it to any static web host (Ne
 - three.js 0.160.0 from `https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js` (floating 3D crystals in the hero; loaded after the page loads, needs WebGL; the hero still works without it).
 - globe.gl 2.44.0 from `https://cdn.jsdelivr.net/npm/globe.gl@2.44.0/dist/globe.gl.min.js` (3D globe in the "Where it comes from" step; loaded only when that step opens, needs WebGL; falls back to the flat map if unavailable).
 - Chart.js 4.4.1 from `https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js` (charts). If you need fully offline hosting, download that file, put it next to `index.html` and change the `<script src>` to the local path.
-- Fonts from Google Fonts, the same set as the AREMCA site: Cormorant SC (hero title), Libre Baskerville (headings) and Poppins (text). If blocked, the page falls back to Georgia/Arial.
+If the site has a Content Security Policy, allow `cdn.jsdelivr.net` (script).
 
-If the site has a Content Security Policy, allow `cdn.jsdelivr.net` (script), `fonts.googleapis.com` (style) and `fonts.gstatic.com` (font).
+## Look and fonts
+
+Since the October 2026 site redesign, the page uses the AREMCA site's "Survey Lines" system (see `../DESIGN.md`).
+The colours, type and square geometry come from the **Survey Lines skin** block at the end of the `<style>` element,
+which overrides the older house-style rules above it. The fonts are Geologica and Martian Mono, loaded from
+`../assets/fonts/` (SIL Open Font License; licence texts in the same folder), so the page needs the site's `assets/`
+folder beside it. The old scroll-drawn gold ribbon was removed. The `ribbon()` function still exists but returns
+immediately, because its SVG is gone.
 
 ## How it sits in the AREMCA site
 

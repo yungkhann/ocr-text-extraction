@@ -1,0 +1,15 @@
+GSAP 3.13.0 (gsap.min.js, ScrollTrigger.min.js, SplitText.min.js)
+
+Copyright (c) 2008-2025, GreenSock. All rights reserved.
+Subject to the terms at https://gsap.com/standard-license
+
+Licence field in npm gsap@3.13.0 package.json:
+  Standard 'no charge' license: https://gsap.com/standard-license.
+README.md "License" section of the same package:
+  GreenSock's standard "no charge" license can be viewed at https://gsap.com/standard-license.
+
+The full terms are published only at the URL above; the package ships no licence file.
+They were not readable on 2026-10-25: the page returned a "Forums Temporarily Offline" shell.
+Check the current terms there before release. Since GSAP 3.13 (Webflow), every plugin,
+SplitText included, is free under this licence. The exception is products that compete
+with Webflow's visual-builder tools. A company marketing site is not such a product.

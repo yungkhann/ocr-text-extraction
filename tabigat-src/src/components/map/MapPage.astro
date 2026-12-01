@@ -1,0 +1,214 @@
+---
+/**
+ * The interactive map (Instrument register). Preserves the functionality of
+ * today's root map (tabigat-documentation/pages/HOME_MAP.md, map/MAP_OVERVIEW.md,
+ * map/MAP_LAYERS.md) and talks to the same public services:
+ *
+ *   layer tree      GET  {API}/open-api/folders/root, /open-api/folders/{id}/tree
+ *   map search      GET  {API}/open-api/features/search
+ *   attribute search POST {API}/open-api/features/filter, GET /open-api-layers/{id}/attrs
+ *   regions         GET  {API}/configs/type/GLOBAL_MAP_SEARCH
+ *   layers/identify WMS  {GEOSERVER}/wms (GetMap, GetFeatureInfo, GetLegendGraphic)
+ *   geometry        WFS  {GEOSERVER}/wfs
+ *
+ * No editorial motion is loaded here (MOTION_SYSTEM.md §8, §10.1).
+ */
+import '../../styles/global.css';
+import 'ol/ol.css';
+import '../../styles/map.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../nav/SiteHeader.astro';
+import Icon from '../ui/Icon.astro';
+import Button from '../ui/Button.astro';
+import SkipLink from '../ui/SkipLink.astro';
+import Tabs from '../ui/Tabs.astro';
+import TabPanel from '../ui/TabPanel.astro';
+import Field from '../form/Field.astro';
+import Select from '../form/Select.astro';
+import TextInput from '../form/TextInput.astro';
+import SegmentedControl from '../form/SegmentedControl.astro';
+import { DOMAINS } from '../../config/domains.ts';
+import { REGION_NAMES } from '../../config/regions.ts';
+import { API_BASE, GEOSERVER } from '../../config/site.ts';
+import type { Locale } from '../../i18n/locales.ts';
+import { strings, s } from '../../i18n/strings.ts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+const mapStringKeys = [
+  'layers', 'search', 'searchByMap', 'searchByAttrs', 'oblast', 'raion', 'rootLayers', 'baseLayers', 'baseOsm',
+  'baseQazaqstan', 'chooseLayer', 'attribute', 'equalType', 'value', 'searchQuery', 'searchReset', 'searchCancel',
+  'searching', 'notFound', 'searchError', 'requiredField', 'chooseAtLeastOneDomain', 'allRegions', 'allDistricts',
+  'chooseOblastFirst', 'results', 'equalsEQUALS', 'equalsNOT_EQUALS', 'equalsCONTAINS', 'equalsGREATER_THAN',
+  'equalsLESS_THAN', 'zoomIn', 'zoomOut', 'mainExtent', 'myLocation', 'myLocationTimeout', 'myLocationError',
+  'layerOpacity', 'zoomToLayer', 'errorLoading', 'retry', 'loading', 'activeLayers', 'noActiveLayers', 'clearLayers',
+  'legend', 'fullInfo', 'featureInfo', 'noFeatureHere', 'expand', 'collapse', 'navClose', 'coordinates',
+] as const;
+const clientConfig = {
+  locale,
+  api: API_BASE,
+  geoserver: GEOSERVER,
+  strings: Object.fromEntries(mapStringKeys.map((k) => [k, strings[k][locale]])),
+  layerCountForms: strings.layerCountForms,
+  domains: DOMAINS.map((d) => ({ key: d.key, folderId: d.folderId, name: d.name[locale], colorVar: d.colorVar })),
+  regionNames: Object.fromEntries(REGION_NAMES.map((r) => [r.gid, r.name[locale]])),
+};
+const title = `${s('mapTitle', locale)} · TABIGAT.GOV.KZ`;
+---
+
+<BaseLayout locale={locale} route="map" title={title} description={s('heroLead', locale)} register="instrument" mainId="map-main">
+  <SiteHeader locale={locale} route="map" variant="instrument" />
+  <main id="map-main" class="map-app" data-map-app>
+    <h1 class="sr-only">{s('mapTitle', locale)}</h1>
+    <SkipLink href="#map">{s('skipToMapControls', locale)}</SkipLink>
+
+    <aside id="map-panel" class="panel" data-ground="light" data-sheet="half" aria-label={s('layerPanel', locale)}>
+      <button class="sheet-handle" type="button" data-sheet-toggle aria-controls="map-panel" aria-expanded="true">
+        <span class="grip" aria-hidden="true"></span>
+        <span class="sr-only">{s('togglePanel', locale)}</span>
+      </button>
+
+      <Tabs
+        name="map-panel"
+        label={s('layerPanel', locale)}
+        tabs={[
+          { id: 'layers', label: s('layers', locale), icon: 'layers' },
+          { id: 'search', label: s('search', locale), icon: 'search' },
+        ]}
+      />
+
+      <div class="panel-body">
+        <TabPanel id="layers" selected class="p-6">
+          <div class="active-layers" data-active-layers>
+            <div class="block-head">
+              <h2 class="t-label">{s('activeLayers', locale)}</h2>
+              <button type="button" class="link-btn" data-clear-layers hidden>{s('clearLayers', locale)}</button>
+            </div>
+            <p class="empty text-ui-s" data-active-empty>{s('noActiveLayers', locale)}</p>
+            <ul role="list" class="active-list" data-active-list></ul>
+          </div>
+          <div class="tree" data-tree aria-busy="true">
+            <p class="status text-ui-s" data-tree-status>{s('loading', locale)}</p>
+          </div>
+        </TabPanel>
+
+        <TabPanel id="search" class="p-6">
+          <SegmentedControl
+            name="search-mode"
+            label={s('search', locale)}
+            options={[
+              { value: 'map', label: s('searchByMap', locale) },
+              { value: 'attr', label: s('searchByAttrs', locale) },
+            ]}
+            class="mb-6"
+          />
+
+          <form class="grid gap-4" data-search-form="map" novalidate>
+            <Field label={s('oblast', locale)} for="ms-region">
+              <Select id="ms-region" name="region" data-region-select />
+            </Field>
+            <Field label={s('raion', locale)} for="ms-district">
+              <Select id="ms-district" name="district" data-district-select disabled />
+            </Field>
+            <Field label={s('rootLayers', locale)} group error={s('chooseAtLeastOneDomain', locale)} errorKey="domains">
+              <div class="grid gap-1" data-domain-checks></div>
+            </Field>
+            <Field label={s('searchQuery', locale)} for="ms-query" error={s('requiredField', locale)} errorKey="query">
+              <TextInput id="ms-query" name="query" type="search" required autocomplete="off" />
+            </Field>
+            <div class="mt-2 flex flex-wrap gap-3">
+              <Button type="submit" icon="search" iconPosition="start" iconSize="s">{s('search', locale)}</Button>
+              <Button type="reset" variant="secondary">{s('searchReset', locale)}</Button>
+            </div>
+          </form>
+
+          <form class="grid gap-4" data-search-form="attr" novalidate hidden>
+            <Field label={s('oblast', locale)} for="as-region">
+              <Select id="as-region" name="region" data-region-select />
+            </Field>
+            <Field label={s('raion', locale)} for="as-district">
+              <Select id="as-district" name="district" data-district-select disabled />
+            </Field>
+            <Field label={s('rootLayers', locale)} for="as-domain">
+              <Select id="as-domain" name="domain" required data-attr-domain />
+            </Field>
+            <Field label={s('chooseLayer', locale)} for="as-layer" error={s('requiredField', locale)} errorKey="layer">
+              <Select id="as-layer" name="layer" required disabled data-attr-layer />
+            </Field>
+            <Field label={s('attribute', locale)} for="as-attr" error={s('requiredField', locale)} errorKey="attribute">
+              <Select id="as-attr" name="attribute" required disabled data-attr-attribute />
+            </Field>
+            <Field label={s('equalType', locale)} for="as-op">
+              <Select id="as-op" name="operator" data-attr-operator />
+            </Field>
+            <Field label={s('value', locale)} for="as-value" error={s('requiredField', locale)} errorKey="value">
+              <TextInput id="as-value" name="value" required autocomplete="off" data-attr-value />
+            </Field>
+            <div class="mt-2 flex flex-wrap gap-3">
+              <Button type="submit" icon="search" iconPosition="start" iconSize="s">{s('search', locale)}</Button>
+              <Button type="reset" variant="secondary">{s('searchReset', locale)}</Button>
+            </div>
+          </form>
+
+          <div class="search-status" data-search-status role="status" aria-live="polite"></div>
+          <div class="results" data-results></div>
+        </TabPanel>
+      </div>
+    </aside>
+
+    <div class="stage">
+      <div id="map" class="map-canvas" role="region" aria-label={s('mapRegion', locale)} tabindex="0" data-map></div>
+
+      <div class="controls" role="group" aria-label={s('mapRegion', locale)}>
+        <button type="button" class="ctl" data-zoom="in" title={s('zoomIn', locale)}><Icon name="plus" /><span class="sr-only">{s('zoomIn', locale)}</span></button>
+        <button type="button" class="ctl" data-zoom="out" title={s('zoomOut', locale)}><Icon name="minus" /><span class="sr-only">{s('zoomOut', locale)}</span></button>
+        <button type="button" class="ctl ctl--gap" data-extent title={s('mainExtent', locale)}><Icon name="extent" /><span class="sr-only">{s('mainExtent', locale)}</span></button>
+        <button type="button" class="ctl" data-locate title={s('myLocation', locale)}><Icon name="locate" /><span class="sr-only">{s('myLocation', locale)}</span></button>
+      </div>
+
+      <div class="basemaps" data-disclosure-root>
+        <button type="button" class="ctl ctl--wide" aria-expanded="false" aria-controls="basemap-menu" data-disclosure>
+          <Icon name="basemap" size="s" /><span>{s('baseLayers', locale)}</span>
+        </button>
+        <div class="basemap-menu" id="basemap-menu" hidden>
+          <label><input type="checkbox" value="osm" checked data-basemap />{s('baseOsm', locale)}</label>
+          <label><input type="checkbox" value="qazaqstan" checked data-basemap />{s('baseQazaqstan', locale)}</label>
+        </div>
+      </div>
+
+      <div class="coords t-caption" data-coords aria-hidden="true">
+        <span class="frame-name">QazTRF-23</span>
+        <span data-coords-tm>—</span>
+        <span class="sep">·</span>
+        <span data-coords-ll>—</span>
+      </div>
+
+      <section class="identify" data-identify data-ground="light" hidden aria-labelledby="identify-title">
+        <header class="identify-head">
+          <h2 id="identify-title" class="t-label">{s('featureInfo', locale)}</h2>
+          <button type="button" class="ctl ctl--flat" data-identify-close><Icon name="close" size="s" /><span class="sr-only">{s('navClose', locale)}</span></button>
+        </header>
+        <div class="identify-body" data-identify-body></div>
+      </section>
+
+      <div
+        class="absolute top-4 left-1/2 z-5 max-w-[min(30rem,calc(100%-2rem))] -translate-x-1/2 bg-spruce px-4 py-3 text-ui-s text-salt shadow-float"
+        role="status"
+        aria-live="polite"
+        data-toast
+        hidden
+      >
+      </div>
+    </div>
+  </main>
+  <script type="application/json" id="map-config" set:html={JSON.stringify(clientConfig)} />
+  <script>
+    import { initDisclosures } from '../../scripts/ui/disclosure.ts';
+    import { startMap } from '../../scripts/map/app.ts';
+    initDisclosures();
+    startMap();
+  </script>
+</BaseLayout>

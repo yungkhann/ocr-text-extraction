@@ -1,0 +1,24 @@
+---
+/**
+ * Heading: semantic level and visual size are independent (DESIGN_SYSTEM.md
+ * §3.2, DESIGN_DIRECTION.md §9 — one h1 per page, never skip levels).
+ */
+interface Props {
+  level: 1 | 2 | 3 | 4;
+  size: 'display-xl' | 'display-l' | 'display-m' | 'heading-l' | 'heading-m' | 'heading-s';
+  id?: string;
+  class?: string;
+}
+const { level, size, id, class: className } = Astro.props;
+const Tag = `h${level}` as 'h1' | 'h2' | 'h3' | 'h4';
+const sizes = {
+  'display-xl': 't-display-xl',
+  'display-l': 't-display-l',
+  'display-m': 't-display-m',
+  'heading-l': 't-heading-l',
+  'heading-m': 't-heading-m',
+  'heading-s': 't-heading-s',
+};
+---
+
+<Tag id={id} class:list={[sizes[size], className]}><slot /></Tag>

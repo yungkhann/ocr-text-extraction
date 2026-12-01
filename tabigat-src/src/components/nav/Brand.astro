@@ -1,0 +1,26 @@
+---
+/**
+ * Brand: the existing Tabigat logo (decision D4) + wordmark.
+ * tone: mono (currentColor — photo and dark grounds), color (light grounds),
+ * auto (inside SiteHeader: colour once the header's ground is light).
+ */
+interface Props {
+  href: string;
+  label: string;
+  tone?: 'mono' | 'color' | 'auto';
+  class?: string;
+}
+const { href, label, tone = 'mono', class: className } = Astro.props;
+const mask =
+  '[mask:url(/images/tabigat-logo-128.png)_center/contain_no-repeat] [-webkit-mask:url(/images/tabigat-logo-128.png)_center/contain_no-repeat] bg-current';
+const color = 'bg-transparent bg-[url(/images/tabigat-logo-128.png)] bg-center bg-contain bg-no-repeat [mask:none] [-webkit-mask:none]';
+const auto =
+  'group-data-[ground=light]/header:bg-transparent group-data-[ground=light]/header:bg-[url(/images/tabigat-logo-128.png)] group-data-[ground=light]/header:bg-center group-data-[ground=light]/header:bg-contain group-data-[ground=light]/header:bg-no-repeat group-data-[ground=light]/header:[mask:none] group-data-[ground=light]/header:[-webkit-mask:none]';
+---
+
+<a href={href} aria-label={label} class:list={['inline-flex shrink-0 items-center gap-3 text-inherit no-underline', className]}>
+  <span class:list={['h-7 w-[30px]', tone === 'color' ? color : mask, tone === 'auto' && auto]} aria-hidden="true"></span>
+  <span class="text-[0.9375rem] font-medium tracking-[0.08em]" aria-hidden="true"
+    >TABIGAT<span class="font-light opacity-80">.GOV.KZ</span></span
+  >
+</a>

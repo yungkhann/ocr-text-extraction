@@ -1,0 +1,24 @@
+{
+  "baseURL": "http://127.0.0.1:4173",
+  "routes": [{
+    "path": "/",
+    "name": "home",
+    "steps": [
+      { "action": "visible", "selector": "main h1" },
+      { "action": "click", "selector": "nav a[href='#services']" },
+      { "action": "url", "value": "/#services" },
+      { "action": "visible", "selector": "#services h2" },
+      { "action": "fill", "selector": "#email", "value": "fixture@example.test" },
+      { "action": "click", "selector": "button[type='submit']" },
+      { "action": "text", "selector": "#feedback", "value": "Demo request recorded locally. No email was sent." },
+      { "action": "screenshot", "name": "submitted" }
+    ]
+  }],
+  "viewports": [{ "width": 1440, "height": 1000 }, { "width": 768, "height": 1024 }, { "width": 390, "height": 844 }],
+  "reducedMotion": true,
+  "allowExternalAssetOrigins": [],
+  "settleMs": 300,
+  "timeoutMs": 10000,
+  "budgets": { "domContentLoadedMs": 3000, "transferBytes": 3000000 },
+  "axeTags": ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]
+}

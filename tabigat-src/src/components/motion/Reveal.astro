@@ -1,0 +1,18 @@
+---
+/**
+ * Reveal — opts children into the scroll entrance (MOTION_SYSTEM.md §3).
+ * Content is visible without JS and with reduced motion; scripts/motion.ts
+ * adds `.motion-ok` and reveals each group once.
+ *  - group:   children fade + rise 24 px, staggered 80 ms
+ *  - rows:    index rows rise 12 px, staggered 60 ms
+ *  - horizon: the one large image opens from its horizon line (`.horizon-img`)
+ */
+interface Props {
+  as?: 'div' | 'header' | 'section' | 'ul' | 'ol';
+  variant?: 'group' | 'rows' | 'horizon';
+  class?: string;
+}
+const { as: Tag = 'div', variant = 'group', class: className } = Astro.props;
+---
+
+<Tag data-reveal={variant === 'group' ? '' : variant} class={className}><slot /></Tag>

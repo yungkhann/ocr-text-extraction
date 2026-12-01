@@ -1,0 +1,118 @@
+/*
+ * Motion that Tailwind utilities cannot express cleanly (MOTION_SYSTEM.md).
+ * Everything else — cross-fades, drop-ins, hover nudges, entrances — is
+ * written as utilities in the components (`animate-rise`, `motion-safe:`,
+ * `motion-reduce:`, `transition-opacity duration-(--dur-slow)`).
+ */
+
+/* ── Scroll reveals: the progressive-enhancement contract (§3.3) ─────────── */
+/* Hidden only when JS has run (`.motion-ok`) AND the user allows motion. */
+@layer utilities {
+  @media (prefers-reduced-motion: no-preference) {
+    .motion-ok [data-reveal]:not(.is-revealed) > * {
+      opacity: 0;
+      transform: translateY(var(--reveal-distance));
+    }
+    .motion-ok [data-reveal] > * {
+      transition:
+        opacity var(--dur-reveal) var(--ease-reveal),
+        transform var(--dur-reveal) var(--ease-reveal);
+    }
+    .motion-ok [data-reveal] > :nth-child(2) {
+      transition-delay: calc(var(--stagger) * 1);
+    }
+    .motion-ok [data-reveal] > :nth-child(3) {
+      transition-delay: calc(var(--stagger) * 2);
+    }
+    .motion-ok [data-reveal] > :nth-child(n + 4) {
+      transition-delay: calc(var(--stagger) * 3);
+    }
+
+    /* Index rows: small rise, quicker stagger (scripts/motion.ts sets --i). */
+    .motion-ok [data-reveal='rows']:not(.is-revealed) > * {
+      transform: translateY(var(--reveal-distance-s));
+    }
+    .motion-ok [data-reveal='rows'] > :nth-child(n) {
+      transition-delay: calc(var(--i, 0) * 60ms);
+    }
+
+    /* Horizon opening — the signature reveal for one large editorial image (§4.1). */
+    .motion-ok [data-reveal='horizon']:not(.is-revealed) > * {
+      opacity: 1;
+      transform: none;
+    }
+    .motion-ok [data-reveal='horizon']:not(.is-revealed) .horizon-img {
+      clip-path: inset(calc(var(--horizon, 0.5) * 100%) 0 calc((1 - var(--horizon, 0.5)) * 100%) 0);
+      transform: scale(1.06);
+    }
+    .motion-ok [data-reveal='horizon'] .horizon-img {
+      transition:
+        clip-path var(--dur-cinematic) var(--ease-reveal),
+        transform calc(var(--dur-cinematic) * 1.3) var(--ease-reveal);
+    }
+  }
+}
+
+/* ── Section transition: the sticky curtain (§5.2) ───────────────────────── */
+/* The stage pins; following Sections (z-1, opaque) slide over it. */
+@utility curtain {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 40rem) and (min-height: 40rem) {
+    position: sticky;
+    top: 0;
+    z-index: 0;
+  }
+}
+
+/* ── Parallax (§5.3): CSS scroll timeline only, static where unsupported ── */
+/* The layer overhangs its frame by 4% top and bottom and drifts ≤ 3.5% of its
+   own height, so no edge is ever exposed. Driven by the root scroller over
+   --parallax-range, which also works inside a sticky curtain (a view()
+   timeline would never advance there). */
+@utility parallax-layer {
+  position: absolute;
+  inset: 0;
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) and (min-width: 40rem) {
+      inset: -4% 0;
+      animation: drift linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px var(--parallax-range, min(100svh, 56rem));
+    }
+  }
+}
+@keyframes drift {
+  to {
+    transform: translateY(3.5%);
+  }
+}
+
+/* ── Page transitions (§7): cross-document View Transitions ──────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: 160ms var(--ease-in) both vt-fade-out;
+  }
+  ::view-transition-new(root) {
+    animation: 240ms var(--ease-out) both vt-fade-in;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}

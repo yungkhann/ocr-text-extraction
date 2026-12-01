@@ -1,0 +1,457 @@
+{
+  "version": 1,
+  "runId": "9f4eadad-f8fa-4ac8-a5a4-b173080a6a23",
+  "reviewer": "independent agent (fresh context), cycle 10 round 4",
+  "method": "independent-agent",
+  "verdict": "pass",
+  "summary": "Pass: no open defects; the round-3 defects N1 to N4 and the round-2 defects D1 to D3 are verified fixed live, and the open items are preferences, one of them (P6) with the owner. I opened all 36 captures of run 9f4eadad-f8fa-4ac8-a5a4-b173080a6a23 as contact sheets and crops, and every hash matches its file. I drove the live site at 127.0.0.1:4317 in headless Chromium on the GPU (ANGLE Metal, Apple M4 Pro), one browser at a time, at dpr 1 or 2. Settled sweeps of the About track and the funnel track: 1920x1080, 1440x900, 1280x720, 960x540, 880x560, 768x1024@2, 390x844@2 and 720x450@2 in motion; 1440x900 and 390x844@2 with reduced motion. Also: 0.5% probes of the funnel handover at 1440, 390 and 1920; 1% name-against-caption sweeps at nine narrow, short and phone windows; no-JS at 1440 and 390; 200% and 400% zoom; keyboard, focus and menu checks; skip link; licence buttons; GPU frame timing; and axe at 1440 and 390 in both tiers (0 violations). I reran funnel-check, geology-check and page-weight into scratch: funnel-check and geology-check PASS, and page-weight is as in D15. The 18 contract tests pass. Brief and fact rules: #licences is unchanged. Its markup is identical to 9e62985 and js/licences.js is identical, with comment-only changes in js/terrain.js. The section is pixel-identical at 1440x900 in motion in five scroll states and with Kyzylsay selected, and visually identical at 390 reduced (a 1px offset). The cross-section says 'Illustrative section, not drawn from survey data.' in every tier, and its captions are general geology, with no AREMCA deposit, grade, depth or resource. The funnel has no map, shows only 174, 19, 4 and US$100M+, ranks or scores nothing, and keeps 'Illustrative: each mark stands for one target, and the profiles are not survey data.' US$100M+ is set large only after the names and copper are gone, as the output of all twelve profiles. The eight Poly Haven textures are recorded as CC0 in the asset register and the licence file. Quality: the About section is the strongest piece on the page, a restrained drawing that turns into photographed rock where the light reaches. It reads as cinematic rather than gimmicky, apart from the lit shaft (P5). Open preferences: P1, P2, P3, P4, P5, P6 (medium, owner), Q1 (880x560 thin strip), Q2 (CONTENT.md scale range), Q3 (2x page weight, D15) and Q4 (full-page capture artifacts that look like defects but are not reproduced live).",
+  "captures": [
+    {
+      "id": "home-1920-no-preference-initial",
+      "sha256": "60111b5b7266c7abb71693ef7f0c7a1014e7c6e481cbdb1f3d6de559024e2bb4",
+      "observation": "Hero headline in navy over the valley photograph with survey traces. About: text on the left, the ridge drawn as a photographic rock band low in the frame, the Night chip lower right reads '100 m · Illustrative section, not drawn from survey data.'; captions 01 to 03 then stand over empty navy (a full-page capture cannot show the sticky stage behind them). Services ledger, platform pinned with only the 'Ingest archive' card shown, licences map dim with the four-site list, funnel at stage 01 with faint profiles and the 174 / 19 / 4 / US$100M+ list and its illustrative note, team. A blank pale band at the foot where Contact should be: the full-page artifact of the sticky Contact, also present in the cycle-9 capture and not seen live (Contact renders at the page end)."
+    },
+    {
+      "id": "home-1920-no-preference-licence-selected",
+      "sha256": "bf91946c6e19990f718b35f0fa59a748bffef0246451b9398c003593a9896cf7",
+      "observation": "Licences: Kyzylsay row in copper with its copper border, the close-up on the Kyzylsay pin with Ishimski named, NASA credit under the map. The fixed header and a 'Skip to content' tab are drawn mid-page at the capture's scroll position; live, after the same click, focus is on the button and the skip link stays at top -80px, so this is a capture artifact. The platform shows its isometric layer stack. The About canvas is blank because the context was given up while the licences map is near; live it is rebuilt within 30 ms of returning."
+    },
+    {
+      "id": "home-1920-reduce-initial",
+      "sha256": "201c1551299669f08f2da6dbb63b3e454eafbf83ac957ed98c745f80d224af37",
+      "observation": "Reduced motion: hero static; About shows the ridge surface with the note chip; platform as a flowing column with its three figures; licences show the whole of Kazakhstan with the four pins, Russia, Astana, Lake Balkhash, Almaty and neighbours named; funnel profiles fully drawn with the 174 marks at stage 01; Contact 'Let's talk.' with the email and Copy email visible at the foot (no sticky layer in this tier)."
+    },
+    {
+      "id": "home-1920-reduce-licence-selected",
+      "sha256": "06282d3a2f8db1864b18515856953359ed4fbedf99535e2aefc526af7d84926f",
+      "observation": "Reduced motion with Kyzylsay selected: close-up map and copper row as in the motion tier. In the About track the rock names (Sandstone, Siltstone, Shale, Limestone, Fault, Drill hole, the Skarn tag, Granite intrusion) float over blank navy at the foot: the context was released and a full-page capture shows the off-screen section; live they are never seen over a blank canvas (checked by jumping back from the licences)."
+    },
+    {
+      "id": "home-1440-no-preference-initial",
+      "sha256": "45d1a4c6bf6f7e8fa826d8e3dc88d776424b87a61fd94851b60bf897b33ae649",
+      "observation": "Same order as at 1920 at 1440: hero two-line headline, About text left and the ridge band low with the empty upper right (P1), the note chip, captions in flow over navy, Services, platform pinned, licences dim map, funnel stage 01 with list and note, team, and the blank pale foot of the sticky Contact (capture artifact, unchanged from cycle 9)."
+    },
+    {
+      "id": "home-1440-no-preference-licence-selected",
+      "sha256": "9017e756c0c3cce83761fe3804ea55cc79ebc48af62b9a296d7fcc980d0127e0",
+      "observation": "Kyzylsay selected: copper row, close-up with the Kyzylsay pin and the Ishimski name, header and the 'Skip to content' tab drawn at the scroll position (capture artifact, not reproduced live), About canvas blank (released context, off-screen)."
+    },
+    {
+      "id": "home-1440-reduce-initial",
+      "sha256": "3bae46df6c3330505c751c4a2094c9a0203ed878ab674b0cebd7cf411fffb6a5",
+      "observation": "Reduced motion at 1440: About surface frame with the note; platform figures in flow; full Kazakhstan map with pins and place names; funnel profiles all drawn at stage 01; Contact visible at the foot."
+    },
+    {
+      "id": "home-1440-reduce-licence-selected",
+      "sha256": "1aeb861023a2bf1687922ea56f5bcbb32bec05964addcc95bfc508b93a9e89b8",
+      "observation": "Reduced motion, Kyzylsay selected: close-up and copper row correct; the About names stand over blank navy at the track foot for the released context (off-screen in use, capture artifact)."
+    },
+    {
+      "id": "home-768-no-preference-initial",
+      "sha256": "91d02dc938e18aec0192d5821d70d3d0e23c548f417d8c0f86706973353ff14c",
+      "observation": "Tablet: hamburger header; About text over the ridge with the note on an opaque strip at the stage foot; captions as full-width Night bands; licences list in two columns with the credit; funnel stacked (heading, frame, list) with the profiles faint; team; Contact."
+    },
+    {
+      "id": "home-768-no-preference-menu-open",
+      "sha256": "7ad20a89f4a98ec9b2929c49d3cf3c651e46fdd2913bd58d38c82f2f6f699154",
+      "observation": "Menu open: navy overlay with the seven links (About us to Contact us) in large type and the close X; page behind is hidden."
+    },
+    {
+      "id": "home-768-no-preference-licence-selected",
+      "sha256": "4183af0a91cf6bb6aa6394c513f564b68f47374ae1238ec0b15001b7759cb2a8",
+      "observation": "768, Kyzylsay selected: map close-up above the two-column list with Kyzylsay in copper; the About stage is blank (released context, off-screen)."
+    },
+    {
+      "id": "home-768-reduce-initial",
+      "sha256": "2918b9945c2d74bf44544889767d1e2c773257f23eb78832779c533afb17334b",
+      "observation": "768 reduced motion: About surface with the strip note; captions as bands; licences full country; funnel stacked with all profiles drawn; Contact visible."
+    },
+    {
+      "id": "home-768-reduce-menu-open",
+      "sha256": "1ce7487d80014f8e7a0f5bf9b1417923003608bd77f7f04ade199b788c1ed567",
+      "observation": "Menu open in the reduced tier: identical overlay with seven links and the close control."
+    },
+    {
+      "id": "home-768-reduce-licence-selected",
+      "sha256": "081c0fa2515b050429d081ddfe76e361de101d1c48b532269647322d1a976108",
+      "observation": "768 reduced, Kyzylsay selected: close-up and copper row; the rock names float over the blank About stage at the track foot (capture artifact of the released context)."
+    },
+    {
+      "id": "home-390-no-preference-initial",
+      "sha256": "d5abeb1ef1e1db03399962db90ecb30d6bbc99d09dba3d9231c2a90dda025df1",
+      "observation": "Phone: hero headline on two lines with full-width buttons; About text then the ridge with the '250 m' strip note; captions as full-bleed bands; licences single column under the map; funnel stacked with L01 to L12 labels and the list under it; Contact at the foot."
+    },
+    {
+      "id": "home-390-no-preference-menu-open",
+      "sha256": "61d85c7dd926aad6deccb31d1f26835445ef0631150e486d9d920898616701c1",
+      "observation": "390 menu open: full-screen navy menu with the seven links and the close X in the header position."
+    },
+    {
+      "id": "home-390-no-preference-licence-selected",
+      "sha256": "a06fb2b40eefa8d1cdec8f1f17bb5615c4d74bbe533ebb7284c3825880259d68",
+      "observation": "390, Kyzylsay selected: close-up map and copper row; further down the funnel is caught mid-sweep and the header with 'Skip to content' is drawn mid-page (capture artifacts of a full-page shot of scroll-driven sections)."
+    },
+    {
+      "id": "home-390-reduce-initial",
+      "sha256": "6c5a7d96b01aa0c41084a0d38db15f1b72a7c2ba95ec478e9295ef17565e3804",
+      "observation": "390 reduced motion: About surface with the strip note, captions as bands, the funnel with all profiles drawn and the list, Contact visible; no horizontal overflow."
+    },
+    {
+      "id": "home-390-reduce-menu-open",
+      "sha256": "e2750ff6fa131977108c5503bb6b4398825aa0173380edd21b69c002dabb780a",
+      "observation": "390 reduced menu open: same overlay and links as the motion tier."
+    },
+    {
+      "id": "home-390-reduce-licence-selected",
+      "sha256": "6960daca329b66329e3c04679902db7afe39042319fa283458adad6f087d9f2d",
+      "observation": "390 reduced, Kyzylsay selected: close-up map and copper row correct; rock names over the blank About stage at the track foot (released context, capture artifact)."
+    },
+    {
+      "id": "home-375-no-preference-initial",
+      "sha256": "0db795cb6773553dc7d2d3c866889dd8ad3e08798dd0c00df2ae9cbe78f9aeba",
+      "observation": "375: same composition as 390 with slightly tighter type; the About strip note reads '250 m · Illustrative section, not drawn from survey data.'; captions as bands; licences single column; funnel stacked; Contact at the foot."
+    },
+    {
+      "id": "home-375-no-preference-menu-open",
+      "sha256": "7e871f99d7afa60bc6045068e867221ddbd1bd3822dde14cb49283cb345a9037",
+      "observation": "375 menu open: navy overlay, seven links, close X; nothing clipped."
+    },
+    {
+      "id": "home-375-no-preference-licence-selected",
+      "sha256": "94e11910964ec5db1e7f95e0eaac791e6d2b9c973c3db5fdb7814fba059f894c",
+      "observation": "375, Kyzylsay selected: map close-up with the Kyzylsay pin, copper row in the list; About stage blank (released context, off-screen)."
+    },
+    {
+      "id": "home-375-reduce-initial",
+      "sha256": "76cee139cb0c5ac6c7dc96511a593a8ac438506a35999d347f520191575983e0",
+      "observation": "375 reduced motion: static About surface, captions, full country map with pins, funnel fully drawn, Contact visible."
+    },
+    {
+      "id": "home-375-reduce-menu-open",
+      "sha256": "2d7f59ce104ec3c934f4fedc7ba7b5f60161f5c5b031202e5ca41ae8a2bcc045",
+      "observation": "375 reduced menu open: identical overlay and links."
+    },
+    {
+      "id": "home-375-reduce-licence-selected",
+      "sha256": "52626e218ab87a11664df9c08fa6f0110fdfef70172d9f727283f3c1d3e8bd43",
+      "observation": "375 reduced, Kyzylsay selected: close-up and copper row; the About names float over blank navy at the track foot (capture artifact of the released context)."
+    },
+    {
+      "id": "metal-explorer-1920-no-preference-initial",
+      "sha256": "ad65dc1e2d93b9c17b57fec0fa768cb7101119eb427a11323660dc86e9a9ddf1",
+      "observation": "Metal Explorer (unchanged this cycle): 'Elements Exploration' hero with the Cu atom diagram, the 118 / 94 counts, element chips and the 'Motion on' toggle; highlight cards for Copper, Lithium, Neodymium and Silicon; the full periodic table with family legend; 'Pick any element to begin'; footer with sources."
+    },
+    {
+      "id": "metal-explorer-1920-reduce-initial",
+      "sha256": "35804270209419137b6cbe35e4ba63764ebd0634d681cc8e0441647c75005374",
+      "observation": "Metal Explorer reduced: same layout, the toggle reads 'Motion off' with 'Animations are paused by your device's reduced-motion setting. Play animations'."
+    },
+    {
+      "id": "metal-explorer-1440-no-preference-initial",
+      "sha256": "ec0b8b2e921ed73f215042c416fb912c32454107ac9da18d0f1adf645a9fdedc",
+      "observation": "Metal Explorer 1440: hero, atom diagram, counts, highlight cards and the periodic table fit the width; 'Motion on'."
+    },
+    {
+      "id": "metal-explorer-1440-reduce-initial",
+      "sha256": "9300652aa1bc34fb8ed654f021f5629d05e2e71dfe62c1560734cf193bee7c03",
+      "observation": "Metal Explorer 1440 reduced: the reduced-motion notice and 'Play animations' button shown; content identical otherwise."
+    },
+    {
+      "id": "metal-explorer-768-no-preference-initial",
+      "sha256": "2c0a90dc64d961289aa7176fcede79043f52e4b6d979f1ae41d79164005a8493",
+      "observation": "Metal Explorer 768: hero stacks above the atom, cards in a grid, the periodic table fits with smaller cells; legend wraps."
+    },
+    {
+      "id": "metal-explorer-768-reduce-initial",
+      "sha256": "6c487c2eaa38fb48af8794bbf57527062bb1269a0cc3d773ec050020ce8736d8",
+      "observation": "Metal Explorer 768 reduced: same with the paused-motion notice."
+    },
+    {
+      "id": "metal-explorer-390-no-preference-initial",
+      "sha256": "e20d1bf67a1a560e4d78de36ce29b67ef2404ffaf6c158a69a3a16d54870d1d5",
+      "observation": "Metal Explorer 390: single column; the periodic table scrolls sideways inside its own box and the family legend wraps into two columns; no page-level overflow."
+    },
+    {
+      "id": "metal-explorer-390-reduce-initial",
+      "sha256": "b2f0bbd629a9e33c2b571921881cb7682ac8c04f06ef0e69d572f1eb79dbe998",
+      "observation": "Metal Explorer 390 reduced: same single-column layout with the reduced-motion notice and Play animations button."
+    },
+    {
+      "id": "metal-explorer-375-no-preference-initial",
+      "sha256": "a78f7560338fc7e06fd6329c2e035530591baa1c5bfd9bb217d4150c27e99fad",
+      "observation": "Metal Explorer 375: as at 390, table scrolls inside its box, legend in two columns, footer sources readable."
+    },
+    {
+      "id": "metal-explorer-375-reduce-initial",
+      "sha256": "fce239d921ddd2524d8c011d3cf21ae1272386ab433704aede322aac9432c373",
+      "observation": "Metal Explorer 375 reduced: as at 390 reduced; notice and toggle visible."
+    }
+  ],
+  "findings": [
+    {
+      "id": "N1",
+      "type": "defect",
+      "severity": "medium",
+      "status": "resolved",
+      "description": "Round 3: in motion the funnel list lit \"04 Priority opportunities · US$100M+\" while the four site names and copper marks were still drawn (about 0.035 of the track), against D10. Verified fixed live on the GPU: probing every 0.5% from 0.74 to 0.905 at 1440x900, 390x844@2 and 1920x1080, the names reach 0 by 0.805 to 0.815, copper pixels on the canvas reach 0 at 0.825, and the list moves to stage 04 at 0.845. No sample shows row 04 lit beside a name or a copper mark. funnel-check rerun into scratch: PASS.",
+      "evidence": [
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/n1/rows-1440.txt",
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/n1probe.mjs",
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/qa/funnel/funnel.json"
+      ],
+      "where": "#traction funnel, stage 3 to 4 handover, motion tier, 1440x900, 390x844, 1920x1080"
+    },
+    {
+      "id": "N2",
+      "type": "defect",
+      "severity": "medium",
+      "status": "resolved",
+      "description": "Round 3: in short narrow windows each caption settled over the drawing and names showed through it. Verified fixed: 720x450@2, 800x500 and 600x480 now use the static still layout (class geo-static), and a 1% sweep of the whole About track at 880x560, 800x600 and 1024x500 finds no name overlapping a caption or the note strip.",
+      "evidence": [
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/live/720x450@2-no-preference/sheet-geo-1.png",
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/n2probe.mjs",
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/qa/geology/geology-check.json"
+      ],
+      "where": "#about cross-section, 720x450@2, 800x500, 600x480, 880x560, 800x600, 1024x500"
+    },
+    {
+      "id": "N3",
+      "type": "defect",
+      "severity": "low",
+      "status": "resolved",
+      "description": "Round 3: names ghosted through passing captions on phones and tablets. Verified fixed: 1% sweeps at 390x844@2 (motion and reduced), 768x1024 and 360x640@2 find no visible name under a caption or the note at any sample (geology-check \"captions met: 0\" agrees).",
+      "evidence": [
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/n2probe.mjs",
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/live/390x844@2-no-preference/sheet-geo-1.png",
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/live/768x1024@2-no-preference/sheet-geo-1.png"
+      ],
+      "where": "#about cross-section, 390x844, 768x1024, 360x640"
+    },
+    {
+      "id": "N4",
+      "type": "defect",
+      "severity": "low",
+      "status": "resolved",
+      "description": "Round 3: stage-2 squares touched the funnel heading at 768. Verified fixed: at stage 2 the L01 squares sit about 30 CSS px under the heading at 768x1024 and about 30 px at 390x844; funnel-check (16 px minimum) passes at every stacked width.",
+      "evidence": [
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/c768fz.png",
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/c390fz.png"
+      ],
+      "where": "#traction funnel heading, stacked layouts 768x1024 and 390x844"
+    },
+    {
+      "id": "D1",
+      "type": "defect",
+      "severity": "medium",
+      "status": "resolved",
+      "description": "Round 2: ground passing back through the About text during the descent in short windows. Still fixed: geology-check rerun finds no ground under the text in 18 windows and tiers, and the live sweeps at 1280x720, 960x540 and 880x560 keep the text on clear navy until it has left.",
+      "evidence": [
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/qa/geology/geology-check.json",
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/live/960x540-no-preference/sheet-geo-1.png"
+      ],
+      "where": "#about opening, short windows"
+    },
+    {
+      "id": "D2",
+      "type": "defect",
+      "severity": "medium",
+      "status": "resolved",
+      "description": "Round 2: the stepped tier cut to the descent while the text was on screen. Still fixed: reduced-motion sweeps at 1440x900 (hold 0.210) and 390x844 (hold 0.137) keep the surface until the text is gone, then cut to held states.",
+      "evidence": [
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/live/1440x900-reduce/sheet-geo-1.png",
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/live/390x844@2-reduce/sheet-geo-1.png"
+      ],
+      "where": "#about, reduced-motion tier"
+    },
+    {
+      "id": "D3",
+      "type": "defect",
+      "severity": "low",
+      "status": "resolved",
+      "description": "Round 2: on the phone still \"Sandstone\" crossed the surface and \"Drill hole\" sat on the ridge. Still fixed: without JavaScript at 390x844 and at 320x512 (400% zoom) every name sits under the ground. \"Siltstone\" above \"Sandstone\" on the tall still is correct for the drawing (sandstone repeats in the unit order, KIND in js/geology.js), not a mislabel.",
+      "evidence": [
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/kb/zoom400-still-view.png",
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/mnojs2.png",
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/still-overlay.png"
+      ],
+      "where": "#about static still, 390 and 320 wide"
+    },
+    {
+      "id": "P1",
+      "type": "preference",
+      "severity": "low",
+      "status": "open",
+      "description": "Carried (R6, rounds 2 and 3): the wide opening keeps the text on the left, the ridge at the foot and the upper right empty: at 1920x1080 about 55% of the frame above the ridge is bare navy while the text is read. Resolve by owner acceptance (the plan explains the constraint) or a framing that brings a shoulder of the ridge up on the right without crossing the text.",
+      "evidence": [
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/live/1920x1080-no-preference/geo-0050.png",
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/live/1440x900-no-preference/geo-0000.png"
+      ],
+      "where": "#about opening, 1920x1080 and 1440x900"
+    },
+    {
+      "id": "P2",
+      "type": "preference",
+      "severity": "low",
+      "status": "open",
+      "description": "Carried, narrowed: 720x450 now shows the still, so it no longer opens empty. At 880x560 (opening hold 0.186) the frame at 0.25 of the track is about 75% bare navy with only the foot of the ridge under the departing signature. Resolve by accepting it or letting the drawing rise as the text clears.",
+      "evidence": [
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/live/880x560-no-preference/geo-0250.png"
+      ],
+      "where": "#about opening, 880x560"
+    },
+    {
+      "id": "P3",
+      "type": "preference",
+      "severity": "low",
+      "status": "open",
+      "description": "Carried (R9): on narrow screens caption 01 \"Below the valley\" is still on screen while the contact beat shows the Skarn and Granite intrusion names (390x844 and 768x1024 at 0.55 of the track).",
+      "evidence": [
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/live/390x844@2-no-preference/geo-0550.png",
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/live/768x1024@2-no-preference/geo-0550.png"
+      ],
+      "where": "#about, narrow layouts, 0.55 of the track"
+    },
+    {
+      "id": "P4",
+      "type": "preference",
+      "severity": "low",
+      "status": "open",
+      "description": "Carried: the narrow caption bands (94% Night, full bleed) read as opaque slabs with straight edges across the drawing, most visibly at 768x1024 and 880x560.",
+      "evidence": [
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/live/768x1024@2-no-preference/geo-0450.png",
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/m880a.png"
+      ],
+      "where": "#about captions, narrow layouts"
+    },
+    {
+      "id": "P5",
+      "type": "preference",
+      "severity": "low",
+      "status": "open",
+      "description": "Carried: the lit rock along the hole still reads as a pale vertical shaft above the contact, and the bit sits in a soft lamp pool. The brief asks to avoid glow; this is the one place the section leans that way. Resolve by keeping light to the rock faces at the bit and the contact, or by owner acceptance.",
+      "evidence": [
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/live/1920x1080-no-preference/geo-0650.png",
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/live/1280x720-no-preference/geo-0760.png"
+      ],
+      "where": "#about descent and contact beats, 1920x1080 and 1280x720"
+    },
+    {
+      "id": "P6",
+      "type": "preference",
+      "severity": "medium",
+      "status": "open",
+      "description": "Carried and still with the owner (D10, D12): with N1 fixed the value is never lit beside the four names, but the ledger keeps \"04 Priority opportunities · US$100M+ · Identified value\" one row under \"4 Priority sites · Sayak, Kyzylsay, Tleumbet and Ishimski.\" It is dim beside the lit names during stage 3 in motion, and at full strength beside them in the static list (no JavaScript, the 200% and 400% zoom windows, short landscape windows). \"Priority\" in both labels is the hook for reading the figure as the four sites' value. Rated medium because it touches the D10 fact rule; it is a copy decision, not a rendering fault. Resolve by AREMCA's answer on D10/D12, renaming stage 04, or keeping the names line out of the static list.",
+      "evidence": [
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/kb/nojs-1440-fz.png",
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/kb/zoom400-1280x2048-fz.png",
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/live/1440x900-no-preference/fz-0708.png",
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/live/880x560-no-preference/fz-0688.png"
+      ],
+      "where": "#traction list rows 03 and 04, every tier, most visible in the static list"
+    },
+    {
+      "id": "P7",
+      "type": "preference",
+      "severity": "low",
+      "status": "resolved",
+      "description": "Round 2 P7 (plot crowding the heading) was superseded by N4, which is fixed.",
+      "evidence": [
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/c768fz.png"
+      ],
+      "where": "#traction stacked layouts"
+    },
+    {
+      "id": "Q1",
+      "type": "preference",
+      "severity": "low",
+      "status": "open",
+      "description": "New: the 880x560 class of window (narrow layout, short, above the 200 px still threshold) tells the story in a thin strip. Captions scroll up over the drawing, so at 0.81 of the track \"At the contact\" hides the skarn and leaves about 90 px of drawing above it. At the section end only 4 of 8 names fit (Sandstone, Fault, Skarn, Granite intrusion), in a band about 150 px tall. The funnel squeezes its twelve profiles into about 115 px, with the L01 to L12 labels almost touching. Nothing collides and every check passes, but the cinematic intent is thinnest here. Resolve by raising the still threshold for landscape narrow windows, or by letting settled captions hold at the foot for longer.",
+      "evidence": [
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/m880a.png",
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/m880b.png",
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/c880fz.png"
+      ],
+      "where": "#about and #traction at 880x560"
+    },
+    {
+      "id": "Q2",
+      "type": "preference",
+      "severity": "low",
+      "status": "open",
+      "description": "New, document drift (as round 3's P8): studio/input/CONTENT.md says the live scale bar runs \"from 50 m to 500 m\", but the live section end shows \"1000 m\" at 880x560 (js/geology.js allows steps up to 1000). Resolve by updating CONTENT.md.",
+      "evidence": [
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/m880b.png"
+      ],
+      "where": "studio/input/CONTENT.md row \"About section caption (cycle 10)\"; live at 880x560"
+    },
+    {
+      "id": "Q3",
+      "type": "preference",
+      "severity": "low",
+      "status": "open",
+      "description": "Page weight (D15, awaiting owner): rerun into scratch, 2.61 MB at 1440 and 2.51 MB at 768 and 390 at 1x (inside 3.0 MB), but 3.05 MB at 1440 at 2x (0.05 MB over), and 3.21 MB (1x) or 3.65 MB (2x) with a licence selected. The budget is defined at 1x for the scroll-through, so this is not a gate failure. It needs the owner's D15 decision.",
+      "evidence": [
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/qa/page-weight.json",
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/qa/page-weight-2x.json"
+      ],
+      "where": "whole page, 1440 wide at 2x"
+    },
+    {
+      "id": "Q4",
+      "type": "preference",
+      "severity": "low",
+      "status": "open",
+      "description": "Evidence, not the site: the full-page captures misstate three things a reader of the report could take for defects. (1) Motion captures end in a blank pale band where Contact is; live, Contact renders at the page end. (2) Licence-selected captures show the header and a \"Skip to content\" tab mid-page; live the skip link stays hidden with focus on the clicked button. (3) Reduced-motion licence-selected captures show the About names over blank navy; live the released context is rebuilt within 30 ms on return and no stale names show. Resolve by noting these in the report, or by capturing scroll-driven sections from the viewport.",
+      "evidence": [
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/kb/page-end-1440.png",
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/skipcheck.mjs",
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/rel/jump-30.png",
+        "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2267f65a-26c4-4d85-a4d6-740480034657/scratchpad/review4/release.mjs"
+      ],
+      "where": "studio/evidence/cycle-10 full-page captures (motion initial, licence-selected)"
+    }
+  ],
+  "manualChecks": {
+    "keyboard": {
+      "status": "pass",
+      "observation": "1440x900: Tab goes skip link, brand, seven nav links, the two hero buttons, the four licence buttons, the email link, Copy email, then wraps; the About and funnel are scroll-driven text with no controls, and nothing traps focus. The skip link with Enter moves focus to section#about at the top of the viewport, and the next Tab reaches the first licence button. Licence buttons toggle aria-pressed with Enter and Space. 390x844: the menu button is reached on the third Tab. Enter opens the menu (aria-expanded true) with focus on \"About us\". Tab cycles the seven links and Close menu and wraps. Escape closes it and returns focus to the menu button (aria-expanded false)."
+    },
+    "focus": {
+      "status": "pass",
+      "observation": "Every stop shows a 2px solid outline with a 3px offset: navy rgb(0,32,96) on the pale header, yellow rgb(242,208,75) on dark ground, including the hero buttons over the rock photograph (kb/hero-btn-focus.png). Focus never lands on a hidden element. axe (WCAG 2.0/2.1/2.2 A and AA tags) finds 0 violations at 1440x900 and 390x844 in both motion tiers after a full scroll."
+    },
+    "zoom": {
+      "status": "pass",
+      "observation": "200% zoom of 1280x720 (640x360 at 2x) and 400% of 1280x2048 (320x512 at 2x): the About uses the static still with its names and note, the funnel shows the full static list with every figure and the illustrative note, and there is no horizontal page scroll (scrollWidth equals innerWidth). The still loads and draws when scrolled to. The settled About heading keeps its descenders (the g and y are not clipped by the line masks)."
+    },
+    "reducedMotion": {
+      "status": "pass",
+      "observation": "Reduced motion live at 1440x900 and 390x844 at 2x on the GPU. The About is stepped: it cuts between four held states (0, 0.36, 0.62, 1.0) with no camera travel, and holds the surface until the text has gone (0.210 and 0.137). The funnel cuts between its held stages, and the names are gone at the value hold. The word fill is fully lit, the platform flows, and Contact is static. The illustrative notes show in every state, with no console errors."
+    },
+    "motion": {
+      "status": "pass",
+      "observation": "Wheel-scrolling on the GPU at 1440x900 (ANGLE Metal, Apple M4 Pro): About p95 9.8 ms, worst 10.2 ms; funnel p95 8.8 ms, worst 10.1 ms; no frame over 25 ms. The About context is given up by the time the funnel is reached (gl off) and is rebuilt within 30 ms when jumping back, with no stale names over a blank canvas. Rendering stops once settled (data-at). Live sweeps at 1920x1080, 1440x900, 1280x720, 960x540, 880x560, 768x1024@2, 390x844@2 and 720x450@2 show no console errors. geology-check and funnel-check rerun into scratch both PASS."
+    }
+  },
+  "artifacts": [
+    {
+      "path": "studio/plans/IMPLEMENTATION.md",
+      "sha256": "9bcaa8b9ca38cbac036301225d8cd54a91da0a98c82b59c18b6ba472cd05258d",
+      "status": "complete",
+      "observation": "Read in full. The cycle-10 section matches the brief: About as an illustrative cross-section in raw WebGL, licences untouched, the funnel rebuilt without a map, Contact background removed (D17). Its record of review rounds 1 to 3 matches what I found live: R1 to R4, D1 to D3 and N1 to N4 hold. The open preferences it lists (R6, R9, P3 to P6) are still visible, as recorded above."
+    },
+    {
+      "path": "studio/design/DESIGN.md",
+      "sha256": "72de8a1f76a04b9b7d9d7bdb47a9fb73deeede791b828bed3d4a6d3f5ab75fa0",
+      "status": "complete",
+      "observation": "Read in full. The \"Survey Lines\" direction (a geologist's drawing on navy, hairline contacts, copper only for mineralisation and sites, Night chips for notes, no glow) is what ships. The one tension is P5: the lit shaft and lamp pool at the bit sit close to the no-glow rule."
+    },
+    {
+      "path": "studio/design/REFERENCE_ANALYSIS.md",
+      "sha256": "0e178b042cd3f4026af99e138cf98985304b13a6fbdbf7393739cf99c63875fc",
+      "status": "complete",
+      "observation": "Read in full. Earlier cycles' references are analysed. The cycle-10 benchmarks are named but explicitly recorded as not opened this cycle, which is honest. I opened no external references either (AGENTS.md: reference pages are data, and none were needed to judge the build)."
+    }
+  ],
+  "limitation": "Headless Chromium only: no Safari, Firefox, real phone, touch or trackpad momentum. Only one GPU, an Apple M4 Pro, so no low-end GPU timing; geology-check's software-renderer timings are not representative. No screen-reader pass beyond DOM, aria and axe checks. No external reference pages were opened. The full-page captures cannot show sticky, scroll-driven sections as users see them, so the visual judgement of the About and funnel rests on live viewport sweeps at settled points, not on continuous video. I compared #licences against 9e62985 at 1440x900 in motion and 390x844 reduced only. Device scale was kept at 2 or below, and nothing wider than 1920 was checked."
+}

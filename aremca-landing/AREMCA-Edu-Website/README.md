@@ -1,0 +1,50 @@
+# AREMCA Metal Explorer: developer handover
+
+Interactive periodic table and element explorer. All 118 elements have a history, atom and science view, uses, future technologies, supply map and price story.
+
+## What is in this folder
+
+| File | Purpose |
+|---|---|
+| `index.html` | **Metal Explorer, the complete page.** One self-contained file: all HTML, CSS, JavaScript, data and the logo (embedded as base64) are inside it. |
+| `aremca-main-site.html` | The AREMCA main site page, with a **Metal Explorer** link added to the top menu (between Management and Contact us). It points to `index.html`; change the link if you publish the explorer at another path. |
+| `assets/metals-data.json` | Reference copy of the data the page uses (elements, prices, supply, history, discovery cases, future technologies). The page does **not** load this file; it is for review or reuse. |
+| `assets/aremca-logo-white.png` | White logo used on the dark page (transparent background). |
+| `assets/aremca-logo-original.png` | Original navy logo. |
+
+## Running it
+
+Open `index.html` in any modern browser, or upload it to any static web host (Netlify, GitHub Pages, IIS, Nginx, Apache). No build step, no server code, no database.
+
+## External resources (need internet)
+
+- three.js 0.160.0 from `https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js` (floating 3D crystals in the hero; loaded after the page loads, needs WebGL; the hero still works without it).
+- globe.gl 2.44.0 from `https://cdn.jsdelivr.net/npm/globe.gl@2.44.0/dist/globe.gl.min.js` (3D globe in the "Where it comes from" step; loaded only when that step opens, needs WebGL; falls back to the flat map if unavailable).
+- Chart.js 4.4.1 from `https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js` (charts). If you need fully offline hosting, download that file, put it next to `index.html` and change the `<script src>` to the local path.
+- Fonts from Google Fonts, the same set as the AREMCA site: Cormorant SC (hero title), Libre Baskerville (headings) and Poppins (text). If blocked, the page falls back to Georgia/Arial.
+
+If the site has a Content Security Policy, allow `cdn.jsdelivr.net` (script), `fonts.googleapis.com` (style) and `fonts.gstatic.com` (font).
+
+## Adding it to another website
+
+**Option A, recommended: embed with an iframe.** The page has its own full-page dark design, global styles and fixed top bar, so an iframe keeps it isolated from the host site's CSS:
+
+```html
+<iframe src="/metal-explorer/index.html" title="AREMCA Metal Explorer"
+        style="width:100%;height:100vh;border:0;display:block" loading="lazy"></iframe>
+```
+
+**Option B: serve it as its own page** at a path such as `/metal-explorer/` and link to it from the main site menu.
+
+Merging the code directly into another page is not recommended. The stylesheet sets global rules on `html`, `body` and `*` that would restyle the host site.
+
+## Look and feel
+
+The explorer uses the AREMCA site's design: white page, gold accents (#c9962c / #a97a1d), gold text menu, gold eyebrow labels, large serif headings with an italic gold phrase, white cards with a red/teal/violet/amber base rule, pill buttons, the dark loader with counter, and the scroll-drawn gold ribbon. The hero, periodic table and element viewer sit on dark rounded stages, like the globe card on the main site.
+
+## Notes for the developer
+
+- The page includes one optional hook, `window.claude`, for refreshing stored data. It is only present on the original hosting platform. Elsewhere it is skipped automatically, and the page uses the built-in data.
+- Prices: USGS Mineral Commodity Summaries annual averages, 2016 to 2025, converted to US$/kg. "Live price" buttons link out to Shanghai Metals Market (metal.com).
+- Responsive from 360 px phones to wide desktops. Reduced-motion users can still see animations; this is intentional.
+- File size is about 850 KB, mostly embedded data and map shapes. Enable gzip or brotli on the server; it compresses to roughly 200 KB.

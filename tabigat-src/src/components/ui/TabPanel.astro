@@ -1,0 +1,13 @@
+---
+/** Tab panel for Tabs.astro: `id` matches the tab's id. */
+interface Props {
+  id: string;
+  selected?: boolean;
+  class?: string;
+}
+const { id, selected = false, class: className } = Astro.props;
+---
+
+<section role="tabpanel" id={`tab-${id}`} aria-labelledby={`tab-btn-${id}`} hidden={!selected} class={className}>
+  <slot />
+</section>

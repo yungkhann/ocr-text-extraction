@@ -1,0 +1,11 @@
+# Visual critique
+
+Give an independent reviewer the brief, design/reference analysis, quality gates and raw evidence paths, without implementation self-assessment. One focused reviewer is sufficient. If separate context is unavailable, review afresh against the rubric and record `method: self-review` with the limitation. A second section in the same context is not independent.
+
+Open every full-page screenshot using an image viewer. Inspect composition and zoom/crop for details when needed. Review all widths, reduced motion and interaction states. Review motion live too. Use available Impeccable critique/audit/adapt/polish skills where their local instructions fit. Without Impeccable, use this same mandatory rubric.
+
+Check hierarchy, type readability/wrapping/line length, alignment, spacing rhythm, composition, color/contrast, image quality/cropping, consistent states, reference alignment and distinctive art direction. Manually use keyboard navigation, visible focus, Escape, focus return, zoom, touch targets and validation feedback. Record what was actually tested; “axe passed” does not imply these checks ran.
+
+Write `studio/reviews/visual-review.json` using `tooling/visual-qa/review.example.json`. Copy run ID and each capture ID/hash only after inspecting that capture. Each observation must identify something visible, beyond “looks good”. Complete `manualChecks` with actual observations for keyboard, focus, zoom, reducedMotion and motion. If a feature is absent, record how you confirmed that and mark the relevant check passed only when the simple fallback works. Record the plan/design/reference file hashes in `artifacts` after reading them and assessing their completion. In findings distinguish `defect` from `preference`, give severity, evidence path, fix and verification. Fixed findings require fresh evidence; open defects block a pass. Preferences may remain open.
+
+Prioritize broken flows, clipping, unreadable text and inconsistency before refinement. Fix causes, regenerate affected evidence, and review new captures. Never reuse a review with new hashes without looking again. Preserve prior cycle reports/findings. Stop at the iteration limit and disclose unresolved issues.

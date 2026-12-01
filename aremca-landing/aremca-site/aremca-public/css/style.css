@@ -1,0 +1,828 @@
+/* AREMCA - "Read the Ground" (2026-11-06). One voice (Inter Tight, set very large where a sentence carries the page;
+ * Martian Mono only for coordinates, indices, measurements and controls), one accent (copper, spent on the read-line,
+ * the selected state and the actions), white chapters, a night opening and map, and a Brand Navy close. The signature is
+ * the read-line: a copper hairline that scans the ground in the opening (js/archives.js), inks the About statement and
+ * the platform text, rides the edge of every media wipe and draws the rule of each service and site card. Every
+ * night/light boundary is cut along a real elevation transect of the Sayak hills (Copernicus DEM GLO-30,
+ * assets/sayak/profiles.json). Documents (the sheet, the satellite, the map) are full bleed; things you use or hold
+ * (buttons, the capsule, panels, cards) are rounded. Tokens first, then the page in reading order; every scene has a
+ * no-JS flow layout, a reduced-motion tier and the motion tier. */
+
+@font-face{font-family:"Martian Mono";src:url(../assets/fonts/martian-mono-latin.woff2) format("woff2");font-weight:100 800;font-stretch:75% 112.5%;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Martian Mono";src:url(../assets/fonts/martian-mono-latin-ext.woff2) format("woff2");font-weight:100 800;font-stretch:75% 112.5%;font-display:swap;
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* Inter Tight (SIL OFL 1.1), latin subset, weights 300 to 700: display and text */
+@font-face{font-family:"Inter Tight";src:url(../assets/fonts/inter-tight-latin.woff2) format("woff2");font-weight:300 700;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  /* grounds: white and chalk for the light chapters, night for the Descent's surround and the funnel, Brand Navy for
+     the close */
+  --white:#ffffff;--chalk:#f6f8f9;--surface:#eef2f5;--sky:#e9eef2;--night:#061433;--space:#030a1d;--navy:#002060;
+  /* text: ink on light (ink-2 for body, ink-3 for labels, ink-4 for large words the read-line has not reached yet,
+     3.2:1, used at 30px and above only), paper on dark */
+  --ink:#0a1633;--ink-2:#46526b;--ink-3:#687489;--ink-4:#858fa3;--paper:#f2f5f8;--paper-2:#a9b6cf;
+  /* hairlines */
+  --line:rgba(0,32,96,.13);--line-strong:rgba(0,32,96,.3);--line-night:rgba(216,221,227,.16);--line-night-strong:rgba(216,221,227,.34);
+  /* a deep red, kept for data only */
+  --anomaly-deep:#b3202f;
+  /* the map chapter, and copper, the one accent */
+  --map-bg:#061426;--copper:#c87945;--copper-hi:#e5a16d;--copper-ring:rgba(200,121,69,.55);--soft:#e8edf2;--slate:#8294a5;--mist:#b4c0cc;
+  /* names over imagery: a tight dark halo, then a wide soft one */
+  --halo:0 0 2px rgba(4,12,22,1),0 0 5px rgba(4,12,22,.95),0 0 12px rgba(4,12,22,.8),0 0 22px rgba(4,12,22,.5);
+  /* type: one family speaks, a mono labels */
+  --grot:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;--sans:var(--grot);
+  --mono:"Martian Mono",ui-monospace,Menlo,Consolas,monospace;
+  --h2:clamp(42px,5.6vw,96px);--h3:clamp(26px,2.6vw,40px);--say:clamp(30px,3.9vw,64px);--step:clamp(21px,1.75vw,30px);
+  --lead:var(--say);--body:clamp(16px,1.2vw,18px);
+  /* grid and rhythm (a 12-column grid with fluid margins, 4 columns on phones) */
+  --margin:max(20px,min(3.65vw,93px));--gutter:max(10px,min(1.05vw,27px));--maxw:1720px;
+  --sec-t:clamp(90px,8.4vw,128px);--sec-b:clamp(64px,6.3vw,104px);--stack:clamp(18px,1.6vw,26px);
+  --edge-h:clamp(28px,4.2vw,72px);--cell:clamp(18px,1.8vw,28px);
+  --r-s:6px;--r-l:20px;
+  /* the capsule header: its top offset and height */
+  --cap-top:20px;--cap-h:60px;--hdr:calc(var(--cap-top) + var(--cap-h));
+  /* motion: expo-out for every move, sine-out for colour and opacity */
+  --ease:cubic-bezier(.16,1,.3,1);--ease-q:cubic-bezier(.39,.575,.565,1);--ease-soft:cubic-bezier(.22,1,.36,1);
+  --d-move:1s;--d-fill:.7s;--d-colour:.3s;
+  --focus:var(--navy);
+}
+[data-theme="dark"]{--focus:var(--copper-hi);color:var(--paper)}
+[data-theme="light"]{--focus:var(--navy);color:var(--ink)}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--night);scrollbar-color:rgba(70,82,107,.55) transparent}
+/* the track takes the ground of the chapter at the top of the window (js/main.js), so no strip of night shows beside
+   a white chapter where scrollbars take space */
+html[data-ground="light"]{scrollbar-color:rgba(70,82,107,.45) var(--white)}
+html[data-ground="dark"]{scrollbar-color:rgba(216,221,227,.32) var(--night)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;font-family:var(--grot);font-weight:400;font-size:var(--body);line-height:1.5;letter-spacing:.01em;color:var(--ink);background:var(--white);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-kerning:normal}
+::selection{background:rgba(229,161,109,.34);color:inherit}
+img{display:block;max-width:100%;height:auto}
+[hidden]{display:none!important}
+h1,h2,h3,p,figure,dl,dd,ol,ul{margin:0}
+ol,ul{padding:0;list-style:none}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:fixed;left:16px;top:-80px;z-index:200;padding:12px 18px;border-radius:var(--r-s);background:var(--paper);color:var(--navy);font-weight:500;text-decoration:none;transition:top .2s}
+.skip:focus{top:16px}
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--margin)}
+.nw{white-space:nowrap}
+main>section{position:relative;z-index:1}
+
+/* ---------- type: hierarchy from size and colour, never from weight ---------- */
+.h2{font-family:var(--grot);font-size:var(--h2);font-weight:400;line-height:.98;letter-spacing:-.04em;text-wrap:balance}
+.h3{font-family:var(--grot);font-size:var(--h3);font-weight:400;line-height:1.08;letter-spacing:-.025em}
+.lead{font-family:var(--grot);font-size:var(--lead);font-weight:400;line-height:1.06;letter-spacing:-.03em;text-wrap:pretty}
+/* a chapter's label: quiet mono capitals led by a short copper tick (the read-line at rest) */
+.kicker{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-stretch:87.5%;font-size:11px;font-weight:500;line-height:1.2;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.kicker::before{content:"";flex:none;width:18px;height:1px;background:var(--copper)}
+[data-theme="dark"] .kicker{color:var(--paper-2)}
+[data-theme="dark"] .kicker::before{background:var(--copper-hi)}
+.idx{font-family:var(--mono);font-stretch:87.5%;font-size:11px;font-weight:500;line-height:1.2;letter-spacing:.14em}
+/* a chapter head: the label, then the title, on the grid's left edge (the licences centre theirs on the map) */
+.sec-head{display:grid;justify-items:start;gap:clamp(22px,2.2vw,34px);margin-bottom:clamp(56px,7vw,112px)}
+.sec-head .h2{max-width:15ch}
+.sec-head.ctr{justify-items:center;text-align:center}
+.sec-head.ctr .h2{max-width:17ch}
+/* expanded acronyms: the expansion is in the text beside them; the dotted line offers it again on hover */
+abbr[title]{text-decoration:underline dotted 1px;text-underline-offset:.2em;cursor:help}
+
+/* ---------- the button: a panel wipes up from the bottom (0.7s expo-out) and the label turns ----------
+   The label's colour changes only while the pointer or focus is on it, so a theme swap underneath never fades a label
+   through its ground's mid-tone. */
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:44px;padding:0 20px;
+  border:0;border-radius:var(--r-s);background:var(--btn-bg);color:var(--btn-fg);box-shadow:inset 0 0 0 1px var(--btn-line,transparent);
+  font-family:var(--mono);font-stretch:87.5%;font-size:11px;font-weight:500;line-height:1;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;
+  cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:var(--btn-wipe);transform:translate3d(0,101%,0);transition:transform .45s var(--ease-q)}
+.btn:focus-visible::before,.btn:active::before{transform:none;transition:transform var(--d-fill) var(--ease)}
+.btn:focus-visible{color:var(--btn-fg-on);box-shadow:inset 0 0 0 1px transparent}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover::before{transform:none;transition:transform var(--d-fill) var(--ease)}
+  .btn:hover{color:var(--btn-fg-on);box-shadow:inset 0 0 0 1px transparent;transition:color var(--d-colour) var(--ease-q) .06s}
+}
+.btn-primary{--btn-bg:var(--navy);--btn-fg:#fff;--btn-wipe:var(--copper-hi);--btn-fg-on:var(--night)}
+[data-theme="dark"] .btn-primary{--btn-bg:var(--copper-hi);--btn-fg:var(--night);--btn-wipe:var(--paper);--btn-fg-on:var(--night)}
+.btn-ghost{--btn-bg:transparent;--btn-fg:var(--ink);--btn-line:var(--line-strong);--btn-wipe:var(--ink);--btn-fg-on:#fff}
+[data-theme="dark"] .btn-ghost{--btn-fg:var(--paper);--btn-line:rgba(242,245,248,.4);--btn-wipe:var(--paper);--btn-fg-on:var(--night)}
+.btn-arrow{position:relative;flex:none;width:16px;height:1px;background:currentColor;transition:transform .45s var(--ease)}
+.btn-arrow::after{content:"";position:absolute;right:0;top:-3px;width:6px;height:6px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+@media (hover:hover) and (pointer:fine){.btn:hover .btn-arrow,.fa-link:hover .btn-arrow{transform:translateX(4px)}}
+.btn:focus-visible .btn-arrow{transform:translateX(4px)}
+/* the large variant: the email at the close */
+.btn-xl{min-height:64px;padding:0 26px 0 28px;gap:24px;font-family:var(--grot);font-stretch:100%;font-size:clamp(19px,1.9vw,28px);font-weight:400;letter-spacing:-.01em;text-transform:none}
+.btn-xl .btn-arrow{width:22px}
+
+/* ---------- header: a floating glass capsule ----------
+   Its theme follows the section under it (js/main.js) and swaps at once: fading the text and the glass together
+   would pass both through the same mid-tone. Only the header's slide is a transition. */
+.site-header{position:fixed;inset:0 0 auto;z-index:60;padding:var(--cap-top) var(--margin) 0;pointer-events:none;color:var(--ink);transition:translate .6s var(--ease)}
+.site-header[data-theme="dark"]{color:var(--paper)}
+.hdr-in{position:relative;pointer-events:auto;max-width:1040px;height:var(--cap-h);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 10px 0 20px}
+.hdr-in::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:10px;background:rgba(246,248,249,.8);box-shadow:inset 0 0 0 1px rgba(0,32,96,.1),0 8px 28px -14px rgba(6,20,51,.28);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+.site-header[data-theme="dark"] .hdr-in::before{background:rgba(6,20,51,.72);box-shadow:inset 0 0 0 1px rgba(216,221,227,.14),0 8px 28px -14px rgba(0,0,0,.5)}
+/* over Contact's brand navy the glass is tinted from that navy, not night */
+.site-header[data-theme="dark"][data-sec="contact"] .hdr-in::before{background:rgba(0,26,82,.78);box-shadow:inset 0 0 0 1px rgba(216,221,227,.18),0 8px 28px -14px rgba(0,0,0,.4)}
+.brand{display:block;position:relative;z-index:2;width:118px;flex:none}
+.brand .logo{width:118px;height:auto}
+.brand .logo-paper{position:absolute;inset:0;opacity:0}
+.site-header[data-theme="dark"] .logo-navy{opacity:0}
+.site-header[data-theme="dark"] .logo-paper{opacity:1}
+.nav{display:flex;align-items:center;gap:clamp(14px,1.9vw,28px)}
+.nav a{position:relative;display:block;padding:10px 0;font-size:14px;font-weight:450;letter-spacing:.02em;line-height:1.2;text-decoration:none;white-space:nowrap}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:5px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s var(--ease)}
+.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1);transform-origin:0 50%}
+/* the section in view: a copper dot under its link */
+.nav li:not(:last-child) a::before{content:"";position:absolute;left:50%;bottom:-4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--copper);transform:scale(0);transition:transform .45s var(--ease)}
+.nav li:not(:last-child) a[aria-current="true"]::before{transform:none}
+/* the last item, Contact us: the one call to action, a wipe button */
+.nav li:last-child{margin-left:clamp(0px,.6vw,8px)}
+.nav li:last-child a{isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:var(--r-s);background:var(--navy);color:#fff;
+  font-family:var(--mono);font-stretch:87.5%;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.nav li:last-child a::after{display:none}
+.nav li:last-child a::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--copper-hi);transform:translate3d(0,101%,0);transition:transform .45s var(--ease-q)}
+.nav li:last-child a:focus-visible::before{transform:none;transition:transform var(--d-fill) var(--ease)}
+.nav li:last-child a:focus-visible{color:var(--night)}
+@media (hover:hover) and (pointer:fine){
+  .nav li:last-child a:hover::before{transform:none;transition:transform var(--d-fill) var(--ease)}
+  .nav li:last-child a:hover{color:var(--night);transition:color var(--d-colour) var(--ease-q) .06s}
+}
+.site-header[data-theme="dark"] .nav li:last-child a{background:var(--copper-hi);color:var(--night)}
+.site-header[data-theme="dark"] .nav li:last-child a::before{background:var(--paper)}
+/* the phone menu button: two bars that cross */
+.menu-btn{display:none;position:relative;z-index:2;width:44px;height:44px;padding:0;margin:0;border:0;border-radius:var(--r-s);background:transparent;cursor:pointer}
+.menu-btn span{position:absolute;left:12px;right:12px;height:1.5px;background:currentColor;transition:transform .45s var(--ease)}
+.menu-btn span:first-child{top:18px}.menu-btn span:last-child{top:25px}
+.menu-btn[aria-expanded="true"] span:first-child{transform:translateY(3.5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+
+/* ---------- the Descent (#hero) ----------
+   One stage, pinned for nearly four screens of scroll (js/archives.js), and every picture full bleed:
+     beat 0  the valley: the sky behind the headline, the land in front of it; the descriptor and the two actions at the
+             foot, LONDON · ASTANA opposite; nothing moves until the visitor scrolls;
+     scan    the headline sinks behind the ridge, then the copper read-line passes down the picture and leaves, above it,
+             the Soviet sheet of the same ground (settling from 1.05), coordinates at the left and bottom edges;
+     1 to 4  a statement writes itself in over the sheet's foot; the read-line passes again and leaves the satellite
+             image (its date and resolution as a mono note); the sheet returns as a ghost while the anomaly outline
+             draws and the second statement arrives; the camera eases in on the target and the closing link writes in.
+   The sheet and the satellite image share one 2400 x 1600 grid (tools/make-sayak.py: 10 m pixels, 24 x 16 km around
+   the Sayak licence); phones show its 900-column tall crop. Without JS: the valley as a full screen, then the two
+   images side by side with the captions in flow. */
+.descent{background:var(--night);color:var(--paper)}
+.fa{position:relative;--cap:var(--say)}
+/* beat 0, the valley */
+.hero{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;isolation:isolate;background:#dde2e5;color:var(--navy)}
+.hero-sky,.hero-land{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 0%}
+.hero-sky{z-index:0}
+.hero-land{z-index:2;filter:contrast(1.1) saturate(1.06) brightness(.97)}
+.js .hero-sky,.js .hero-land{animation:settle 2.4s var(--ease) both;transform-origin:50% 100%;will-change:transform}
+@keyframes settle{from{scale:1.06}}
+/* the foot of the valley darkens so the descriptor and the actions read on rock of any brightness */
+.hero::after{content:"";position:absolute;inset:auto 0 0;z-index:3;height:50%;pointer-events:none;
+  background:linear-gradient(0deg,rgba(6,20,51,.92) 0%,rgba(6,20,51,.8) 30%,rgba(6,20,51,.42) 64%,rgba(6,20,51,0) 100%)}
+.hero-dim{position:absolute;inset:0;z-index:3;background:var(--night);opacity:0;pointer-events:none}
+/* the headline sits in the sky, centred in the valley's V, and passes behind the ridge as the visitor scrolls */
+.hero-h{position:absolute;z-index:1;left:var(--margin);right:var(--margin);top:calc(var(--hdr) + clamp(14px,3.2svh,40px));text-align:center;
+  font-family:var(--grot);font-size:clamp(46px,min(7vw,11svh),96px);font-weight:400;line-height:.94;letter-spacing:-.035em;color:var(--navy);will-change:transform}
+.hl{display:block}
+.hl-in{display:inline-block}
+.js .hl-in{animation:rise 1.3s var(--ease) both}
+.js .hl:nth-child(2) .hl-in{animation-delay:.08s}.js .hl:nth-child(3) .hl-in{animation-delay:.2s}
+@keyframes rise{from{translate:0 .35em;opacity:0}}
+.hl-sub{margin-top:.5em;font-size:clamp(17px,min(1.8vw,3svh),28px);line-height:1.15;letter-spacing:-.015em}
+/* the foot: the descriptor and the two actions on the darkened rock, no plate */
+.ds-chip{position:absolute;z-index:4;left:var(--margin);bottom:clamp(24px,4.4svh,48px);display:grid;gap:22px;width:min(520px,calc(100% - 2*var(--margin)));color:var(--paper)}
+.js .ds-chip{animation:rise 1.2s var(--ease) .35s both}
+.hero-desc{max-width:24ch;font-size:clamp(19px,1.6vw,24px);line-height:1.24;letter-spacing:-.012em;text-wrap:balance}
+.hero-desc span{display:block}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.hero-actions .btn{min-height:48px}
+.hero-cities{position:absolute;z-index:4;right:var(--margin);bottom:calc(clamp(24px,4.4svh,48px) + 17px);
+  font-family:var(--mono);font-stretch:87.5%;font-size:11px;font-weight:500;letter-spacing:.22em;line-height:1;white-space:nowrap;color:var(--paper)}
+/* the scroll cue, wordless: a short hairline with a copper bead sliding down it, a few times, then still */
+.ds-cue{position:absolute;z-index:4;left:50%;bottom:clamp(24px,4.4svh,48px);width:1px;height:56px;margin-left:-.5px;background:rgba(242,245,248,.5);display:none}
+.ds-cue i{position:absolute;left:-2.5px;top:0;width:6px;height:6px;border-radius:50%;background:var(--copper-hi);animation:cue 2.4s var(--ease) 1.2s 2 both}
+@keyframes cue{0%{translate:0 0;opacity:0}15%{opacity:1}70%{translate:0 50px;opacity:1}100%{translate:0 50px;opacity:0}}
+.js .ds-cue{display:block}
+
+/* no JS: the sheet and the satellite image side by side under the valley, the captions in flow */
+.fa-stage{position:relative}
+.fa-frame{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px var(--gutter);max-width:var(--maxw);margin:0 auto;padding:var(--sec-t) var(--margin) 28px}
+.fa-view,.fa-map{display:contents}
+.fa-arc,.fa-sat{margin:0;background:var(--chalk)}
+.fa-arc img,.fa-sat img{width:100%;height:auto}
+.fa-ghost,.fa-zone,.fa-fx,.ds-line,.fa-grat,.fa-target,.fa-ticks{display:none}
+.fa-tag{grid-column:1/-1;grid-row:1;justify-self:start;max-width:100%;padding:6px 10px;border-radius:2px;background:var(--chalk);
+  font:500 11px/1.3 var(--mono);font-stretch:87.5%;letter-spacing:.06em;color:var(--ink)}
+.ds-band{padding:0 var(--margin) calc(var(--edge-h) + 48px);max-width:var(--maxw);margin:0 auto}
+.fa-caps{display:grid;gap:18px}
+.fa-cap{font-size:clamp(24px,2.4vw,36px);font-weight:400;line-height:1.12;letter-spacing:-.02em;max-width:30ch;color:var(--paper);text-wrap:balance}
+.fa-cap.fa-note{font:500 11px/1.6 var(--mono);font-stretch:87.5%;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-2)}
+.fa-link{display:inline-flex;align-items:center;gap:.4em;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+.fa-link .btn-arrow{width:.7em;transition:transform .45s var(--ease)}
+.fa-link:hover,.fa-link:focus-visible{color:var(--copper-hi)}
+/* in the stage the arrow carries the cue: no underline under a statement-sized link */
+.fa-live .fa-link{text-decoration:none}
+/* in the stage the link is set like the statements, the arrow following its last word */
+.js .fa .fa-link{display:inline}
+.js .fa .fa-link .btn-arrow{display:inline-block;vertical-align:middle;margin-left:.35em;width:.8em}
+
+/* with JS (html.js, so the layout is right from the first paint): the stage pins and the frame is the whole stage */
+.js .fa .fa-track{height:calc(100vh + 460vh);height:calc(100svh + 460svh)}
+.js .fa .fa-stage{position:sticky;top:0;height:100vh;height:100svh;padding:0;overflow:hidden;background:var(--night);will-change:transform}
+.js .fa .hero{position:absolute;inset:0;z-index:5;height:auto;min-height:0;will-change:transform;box-shadow:0 40px 80px -10px rgba(6,20,51,.55)}
+/* --k is frame px per master px: the 2400 x 1600 grid covers the frame (phones: the 900-column tall crop) */
+.js .fa .fa-frame{position:absolute;z-index:2;inset:0;display:block;max-width:none;margin:0;padding:0;container-type:size;background:#d9d2bf;--k:max(100cqw/2400,100cqh/1600)}
+.js .fa .fa-view{display:block;position:absolute;inset:0;overflow:hidden}
+.js .fa .fa-map{display:block;position:absolute;z-index:1;left:calc(50cqw - var(--k)*1200);top:calc(50cqh - var(--k)*800);width:calc(var(--k)*2400);height:calc(var(--k)*1600);
+  transform-origin:0 0;will-change:transform}
+.js .fa .fa-arc,.js .fa .fa-sat,.js .fa .fa-ghost{position:absolute;inset:0;margin:0;border:0}
+.js .fa .fa-map img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.js .fa .fa-sat{opacity:0;background:var(--chalk);will-change:opacity}
+.js .fa .fa-ghost{display:block;opacity:0;mix-blend-mode:multiply}
+.js .fa .fa-zone{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fa-zone path{fill:none;stroke:var(--copper-hi);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1 1;stroke-dashoffset:1}
+/* light and grain: the sheet is a photographed document (paper grain, light falling off to the corners); the
+   satellite keeps only the falloff */
+.js .fa .fa-view::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(120% 90% at 50% 42%,rgba(6,20,51,0) 52%,rgba(6,20,51,.42) 100%)}
+.js .fa .fa-fx{display:block;position:absolute;inset:0;z-index:2;pointer-events:none}
+.fa-fx::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url%28%23g%29'/%3E%3C/svg%3E") 0 0/180px 180px;opacity:.07;mix-blend-mode:overlay}
+/* the read-line: the copper hairline of both scans (the valley into the sheet, the sheet into the satellite) */
+.js .fa .ds-line{display:block;position:absolute;z-index:6;left:0;right:0;top:0;height:1px;background:var(--copper-hi);
+  box-shadow:0 0 6px var(--copper-ring),0 0 22px var(--copper-ring);opacity:0;pointer-events:none;will-change:transform}
+/* the corner marks belong to a framed document: the full-bleed stage has none */
+.js .fa .fa-ticks{display:none}
+/* coordinates: the footprint's round longitudes along the foot and latitudes up the left edge, inside the picture */
+.js .fa .fa-grat{display:block;position:absolute;inset:0;z-index:4;pointer-events:none;font:500 11px/1 var(--mono);font-stretch:87.5%;letter-spacing:.06em;color:var(--paper)}
+.fa-t{position:absolute;white-space:nowrap;padding:3px 6px;border-radius:2px;background:rgba(6,20,51,.82);font-size:10px;will-change:transform}
+.fa-t.off{visibility:hidden}
+.fa-t::before{content:"";position:absolute;background:currentColor;opacity:.7}
+.fa-top,.fa-bottom{left:calc(50cqw + (var(--t) - .5)*var(--k)*2400);translate:-50% 0}
+.fa-left,.fa-right{top:calc(50cqh + (var(--t) - .5)*var(--k)*1600);translate:0 -50%;writing-mode:sideways-lr}
+.fa-top,.fa-right{display:none}
+.fa-bottom{bottom:24px}.fa-left{left:24px}
+.fa-bottom::before{left:50%;bottom:calc(100% + 4px);width:1px;height:7px}
+.fa-left::before{top:50%;left:calc(100% + 4px);width:7px;height:1px}
+.js .fa .fa-tag{position:absolute;z-index:5;right:var(--margin);top:calc(var(--hdr) + 14px);margin:0;padding:5px 9px;white-space:nowrap;
+  background:rgba(6,20,51,.72);color:var(--paper);font-size:10px;letter-spacing:.08em}
+.js .fa .fa-target{display:block;position:absolute;z-index:4;left:0;top:0;margin:0;opacity:0;pointer-events:none;will-change:transform,opacity}
+.fa-target>span{display:block;padding:7px 10px;border-radius:2px;background:rgba(6,20,51,.8);
+  font:400 11px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--copper-hi);white-space:nowrap}
+.fa-target::before,.fa-target::after{content:"";position:absolute;top:50%;background:var(--copper-hi)}
+.fa-target::before{width:28px;height:1px}
+.fa-target::after{width:5px;height:5px;margin-top:-2px;border-radius:50%}
+.fa-target[data-side="r"]::before{right:100%}.fa-target[data-side="r"]::after{right:calc(100% + 25px)}
+.fa-target[data-side="l"]::before{left:100%}.fa-target[data-side="l"]::after{left:calc(100% + 25px)}
+.fa-target[data-side="c"]::before,.fa-target[data-side="c"]::after{display:none}
+/* the place and the finding lead; the formula recedes */
+.fa-target .nw{color:var(--paper-2)}
+/* the statements: one slot in the lower third, centred and set large over a night gradient that rises from the foot */
+.js .fa .ds-band{position:absolute;z-index:3;left:0;right:0;bottom:0;max-width:none;margin:0;display:grid;justify-items:center;align-content:end;
+  min-height:44svh;padding:0 var(--margin) clamp(56px,10svh,112px);pointer-events:none;
+  background:linear-gradient(0deg,rgba(6,20,51,.86) 0%,rgba(6,20,51,.6) 42%,rgba(6,20,51,0) 100%)}
+.js .fa .fa-caps{gap:0;width:100%;justify-items:center}
+.js .fa .fa-cap{grid-area:1/1;align-self:end;max-width:26ch;font-size:var(--cap);line-height:1.04;letter-spacing:-.03em;text-align:center;opacity:0;pointer-events:none}
+.js .fa .fa-cap.fa-note{max-width:none;font-size:11px;line-height:1.6;letter-spacing:.16em;color:var(--paper);display:flex;align-items:center;gap:14px}
+.js .fa .fa-cap.fa-note::before{content:"";width:18px;height:1px;background:var(--copper-hi);opacity:0;transition:opacity .4s var(--ease-q)}
+.js .fa .fa-cap.fa-note.on::before{opacity:1}
+.js .fa .fa-cap.on{pointer-events:auto}
+/* motion: each caption rises into place and fades (opacity and transform set by js/archives.js) */
+.fa-live .fa-cap{will-change:transform,opacity}
+/* reduced motion: whole captions cross-fade with the stills */
+.fa-still .fa-cap{transition:opacity .5s var(--ease-q)}
+.fa-still .fa-cap.on{opacity:1}
+.fa-still .fa-map{will-change:opacity}
+
+/* ---------- the horizon edge: the one boundary where the opening's ground becomes the page (About) is cut along a
+   real elevation transect of the Sayak hills (Copernicus DEM GLO-30, tools/make-sayak.py --profiles-only). It is
+   painted in About's ground and rises from flat as the boundary scrolls up (--rise, js/main.js); a static profile
+   without motion. The other boundaries are straight cuts ---------- */
+.edge{position:absolute;z-index:3;left:0;right:0;top:0;height:var(--edge-h);transform:translateY(-99%);pointer-events:none}
+.edge svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 100%;transform:scaleY(var(--rise,1))}
+.edge path{fill:var(--edge-fill,#fff)}
+.about .edge{--edge-fill:var(--white)}
+
+/* ---------- about: one sentence on the survey grid ----------
+   The label and the question as a small title, then the approved sentence set as a statement across ten columns,
+   inked word by word as it crosses the read-line, and the founder's name under it. */
+.about{background:var(--white);color:var(--ink);padding:calc(var(--sec-t) + var(--edge-h)*.4) 0 calc(var(--sec-b) + 40px)}
+/* the survey grid (js/survey-grid.js): station dots on a lattice, a drifting anomaly that warms them, and now and
+   then a flight line along a row; faded out towards the Platform below */
+.sgrid{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;opacity:.55;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 40%,transparent 78%);mask-image:linear-gradient(180deg,#000 0%,#000 40%,transparent 78%)}
+.about-in{position:relative;z-index:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:start}
+.about-in .kicker{grid-column:1/4;grid-row:1;margin-top:.9em}
+.about .h2{grid-column:1/4;grid-row:2;align-self:start;margin-top:16px;max-width:12ch;font-size:clamp(20px,1.7vw,28px);line-height:1.15;letter-spacing:-.015em;color:var(--ink-2)}
+.fill{grid-column:4/13;grid-row:1/4;max-width:27ch;color:var(--ink)}
+/* the write head: words wait in ink-4 (3.2:1, the statement is 30px and larger) and settle in ink behind a passing
+   copper glint */
+.fill .w{opacity:1;color:var(--ink-4);transition:color .4s var(--ease-q)}
+.wh .on{color:var(--ink);animation:head .5s var(--ease-q) var(--d,0ms) both}
+.wh .on.q{animation:none}
+/* SplitText's line masks clip at the line box: padded below so descenders show, the padding taken back */
+.line-mask{padding-bottom:.16em;margin-bottom:-.16em}
+@keyframes head{0%{color:var(--ink-4)}30%{color:var(--copper)}100%{color:var(--ink)}}
+.no-js .fill .w,.fill:not(.wh) .w{color:inherit}
+.sign{grid-column:4/13;grid-row:4;display:flex;align-items:center;margin-top:clamp(40px,4.4vw,72px);font-family:var(--mono);font-stretch:87.5%;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.sign span{color:var(--ink-3)}
+.sign span::before{content:"·";margin:0 .9em;color:var(--copper)}
+
+/* ---------- platform: the method as a guided sequence ----------
+   Static (no JS, reduced motion): three steps, each with its picture above it, side by side on wide screens.
+   With motion (.pf-live, js/steps.js): the pictures move into one sticky panel; the step at the reading line is the
+   active one, its picture wipes up into the panel, a copper survey tick slides along the panel's edge to it and the
+   panel's counter rolls; wide screens only (text left, panel right). Below 1024px the steps stay stacked, each with
+   its picture, as without motion. */
+.platform{background:var(--white);color:var(--ink);padding:max(calc(var(--hdr) + 32px),calc(var(--sec-t)*.6)) 0 var(--sec-b)}
+.pf{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter)}
+.pf-media{display:none}
+.pf-list{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gutter);row-gap:56px}
+.pf-step{display:grid;gap:24px;align-content:start}
+.pf-fig{position:relative;container-type:size;margin:0;aspect-ratio:3/2;overflow:hidden;border-radius:12px;background:var(--surface)}
+.pf-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* steps 01 and 03 are two exact crops of one platform screen (1874 x 994, sized against the figure with container
+   units): 01 the archive page alone (source x 131-816, from y 70); 03 the field table with its confidence and the
+   review chips (x 980-1760, y 150-680), centred and clipped to itself. The title bar with its test-case selector, the
+   side rail, the raw JSON and a captured toolbar all fall outside both */
+.fig-read img,.fig-output img{inset:auto;max-width:none;height:auto;object-fit:fill}
+.fig-read img{left:calc(-131/685*100cqw);top:calc(-70/685*100cqw);width:calc(1874/685*100cqw);transform-origin:25% 30%}
+.fig-output{background:var(--night)}
+.fig-output img{left:calc(4cqw - 980/780*92cqw);top:calc(50cqh - 415/780*92cqw);width:calc(1874/780*92cqw);transform-origin:73% 42%;
+  clip-path:inset(15.09% 6.08% 31.59% 52.29% round 10px)}
+.pf-text{display:grid;gap:14px;align-content:start}
+.pf-text p:last-child{max-width:38ch;color:var(--ink-2)}
+.pf-text .h3{max-width:14ch}
+.pf-k{display:flex;align-items:baseline;gap:12px;font-family:var(--mono);font-stretch:87.5%;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.pf-k .idx{color:#a35d2f}
+.pf-text .wh .w{color:var(--ink-4);transition:color .5s var(--ease-q)}
+.pf-text .wh .on{color:var(--ink);transition-delay:var(--d,0ms)}
+/* the live sequence */
+/* the live sequence: the steps on the left at step-text size, inked on the reading line; one large rounded panel on
+   the right (six columns, about 78vh) */
+.pf-live .pf-media{display:block;grid-column:7/13;grid-row:1}
+.pf-live .pf-list{grid-column:1/6;grid-row:1;display:block}
+.pf-live .pf-step{min-height:max(80vh,520px);align-content:center;padding-block:6vh}
+.pf-live .pf-list{padding-bottom:8vh}
+.pf-live .pf-step .h3,.pf-live .pf-step .pf-k{transition:color .5s var(--ease-q)}
+/* the titles still to be read recede to --ink-4 (large text, 3.6:1); the 11px labels only to --ink-3 (4.5:1 and up) */
+.pf-live .pf-step:not(.on) .h3{color:var(--ink-4)}
+.pf-live .pf-step:not(.on) .pf-k{color:var(--ink-3)}
+.pf-live .pf-step .h3{font-size:clamp(30px,3.1vw,52px);letter-spacing:-.03em;line-height:1.02}
+.pf-live .pf-text{gap:clamp(18px,1.8vw,28px)}
+.pf-live .pf-text p:last-child{max-width:24ch;font-size:var(--step);line-height:1.24;letter-spacing:-.015em}
+.pf-sticky{--ph:min(78vh,780px,calc((50vw - var(--margin))*1.2));container-type:size;position:sticky;top:calc(50vh - var(--ph)/2 + var(--hdr)*.35);height:var(--ph)}
+.pf-panel{position:absolute;inset:0;overflow:hidden;border-radius:12px;background:var(--night);isolation:isolate}
+/* each picture wipes up behind the read-line (the copper edge rides the wipe) and settles from 1.06 */
+.pf-live .pf-panel .pf-fig{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;clip-path:inset(100% 0 0 0);transition:clip-path 1.1s var(--ease)}
+.pf-read{position:absolute;z-index:4;left:0;right:0;bottom:0;height:1px;background:var(--copper-hi);box-shadow:0 0 6px var(--copper-ring),0 0 18px var(--copper-ring);opacity:0;pointer-events:none}
+.pf-live .pf-panel .pf-fig.on{clip-path:inset(0)}
+.pf-live .pf-panel .pf-fig img{transform:scale(1.06);transition:transform 1.6s var(--ease)}
+.pf-live .pf-panel .pf-fig.on img{transform:none}
+/* the frame counter, written by js/steps.js (aria-hidden): 01 / 03 */
+.odo{position:absolute;z-index:3;left:14px;bottom:14px;display:flex;align-items:center;gap:.5em;height:28px;padding:0 10px;border-radius:var(--r-s);background:rgba(6,20,51,.78);
+  font:500 11px/1 var(--mono);font-stretch:87.5%;letter-spacing:.14em;color:var(--paper);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.odo-win{display:block;height:1em;overflow:hidden}
+.odo-col{display:block;transition:transform 1s var(--ease)}
+.odo-col i{display:block;height:1em;font-style:normal}
+.odo b{font-weight:500;color:var(--paper-2)}
+/* the progress rail: a hairline down the panel's left edge, its copper third on the active step (along the bottom
+   edge on narrow screens) */
+.pf-sticky::before{content:"";position:absolute;left:-14px;top:0;bottom:0;width:1px;background:var(--line)}
+.pf-tick{position:absolute;left:-14px;top:0;width:1px;height:calc(100%/3);background:var(--copper);translate:0 calc(var(--step,0)*100%);transition:translate 1s var(--ease)}
+
+/* ---------- licences: the terrain map (js/licences.js, drawn by js/terrain.js) ----------
+   Static (no JS, or .lx-static when WebGL is missing): the still above the list. Live (html.js, set before the first
+   paint so the layout never changes under the visitor): the terrain fills the map, the list sits over its faded left
+   edge on wide screens, and pins and names follow the ground. */
+.licences{background:var(--map-bg);color:var(--paper);padding-top:calc(var(--hdr) + 32px);overflow:hidden}
+.licences .sec-head{margin-bottom:clamp(32px,4vw,56px)}
+/* a one-line definition under a heading, for a term the section relies on */
+.sec-note{max-width:46ch;margin:0;font-size:var(--body);line-height:1.45;color:var(--paper-2)}
+.lx{position:relative;padding-bottom:var(--sec-b)}
+/* static: the still at its own 3:2, so no edge of Kazakhstan is cropped (the still fades out at its top and bottom) */
+.lx-map{position:relative;aspect-ratio:3/2;overflow:hidden}
+/* the stills are art-directed (<picture>: names drawn at their live size for phones, tablets and wider screens); the
+   wrapper takes no part in layout */
+.lx-map picture{display:contents}
+.lx-still{width:100%;height:100%;object-fit:cover}
+.lx-map>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lx-map>canvas[hidden]{display:none}
+.lx-places,.lx-pins{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.lx-side{padding-top:28px}
+/* live, wide screens: the terrain fills the map and the four cards stand on its foot (the ground fades out under
+   them, js/licences.js); the camera frames Kazakhstan in the part above them */
+.js .lx:not(.lx-static) .lx-map{aspect-ratio:auto;height:min(100svh,1000px);min-height:660px}
+.js .lx:not(.lx-static) .lx-still{display:none}
+.js .lx:not(.lx-static) .lx-side{position:absolute;left:0;right:0;bottom:var(--sec-b);z-index:3;padding-top:0;pointer-events:none}
+/* the map takes the whole window under the capsule: one screen holds the country, the four pins and the four cards
+   (the title is above it, on the same ground) */
+@media (min-width:900px){
+  .js .licences:has(.lx:not(.lx-static)) .sec-head{margin-bottom:0}
+  .js .licences:has(.lx:not(.lx-static)) .lx-map{height:100vh;height:100svh;min-height:660px;max-height:1100px}
+  .lx-pin span{font-size:16px;line-height:22px;top:-11px}
+}
+/* the four sites: cards, each the map's button for its site. Name, metals in words, the approved symbols, and a
+   reference specimen of one of its metals (cut out, on the night ground) */
+.sites{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gutter);width:100%;pointer-events:auto}
+.site{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr auto;column-gap:14px;row-gap:6px;
+  width:100%;height:100%;min-height:clamp(150px,12vw,184px);padding:18px 16px 16px 20px;border:0;border-radius:var(--r-l);background:rgba(6,20,38,.84);
+  box-shadow:inset 0 0 0 1px var(--line-night);text-align:left;cursor:pointer;color:inherit;font:inherit;transition:background-color .4s var(--ease-q),box-shadow .4s var(--ease-q)}
+/* the read-line: the card's top rule draws in copper when its site is selected */
+.site::after{content:"";position:absolute;left:20px;right:20px;top:0;height:1px;background:var(--copper-hi);transform:scaleX(0);transform-origin:0 50%;transition:transform .9s var(--ease)}
+.site[aria-pressed="true"]::after{transform:none}
+.site[aria-pressed="true"]{background:rgba(10,30,58,.92);box-shadow:inset 0 0 0 1px var(--line-night-strong)}
+@media (hover:hover) and (pointer:fine){.site:hover{background:rgba(12,34,64,.9);box-shadow:inset 0 0 0 1px var(--line-night-strong)}}
+.site-n{grid-column:1;display:flex;align-items:center;gap:12px;font-family:var(--grot);font-size:clamp(24px,2.1vw,34px);font-weight:400;line-height:1.05;letter-spacing:-.025em}
+/* the pin's key: a copper dot (ringed when selected) */
+.site-n::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--copper);box-shadow:0 0 0 0 var(--copper-ring);transition:background-color .3s,box-shadow .4s var(--ease)}
+.site[aria-pressed="true"] .site-n::before{background:var(--copper-hi);box-shadow:0 0 0 5px rgba(229,161,109,.22)}
+.site-p{grid-column:1;margin-top:6px;font-size:15px;line-height:1.38;color:var(--soft);text-wrap:pretty}
+/* the approved symbols, for specialists, under the metals in words */
+.site-m{grid-column:1;font-family:var(--mono);font-stretch:87.5%;font-size:10px;font-weight:500;color:var(--paper-2);line-height:1.5;letter-spacing:.06em}
+.site[aria-pressed="true"] .site-n{color:var(--copper-hi)}
+.spec{display:contents}
+/* every specimen in the same square box, lit alike (the pale beryl taken down to sit with the others) */
+.spec img{grid-column:2;grid-row:1/4;align-self:center;justify-self:end;width:clamp(72px,6vw,100px);height:clamp(72px,6vw,100px);object-fit:contain;margin:-6px -4px 0 0;
+  filter:drop-shadow(0 12px 16px rgba(0,0,0,.6));transition:transform .9s var(--ease)}
+.site[data-marker="licence-2"] .spec img{filter:brightness(.82) saturate(.9) drop-shadow(0 12px 16px rgba(0,0,0,.6))}
+@media (hover:hover) and (pointer:fine){.site:hover .spec img{transform:translate3d(0,-4px,0) rotate(-2deg)}}
+.site[aria-pressed="true"] .spec img{transform:translate3d(0,-4px,0) rotate(-2deg)}
+/* its caption: what the stone is, and that it is not from the licence */
+.spec-c{grid-column:1/-1;grid-row:4;align-self:end;margin-top:10px;font-size:12px;line-height:1.35;color:var(--paper-2)}
+.lx-foot{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:baseline;gap:8px 32px;margin-top:18px;pointer-events:auto}
+/* the map's key, over the cards: the pin's dot, and that the places are approximate */
+.approx{display:flex;align-items:center;gap:10px;width:max-content;margin:0 0 14px;font-family:var(--mono);font-stretch:87.5%;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-2);pointer-events:auto}
+.approx::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--copper);box-shadow:0 0 0 3px rgba(229,161,109,.2)}
+/* each metal links to its story in the Metal Explorer (its #Symbol deep link); outside the licence buttons, since a link
+   cannot sit inside a button. Heavy rare earths have no single story there, so they are not linked */
+.lx-more{font-size:14px;line-height:1.7;color:var(--paper-2);pointer-events:auto}
+.lx-more a{color:var(--soft);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;padding-block:4px}
+.lx-more a:hover{color:var(--copper-hi)}
+/* pins: a copper dot in a ring, the site's name beside it; the selected one larger, brighter and slowly pulsing */
+.lx-pin{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;opacity:0;transition:opacity .6s var(--ease) calc(var(--i)*.14s)}
+.lx-in .lx-pin{opacity:1}
+.lx-pin i{position:absolute;left:-14px;top:-14px;width:28px;height:28px}
+.lx-pin i::before{content:"";position:absolute;left:9.5px;top:9.5px;width:9px;height:9px;border-radius:50%;background:var(--copper);box-shadow:0 0 0 1.5px rgba(6,20,38,.7);transition:transform .4s var(--ease),background-color .4s}
+.lx-pin i::after{content:"";position:absolute;inset:3px;box-sizing:border-box;border:1px solid var(--copper-ring);border-radius:50%;transition:transform .4s var(--ease),border-color .4s}
+.lx-pin span{position:absolute;left:16px;top:-10px;white-space:nowrap;font-size:14px;font-weight:450;line-height:20px;letter-spacing:.01em;color:var(--soft);
+  text-shadow:var(--halo);-webkit-text-stroke:3px rgba(4,12,22,.82);paint-order:stroke fill;opacity:0;transition:opacity .5s var(--ease),color .4s}
+.lx-named .lx-pin span{opacity:1}
+.lx-pin.flip span{left:auto;right:16px}
+.lx-pin.up span,.lx-pin.down span{left:0;translate:-50% 0}
+.lx-pin.up span{top:-36px}.lx-pin.down span{top:16px}
+.lx-named .lx-pin.mute span{opacity:0}
+.lx-pin.on i::before{background:var(--copper-hi);transform:scale(1.35)}
+/* a card and its pin light each other */
+.lx-pin.hl i::after{transform:scale(1.6);border-color:var(--copper-hi)}
+.lx-pin.hl span{color:var(--copper-hi)}
+/* the leader: a copper hairline from the lit card up to its pin (wide screens, where the cards stand on the map) */
+.lx-lead{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;opacity:0;transition:opacity .35s var(--ease-q)}
+.lx-lead.on{opacity:1}
+.lx-lead line{stroke:var(--copper-hi);stroke-width:1;vector-effect:non-scaling-stroke}
+.lx-lead circle{fill:var(--copper-hi)}
+.site.hl .site-n{color:var(--copper-hi)}
+.lx-pin.on i::after{border-color:var(--copper-hi);transform:scale(1.25);animation:lx-pulse 2.8s ease-in-out infinite}
+.lx-pin.on span{color:var(--copper-hi)}
+.lx-focus .lx-pin:not(.on){opacity:.55}
+@keyframes lx-pulse{50%{transform:scale(1.7);border-color:rgba(229,161,109,.15)}}
+/* place names: small, quiet, never in copper */
+.lx-pl{position:absolute;left:0;top:0;white-space:nowrap;line-height:1;opacity:0;translate:-50% -50%;transition:opacity .6s var(--ease);
+  text-shadow:var(--halo);-webkit-text-stroke:2.5px rgba(4,12,22,.82);paint-order:stroke fill}
+.lx-named .lx-pl{opacity:1}
+.lx-named .lx-pl.off,.lx-pl.off{opacity:0;transition-duration:.2s}
+.lx-kz{font-size:13px;font-weight:500;letter-spacing:.42em;text-transform:uppercase;color:rgba(232,237,242,.8)}
+.lx-country{font-size:10.5px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--mist)}
+.lx-water{font-size:12px;font-style:italic;letter-spacing:.06em;color:var(--soft);-webkit-text-stroke:3.5px rgba(4,12,22,.88);isolation:isolate}
+/* water names often fall on bright shore or salt flats: a soft shade under the whole name */
+.lx-water::before{content:"";position:absolute;inset:-7px -12px;z-index:-1;background:radial-gradient(closest-side,rgba(4,12,22,.62),rgba(4,12,22,0))}
+.lx-city{font-size:12px;font-weight:450;color:var(--soft);translate:0 -50%;padding-left:10px}
+.lx-city.flip{translate:-100% -50%;padding:0 10px 0 0}.lx-city.flip::before{left:auto;right:-2.5px}
+.lx-city::before{content:"";position:absolute;left:-2.5px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--soft);box-shadow:0 0 0 1.5px rgba(6,20,38,.6)}
+
+/* ---------- traction: one dot for every target (js/funnel.js) ----------
+   Static (no JS, or a window too short for the stage): the heading and the full list, every caption shown. With
+   js/funnel.js (.fz-on): a tall track with a sticky 100svh stage; the canvas draws the field of dots inside .fz-frame,
+   and the list marks the current stage: 174 targets surveyed, 19 sites explored, 4 priority sites. Each row is a
+   hairline card: its figure in Martian Mono, its label, and a key drawn like its dots: a dot, a dot in a ring, the
+   copper pin. The night ground runs on into the licences map with no seam. */
+.traction{background:var(--map-bg);color:var(--paper)}
+.fz-stage{position:relative;overflow:hidden}
+.fz-plate,.fz-sites{display:none}
+.fz-ui{position:relative;z-index:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);padding-block:var(--sec-t) var(--sec-b)}
+.fz-ui .h2{grid-column:1/7;max-width:11ch;margin-bottom:clamp(28px,4vh,48px)}
+.fz-frame{display:none}
+.fz-steps{grid-column:1/8;list-style:none;margin:0;padding:0;position:relative}
+/* the stages are rows on hairlines, not boxes: the rail and the figure's size mark the active one */
+.fz-step{position:relative;padding:clamp(12px,1.8vh,20px) 0 clamp(12px,1.8vh,20px) clamp(4px,.6vw,10px);border-top:1px solid var(--line-night);margin-top:0;transition:border-color .4s}
+.fz-step:first-child{border-top:0}
+.fz-step.on{z-index:1}
+.fz-fig{display:grid;grid-template-columns:20px minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;row-gap:6px;margin:0}
+.fz-key{grid-row:1/3;align-self:center;height:20px;position:relative;transition:opacity .4s}
+.fz-key::before,.fz-key::after{content:"";position:absolute;box-sizing:border-box}
+.fz-step[data-stage="0"] .fz-key::before{left:7.5px;top:7.5px;width:5px;height:5px;border-radius:50%;background:var(--paper)}
+.fz-step[data-stage="1"] .fz-key::before{left:1.5px;top:1.5px;width:17px;height:17px;border-radius:50%;border:1.25px solid var(--paper)}
+.fz-step[data-stage="1"] .fz-key::after{left:6.5px;top:6.5px;width:7px;height:7px;border-radius:50%;background:var(--paper)}
+.fz-step[data-stage="2"] .fz-key::before{left:6.5px;top:6.5px;width:7px;height:7px;border-radius:50%;background:var(--copper-hi)}
+.fz-step[data-stage="2"] .fz-key::after{left:1px;top:1px;width:18px;height:18px;border-radius:50%;border:1.25px solid var(--copper-ring)}
+.fz-l{grid-area:1/2;font-family:var(--grot);font-size:15px;font-weight:400;letter-spacing:.01em;line-height:1.2;color:var(--paper-2)}
+.fz-n{grid-area:2/2;font-family:var(--grot);font-weight:300;font-variant-numeric:tabular-nums;font-size:clamp(40px,min(5vw,8vh),80px);line-height:1;letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;color:var(--paper);transition:color .4s}
+/* with motion, each figure's digits (the existing text, wrapped by js/main.js) rise behind a mask when their stage
+   arrives, and stay once it has passed */
+.fz-n .d{display:inline-block}
+html.motion .fz-on .fz-n{overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+html.motion .fz-on .fz-step .fz-n .d{transition:transform .8s var(--ease) calc(var(--i,0)*70ms)}
+.fz-step[data-stage="2"] .fz-n{color:var(--copper-hi)}
+.fz-more{padding-left:34px}
+.fz-c{margin:8px 0 0;max-width:42ch;font-size:15px;line-height:1.45;color:var(--paper-2)}
+
+/* the scroll-linked stage: three stages, each held for about half a screen of scrolling */
+.fz-on{height:260vh;height:260svh}
+.fz-on .fz-stage{position:sticky;top:0;height:100vh;height:100svh}
+.fz-on .fz-plate{display:block;position:absolute;inset:0}
+.fz-on .fz-canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.fz-on .fz-sites{display:block;list-style:none;margin:0;padding:0}
+.fz-on .fz-sites li{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;font-size:15px;font-weight:450;line-height:20px;letter-spacing:.01em;color:var(--paper);
+  text-shadow:0 0 4px rgba(0,8,20,.95),0 0 10px rgba(0,8,20,.8)}
+.fz-on .fz-ui{height:100%;grid-template-rows:auto 1fr auto auto;padding-block:calc(var(--hdr) + clamp(16px,4vh,44px)) clamp(16px,3vh,36px)}
+.fz-on .fz-ui .h2{grid-row:1;margin:0;font-size:clamp(34px,min(4.9vw,8vh),76px)}
+/* the field takes the stage's full height on the right, so it ends level with the stages, not above them */
+.fz-on .fz-frame{display:block;grid-column:6/13;grid-row:1/5;min-height:0}
+.fz-on .fz-steps{grid-column:1/6;grid-row:3/5;align-self:end}
+.fz-on .fz-step .fz-n{color:#7a849a}
+.fz-on .fz-step.done .fz-n{color:var(--paper-2)}
+.fz-on .fz-step.on .fz-n{color:var(--paper)}
+.fz-on .fz-step[data-stage="2"].on .fz-n{color:var(--copper-hi)}
+.fz-on .fz-step.on .fz-l{color:var(--soft)}
+/* the progress rail: the scroll position through the three stages, in copper */
+.fz-on .fz-steps::before,.fz-on .fz-steps::after{content:"";position:absolute;left:calc(-1*min(18px,var(--margin) - 6px));top:0;bottom:0;width:1px;background:var(--line-night-strong)}
+.fz-on .fz-steps::after{width:2px;margin-left:-.5px;background:var(--copper);transform-origin:50% 0;transform:scaleY(var(--p,0))}
+/* the active stage leads: its figure large, the others reduced */
+.fz-on .fz-step:not(.on) .fz-n{font-size:clamp(22px,min(2vw,3vh),28px)}
+.fz-on .fz-n{transition:color .4s,font-size .6s var(--ease)}
+.fz-on .fz-step:not(.on) .fz-key{opacity:.4}
+.fz-on .fz-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.fz-on .fz-more>p{overflow:hidden;min-height:0}
+.fz-on .fz-step.on .fz-more{grid-template-rows:1fr}
+.fz-measure *{transition:none!important}
+/* short desktop screens: the heading takes two lines so the list keeps clear of it */
+@media (min-width:900px) and (max-height:820px){
+  .fz-on .fz-ui .h2{max-width:none;padding-right:8px;font-size:clamp(34px,min(3.9vw,6.8vh),56px)}
+}
+
+/* ---------- services: four claims as an editorial list ----------
+   Wide screens: the title holds still on the left (five columns) while the four claims pass on the right, each a mono
+   index, its title and its sentence. Narrower: the title, then four full-width rows. The read-line draws each row's top
+   rule in copper as the row arrives (js/main.js adds .seen), and the rule then settles to a hairline. */
+.services{background:var(--white);color:var(--ink);padding:var(--sec-t) 0 var(--sec-b)}
+.svc{border-bottom:1px solid var(--line)}
+.svc-col{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:baseline;padding:clamp(24px,2.4vw,38px) 0 clamp(28px,2.8vw,44px);box-shadow:inset 0 1px 0 var(--line)}
+.svc-col::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--copper);transform:scaleX(0);transform-origin:0 50%;
+  transition:transform 1.4s var(--ease) var(--d,0s),background-color .9s var(--ease-q) calc(var(--d,0s) + 1.3s)}
+.svc-col.seen::before,.no-js .svc-col::before{transform:none;background:var(--line-strong)}
+.svc-col .idx{grid-column:1/2;color:#a35d2f}
+.svc-col .h3{grid-column:2/8;font-size:clamp(28px,3vw,50px);line-height:1.02;letter-spacing:-.03em}
+.svc-col p{grid-column:8/13;max-width:36ch;font-size:clamp(17px,1.35vw,21px);line-height:1.42;color:var(--ink-2)}
+/* each sentence's figure, inked in the read-line's copper (the text is unchanged) */
+.svc-col .fig{font-weight:500;color:#a35d2f}
+@media (min-width:1024px){
+  .services .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:start}
+  .services .sec-head{grid-column:1/6;position:sticky;top:calc(var(--hdr) + clamp(32px,6vh,72px));margin-bottom:0}
+  .services .h2{font-size:clamp(44px,4.4vw,76px)}
+  .svc{grid-column:7/13}
+  .svc-col{grid-template-columns:3.4em minmax(0,1fr);row-gap:clamp(12px,1.2vw,18px);padding:clamp(26px,2.6vw,40px) 0 clamp(34px,3.2vw,52px)}
+  .svc-col .idx{grid-column:1;grid-row:1/3}
+  .svc-col .h3{grid-column:2;font-size:clamp(28px,2.5vw,42px)}
+  .svc-col p{grid-column:2;max-width:34ch}
+}
+
+/* ---------- management: the board ----------
+   One row of four portraits (toned, the colour original under the pointer), names at h3, roles in mono: the three
+   executives, then, behind a hairline and under its own label, the head of the advisory board. Two by two on narrower
+   screens. (The list and the advisory block share the section's grid: the list is a subgrid.) */
+.team{background:var(--white);color:var(--ink);padding:var(--sec-t) 0 var(--sec-b)}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gutter);row-gap:56px}
+.person{position:relative}
+.person .ph{position:relative;isolation:isolate;aspect-ratio:4/5;overflow:hidden;margin-bottom:24px;border-radius:var(--r-l);background:var(--sky)}
+/* four portraits from four sittings, made to read as one set: each is cropped (--z about --o, set on its figure) so
+   heads are a similar size with the eyes near the same height, and one navy vignette closes every background */
+.person .ph img{width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transform-origin:var(--o,50% 30%)}
+.person .ph::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(85% 70% at 50% 36%,rgba(11,21,48,0) 55%,rgba(11,21,48,.38) 100%)}
+/* a poster wall behind one sitter: softened outside the head and shoulders */
+.person .ph-busy::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;-webkit-backdrop-filter:blur(5px) brightness(.9);backdrop-filter:blur(5px) brightness(.9);
+  -webkit-mask-image:radial-gradient(44% 58% at 52% 44%,transparent 64%,#000 100%);mask-image:radial-gradient(44% 58% at 52% 44%,transparent 64%,#000 100%)}
+/* the colour original over the toned portrait, shown under the pointer (added by js/main.js where there is a mouse);
+   no zoom (owner request). The layer stays on the GPU so the fade does not jump when it ends */
+.person .ph .ph-c{position:absolute;inset:0;z-index:2;opacity:0;transition:opacity .6s ease;will-change:opacity}
+.person .ph:hover .ph-c{opacity:1}
+.person .h3{font-size:clamp(24px,2.2vw,34px)}
+.role{margin-top:10px;font-family:var(--mono);font-stretch:87.5%;font-size:11px;font-weight:500;line-height:1.5;letter-spacing:.12em;text-transform:uppercase;color:var(--navy)}
+.bio{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink-2);max-width:36ch}
+.team .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gutter);row-gap:56px}
+.team .sec-head{grid-column:1/-1;margin-bottom:clamp(8px,2vw,32px)}
+.people{grid-column:1/4;grid-row:2;grid-template-columns:subgrid}
+.advisory{position:relative;grid-column:4;grid-row:2}
+.advisory::before{content:"";position:absolute;left:calc(-.5*var(--gutter) - .5px);top:0;bottom:0;width:1px;background:var(--line)}
+/* the board's label sits above the portrait, so the four portraits keep one top line */
+.advisory .kicker{position:absolute;left:0;bottom:calc(100% + 16px)}
+.person-wide{display:block}
+.person-wide .ph{margin:0 0 24px}
+.pw-text .h3{font-size:clamp(24px,2.2vw,34px)}
+@media (min-width:1024px){.team .person .h3{min-height:2.1em}}
+
+/* ---------- contact: the close, on Brand Navy ---------- */
+.contact{background:var(--navy);color:var(--paper);padding-top:var(--sec-t)}
+.contact .kicker{color:var(--paper-2)}
+.contact-in{display:grid;gap:clamp(48px,6vw,88px)}
+.contact-top{display:grid;justify-items:center;text-align:center;gap:var(--stack)}
+.talk{font-family:var(--grot);font-size:clamp(72px,11vw,176px);font-weight:400;line-height:.92;letter-spacing:-.045em;color:var(--paper)}
+.mailrow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin-top:clamp(12px,2vw,28px)}
+.mailrow .btn-ghost{min-height:64px;padding:0 24px}
+.info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gutter);row-gap:28px;padding-top:28px;border-top:1px solid var(--line-night)}
+.info dt{margin-bottom:10px;font-family:var(--mono);font-stretch:87.5%;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-2)}
+.info dd{font-size:17px;line-height:1.5}
+/* the footer: the mark, every credit the page owes (the map, the satellite and relief, the specimens), the year */
+.foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:20px 48px;padding-block:32px 40px;border-top:1px solid var(--line-night);font-size:14px;color:var(--paper-2)}
+.foot img{width:118px}
+.credits{display:grid;gap:8px;max-width:92ch}
+.foot .credit{font-size:12px;line-height:1.55}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .menu-btn{display:block}
+  /* the menu: a night-glass panel under the capsule, on the right. It scrolls on its own when its links are taller
+     than the window (a phone held sideways, 200% zoom); the page is locked while it is open (js/main.js) and Lenis
+     leaves its wheel alone (data-lenis-prevent). The two actions wait at its foot, within thumb reach */
+  .nav-wrap{position:fixed;z-index:1;top:calc(var(--hdr) + 8px);right:var(--margin);bottom:max(12px,env(safe-area-inset-bottom));width:min(420px,calc(100vw - 2*var(--margin)));
+    visibility:hidden;opacity:0;translate:0 -8px;overflow-y:auto;overscroll-behavior:contain;border-radius:10px;background:rgba(6,20,51,.94);color:var(--paper);
+    box-shadow:inset 0 0 0 1px rgba(216,221,227,.14),0 24px 60px -20px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);
+    transition:opacity .35s var(--ease-q),translate .6s var(--ease),visibility 0s .6s}
+  .nav-wrap.open{visibility:visible;opacity:1;translate:none;transition:opacity .35s var(--ease-q),translate .6s var(--ease)}
+  .nav{flex-direction:column;align-items:stretch;gap:0;min-height:100%;justify-content:center;padding:18px 22px 22px}
+  .nav li{border-bottom:1px solid var(--line-night);opacity:0;translate:0 10px;transition:opacity .4s var(--ease-q),translate .7s var(--ease)}
+  .nav-wrap.open .nav li{opacity:1;translate:none;transition-delay:calc(var(--i,0)*45ms + 80ms)}
+  .nav li:nth-child(2){--i:1}.nav li:nth-child(3){--i:2}.nav li:nth-child(4){--i:3}.nav li:nth-child(5){--i:4}.nav li:nth-child(6){--i:5}.nav li:nth-child(7){--i:6}
+  .nav a{padding:13px 0;font-family:var(--grot);font-size:clamp(26px,5.4vw,32px);font-weight:400;letter-spacing:-.025em;line-height:1.1}
+  .nav a::after{display:none}
+  .nav li:not(:last-child) a::before{left:auto;right:2px;bottom:auto;top:50%;margin:-2px 0 0}
+  /* Metal Explorer and Contact us: two stacked buttons at the foot */
+  .nav li:nth-last-child(2){margin-top:auto;padding-top:28px;border:0}
+  .nav li:nth-last-child(-n+2){border:0}
+  .nav li:nth-last-child(2) a,.nav li:last-child a,.site-header[data-theme="dark"] .nav li:last-child a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 18px;border-radius:var(--r-s);
+    font-family:var(--mono);font-stretch:87.5%;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+  .nav li:nth-last-child(2) a{box-shadow:inset 0 0 0 1px rgba(242,245,248,.4)}
+  .nav li:nth-last-child(2) a::before{display:none}
+  .nav li:last-child{margin:10px 0 0}
+  .nav li:last-child a,.site-header[data-theme="dark"] .nav li:last-child a{background:var(--copper-hi);color:var(--night)}
+  .nav li:last-child a::before,.site-header[data-theme="dark"] .nav li:last-child a::before{background:var(--paper)}
+  @media (max-height:560px){.nav{padding-block:8px 14px}.nav a{padding:8px 0;font-size:22px}.nav li:nth-last-child(2){padding-top:12px}}
+  /* the open menu is always on the night ground, whichever ground the header was on: its focus ring is the copper one */
+  .site-header.menu-open{color:var(--paper);--focus:#e5a16d;pointer-events:auto}
+  .site-header.menu-open .logo-navy{opacity:0}.site-header.menu-open .logo-paper{opacity:1}
+  .site-header.menu-open .hdr-in::before{background:rgba(6,20,51,.94);box-shadow:inset 0 0 0 1px rgba(216,221,227,.14)}
+  /* the page behind the open menu dims; a click on it closes the menu (js/main.js) */
+  .site-header::after{content:"";position:fixed;inset:0;z-index:-2;background:rgba(3,10,29,.5);opacity:0;visibility:hidden}
+  .site-header.menu-open::after{opacity:1;visibility:visible}
+}
+@media (max-width:1023px){
+  /* platform: the steps stacked, each picture beside its text (no sticky panel, so nothing scrolls under a picture) */
+  .pf-list{grid-template-columns:1fr;row-gap:clamp(56px,9vw,80px)}
+  .pf-step{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:center}
+  .pf-step .pf-fig{grid-column:1/7}
+  .pf-step .pf-text{grid-column:7/13}
+}
+@media (max-width:899px){
+  .about-in .kicker,.about .h2,.fill,.sign{grid-column:1/-1;grid-row:auto}
+  .about .h2{max-width:none;margin:0 0 clamp(28px,6vw,40px)}
+  .about-in .kicker{margin:0 0 18px}
+  .fz-ui .h2,.fz-steps{grid-column:1/-1}
+  .fz-on{height:250svh}
+  .fz-on .fz-ui{display:flex;flex-direction:column;padding-block:calc(var(--hdr) + 12px) 12px}
+  .fz-on .fz-ui .h2{font-size:clamp(28px,min(7.4vw,4.8svh),44px);max-width:14ch}
+  .fz-on .fz-frame{flex:1 1 auto;min-height:24svh;margin:28px calc(-1*var(--margin)) 8px}
+  .fz-on .fz-steps{align-self:stretch}
+  .fz-on .fz-step{padding:8px 14px}
+  .fz-on .fz-n{font-size:clamp(28px,8.4vw,38px)}
+  .fz-on .fz-c{margin-top:4px;font-size:14px}
+  .js .lx:not(.lx-static) .lx-map{height:min(72svh,max(380px,118vw));min-height:0;max-height:720px}
+  .js .lx:not(.lx-static) .lx-side{position:static;translate:none;padding-top:24px}
+  .sites{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc-col .idx{grid-column:1/-1;margin-bottom:14px}
+  .svc-col .h3{grid-column:1/7;max-width:13ch}
+  .svc-col p{grid-column:7/13}
+  /* two by two: the advisor takes the place beside the third portrait */
+  .team .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .people{grid-column:1/-1;grid-row:2/4;grid-template-rows:subgrid;row-gap:inherit}
+  .advisory{grid-column:2;grid-row:3}
+  .advisory::before{display:none}
+  .info{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ds-cue{display:none!important}
+}
+@media (max-width:899px) and (max-height:720px){
+  /* short screens: the label sits beside the figure, so the stage still holds every line */
+  .fz-on .fz-step{padding:5px 12px}
+  .fz-on .fz-fig{grid-template-rows:auto;align-items:baseline}
+  .fz-on .fz-key{grid-row:1}
+  .fz-on .fz-l{grid-area:1/2;align-self:baseline}
+  .fz-on .fz-n{grid-area:1/3;font-size:28px}
+  .fz-on .fz-fig{grid-template-columns:20px auto minmax(0,1fr)}
+  .fz-on .fz-c{font-size:13px;line-height:1.38}
+}
+@media (max-width:699px){
+  .pf-step{display:grid;grid-template-columns:1fr;row-gap:20px}
+  .pf-step .pf-fig,.pf-step .pf-text{grid-column:1}
+}
+@media (max-width:599px){
+  :root{--cap-top:12px;--cap-h:54px;--body:17px}
+  .hdr-in{padding:0 5px 0 16px}
+  .brand,.brand .logo{width:108px}
+  /* the valley on a phone: the headline in the sky, the descriptor and the actions across the foot */
+  /* lower in the sky on tall phones, so less of it is empty between the headline and the ridge */
+  .hero-h{top:calc(var(--hdr) + clamp(12px,12svh - 44px,72px));font-size:clamp(26px,min(11.4vw,7.4svh),54px);line-height:.95}
+  .hl-sub{margin-top:.55em;font-size:clamp(15px,min(4.6vw,2.7svh),19px)}
+  .hero::after{height:62%}
+  .ds-chip{left:16px;right:16px;bottom:18px;width:auto;gap:18px}
+  .hero-desc{font-size:clamp(16px,2.3svh,19px);max-width:none}
+  .hero-actions{flex-direction:column}
+  .hero-actions .btn{min-height:50px}
+  .hero-cities{display:none}
+  /* the Descent on a phone: the tall crops, full screen; statements at about 36px over the foot */
+  .fa{--cap:clamp(30px,9.2vw,40px)}
+  .fa-frame{grid-template-columns:1fr}
+  .js .fa .fa-track{height:calc(100vh + 360vh);height:calc(100svh + 360svh)}
+  .js .fa .fa-frame{--k:max(100cqw/900,100cqh/1600)}
+  .js .fa .fa-map img{left:31.25%;width:37.5%}
+  .js .fa .fa-tag{top:calc(var(--hdr) + 10px);right:16px;max-width:calc(100% - 32px);font-size:9.5px;letter-spacing:.04em}
+  .js .fa .ds-band{min-height:56svh;padding-bottom:clamp(56px,10svh,96px)}
+  .js .fa .fa-cap{max-width:14ch}
+  .fa-bottom{bottom:16px}.fa-left{left:14px}
+  .fa-target>span{max-width:calc(100cqw - 32px);white-space:normal;text-wrap:balance;line-height:1.5}
+  .lead{font-size:clamp(30px,8.6vw,38px)}
+  /* phones: two up, so the board is one screen of faces, not three */
+  .team .wrap{column-gap:14px;row-gap:44px}
+  .person .ph{margin-bottom:16px;border-radius:var(--r-m,12px)}
+  .person .h3,.pw-text .h3{font-size:21px;line-height:1.08;letter-spacing:-.02em}
+  .person .role{font-size:10px;letter-spacing:.1em}
+  .person .bio{font-size:15px;line-height:1.4}
+  .svc-col{grid-template-columns:1fr;row-gap:14px;padding:26px 0 40px}
+  .svc-col .idx,.svc-col .h3,.svc-col p{grid-column:1}
+  .svc-col .idx{margin:0}
+  .sites{grid-template-columns:1fr}
+  .mailrow .btn{width:100%}
+  .btn-xl{font-size:21px}
+  .info{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr}
+}
+@media (max-height:380px){:root{--cap-top:8px;--cap-h:46px}}
+@media (max-width:599px) and (max-height:380px){
+  /* the shortest narrow windows: the headline closer under the capsule, so the subline still clears the ridge */
+  .hero-h{top:calc(var(--hdr) + 4px)}
+  .hl-sub{margin-top:.22em;font-size:15px}
+}
+@media (max-width:599px) and (max-height:520px){
+  /* very short narrow windows: a compact foot, the two actions side by side */
+  .ds-chip{left:12px;right:12px;bottom:12px;gap:10px}
+  .hero-desc{font-size:14px;line-height:1.3}
+  .hero-actions{flex-direction:row;gap:6px}
+  .hero-actions .btn{min-height:44px;padding:0 8px;gap:8px;letter-spacing:.06em;font-size:10px}
+  .hero-actions .btn-arrow{display:none}
+}
+@media (min-width:600px) and (max-width:1023px) and (min-height:561px){
+  /* tablets: type set for the tablet, not a phone's stretched (titles about 58px, the About statement about 40px at 768) */
+  :root{--h2:clamp(48px,7.6vw,72px);--say:clamp(32px,5.2vw,48px)}
+  .hero-h{font-size:clamp(46px,min(8.6vw,11svh),96px)}
+  .hl-sub{font-size:clamp(18px,2.6vw,26px)}
+}
+@media (max-height:560px) and (min-width:600px){
+  /* short landscape windows: smaller statements and headline */
+  .fa{--cap:clamp(24px,min(3.4vw,8svh),44px)}
+  .js .fa .ds-band{padding-bottom:max(18px,6svh)}
+  .hero-h{top:calc(var(--hdr) + 6px);font-size:clamp(28px,min(6vw,10svh),72px)}
+  .hl-sub{margin-top:.3em;font-size:clamp(13px,min(1.9vw,3.6svh),24px)}
+  .ds-chip{gap:10px;bottom:12px;width:min(520px,calc(100% - 2*var(--margin)))}
+  .hero-actions .btn{min-height:40px}
+  .hero-desc{font-size:15px}
+  .ds-cue{display:none!important}
+}
+
+/* reduced motion: everything is shown in its final state; no smooth scroll, scrub or loops. Transitions are 0s,
+   not a token .01ms: any duration turns every property change into a transition (transition-property defaults to
+   all), and the old value then shows for a frame, e.g. navy links on the dark header after a theme swap. */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+  .fill .w,.wh .w,.wh .c{color:inherit!important;animation:none!important}
+  .svc-col::before{transform:none;background:var(--line-strong)}
+  .js .hero-sky,.js .hero-land{animation:none}
+  .ds-cue{display:none!important}
+  .fa-still .fa-cap{transition:none}
+}

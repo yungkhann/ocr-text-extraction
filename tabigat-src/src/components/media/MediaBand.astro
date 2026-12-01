@@ -1,0 +1,60 @@
+---
+/**
+ * Media band (HOMEPAGE_PLAN.md §6): the cinematic pause — a full-bleed
+ * photograph (4:5 → 21:9) with its eyebrow and headline in the sky; body copy
+ * and the place caption sit below on the page ground, never on the photo.
+ * The image opens from its own horizon line (MOTION_SYSTEM.md §4.1 — at most
+ * one per viewport). Slots: eyebrow, default (copy below).
+ */
+import Photo from './Photo.astro';
+import PlaceCaption from './PlaceCaption.astro';
+import Heading from '../ui/Heading.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+import Container from '../layout/Container.astro';
+import Split from '../layout/Split.astro';
+import type { Photo as PhotoData } from '../../lib/photos.ts';
+import type { Locale } from '../../i18n/locales.ts';
+
+interface Props {
+  photo: PhotoData | undefined;
+  locale: Locale;
+  title: string;
+  titleId?: string;
+  level?: 2 | 3;
+  reveal?: boolean;
+}
+const { photo, locale, title, titleId, level = 2, reveal = true } = Astro.props;
+---
+
+<div
+  data-ground="photo"
+  data-reveal={reveal ? 'horizon' : undefined}
+  class="relative isolate aspect-[4/5] max-h-[52rem] w-full overflow-hidden text-salt lg:aspect-[21/9]"
+>
+  <div class="absolute inset-0 -z-2">
+    <Photo
+      photo={photo}
+      locale={locale}
+      sizes="100vw"
+      caption="none"
+      class="h-full"
+      imgClass="horizon-img"
+      widths={[768, 1080, 1440, 1920, 2560]}
+    />
+  </div>
+  <div
+    class="pointer-events-none absolute inset-0 -z-1 bg-[linear-gradient(to_bottom,rgb(23_35_30/0.58)_0%,rgb(23_35_30/0.22)_42%,rgb(23_35_30/0)_62%)]"
+    aria-hidden="true"
+  >
+  </div>
+  <Container class="pt-16">
+    <Eyebrow as="p" class="mb-4 text-mist"><Fragment slot="icon"><slot name="eyebrow-icon" /></Fragment><slot name="eyebrow" /></Eyebrow>
+    <Heading level={level} size="display-l" id={titleId} class="max-w-[14ch] lg:max-w-[24ch]">{title}</Heading>
+  </Container>
+</div>
+<Container class="pt-12">
+  <Split startCol={2} a={6} gap={1} b={4} gapY={8} gapX="8">
+    <div slot="start" data-reveal class="max-w-(--measure)"><slot /></div>
+    {photo && <PlaceCaption slot="end" photo={photo} locale={locale} as="div" linkAlign="end-below-desktop" class="lg:pt-2" />}
+  </Split>
+</Container>

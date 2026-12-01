@@ -1,0 +1,88 @@
+---
+/**
+ * Services (HOMEPAGE_PLAN.md §8): every service the product offers, with
+ * honest labels for what is public, external, or behind EDS sign-in. The
+ * fishing flow is a real four-step sequence — the only numbered list here.
+ */
+import Section from '../layout/Section.astro';
+import Container from '../layout/Container.astro';
+import Split from '../layout/Split.astro';
+import SectionHeader from '../layout/SectionHeader.astro';
+import IndexList from '../ui/IndexList.astro';
+import IndexRow from '../ui/IndexRow.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import Steps from '../ui/Steps.astro';
+import Photo from '../media/Photo.astro';
+import { firstPhoto } from '../../lib/photos.ts';
+import { legacyHref, EXTERNAL } from '../../config/site.ts';
+import type { Locale } from '../../i18n/locales.ts';
+import { s } from '../../i18n/strings.ts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const photo = firstPhoto('services', 'spotlight-spring', 'domain-water');
+---
+
+<Section id="services" ground="mist" labelledby="services-title">
+  <Container>
+    <Split a={4} gap={1} b={7}>
+      <Fragment slot="start">
+        <SectionHeader
+          eyebrow={s('servicesEyebrow', locale)}
+          title={s('servicesTitle', locale)}
+          titleId="services-title"
+          lead={s('servicesLead', locale)}
+          leadMeasure="none"
+        />
+        {
+          photo && (
+            <Photo
+              photo={photo}
+              locale={locale}
+              sizes="(min-width: 64rem) 30vw, 100vw"
+              widths={[480, 768, 1080, 1440]}
+              aspect="4/5"
+              class="mt-12"
+            />
+          )
+        }
+      </Fragment>
+      <IndexList slot="end" reveal class="lg:mt-2">
+        <IndexRow href={legacyHref(locale, '/online-buy-fishing')} density="roomy" divider={false}>
+          <span class="t-heading-m">{s('serviceFishing', locale)}</span>
+          <Steps
+            slot="after"
+            items={s('fishingSteps', locale)}
+            label={s('fishingStepsLabel', locale)}
+            columns={2}
+            class="-mt-3 border-b border-(--rule) px-3 pb-8 text-ui-s"
+          />
+        </IndexRow>
+        <IndexRow href={EXTERNAL.treesMap} density="roomy">
+          <span class="t-heading-m">{s('serviceTrees', locale)}</span>
+          <span slot="below" class="font-mono text-(length:--text-caption) text-(--text-3)">orman.gharysh.kz</span>
+        </IndexRow>
+        <IndexRow density="roomy">
+          <span class="t-heading-m">{s('servicePoymay', locale)}</span>
+          <span slot="below" class="flex flex-wrap gap-3">
+            <Button href={EXTERNAL.poymayGooglePlay} variant="secondary" size="s">Google Play</Button>
+            <Button href={EXTERNAL.poymayAppStore} variant="secondary" size="s">App Store</Button>
+          </span>
+        </IndexRow>
+        <IndexRow href={legacyHref(locale, '/portal/services')} density="roomy">
+          <span class="t-heading-m inline-flex items-baseline gap-3">
+            <Icon name="lock" class="size-[1.1em] self-center" />
+            {s('navGovServices', locale)}
+          </span>
+          <span slot="below" class="grid gap-1">
+            <span class="text-ui-s font-medium">{s('signInRequired', locale)}</span>
+            <span class="text-ui-s text-(--text-3)">{s('govServicesDescription', locale)}</span>
+          </span>
+        </IndexRow>
+      </IndexList>
+    </Split>
+  </Container>
+</Section>

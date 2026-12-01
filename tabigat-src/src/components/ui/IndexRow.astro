@@ -1,0 +1,112 @@
+---
+/**
+ * Index row — the main grouping pattern (DESIGN_SYSTEM.md §10.2): a full-width
+ * row between hairlines. Use inside IndexList.
+ *
+ *   [leading] title ··························· meta  icon
+ *   below (description, groups, actions)
+ *
+ * With `href` the whole row is one link; without it the row is static.
+ * Slots: default (title; or the `title` prop), leading, meta, below,
+ * before / after (outside the row, inside the list item).
+ */
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+import { isExternalHref, localeFromUrl } from '../../i18n/locales.ts';
+import { s } from '../../i18n/strings.ts';
+
+type Props = Omit<HTMLAttributes<'a'>, 'class' | 'title'> & {
+  href?: string;
+  title?: string;
+  meta?: string;
+  /** auto: → for links, ↗ for external, none for static rows. */
+  icon?: 'auto' | 'arrow' | 'download' | 'none';
+  iconSize?: 's' | 'l';
+  density?: 'default' | 'roomy' | 'snug' | 'compact';
+  /** Gap between the title row and `below` (Tailwind spacing). */
+  rowGap?: 2 | 3;
+  /** Gap inside the side group (meta + icon). */
+  sideGap?: 3 | 4;
+  /** Bottom hairline; turn off when content in the `after` slot draws it. */
+  divider?: boolean;
+  external?: boolean;
+  /** Visually hidden text appended to the link name (e.g. "— open on the map"). */
+  srSuffix?: string;
+  class?: string;
+  itemClass?: string;
+};
+const {
+  href,
+  title,
+  meta,
+  icon = 'auto',
+  iconSize = 'l',
+  density = 'default',
+  rowGap = 2,
+  sideGap = 3,
+  divider = true,
+  external,
+  srSuffix,
+  class: className,
+  itemClass,
+  ...rest
+} = Astro.props;
+
+const isExternal = href ? (external ?? isExternalHref(href, Astro.site)) : false;
+const iconName =
+  icon === 'none' || (icon === 'auto' && !href)
+    ? null
+    : icon === 'download'
+      ? 'download'
+      : isExternal
+        ? 'arrow-up-right'
+        : 'arrow-right';
+const note = isExternal ? s('opensNewTab', localeFromUrl(Astro.url)) : null;
+const hasBelow = Astro.slots.has('below');
+const hasSide = Boolean(meta || Astro.slots.has('meta') || iconName);
+const Tag = href ? 'a' : 'div';
+
+const densities = {
+  default: 'min-h-16 px-3 py-6',
+  roomy: 'min-h-16 px-3 py-8',
+  snug: 'min-h-14 px-3 py-4',
+  compact: 'min-h-12 p-2 gap-x-3',
+};
+const rowClass = [
+  'group/action relative grid grid-cols-[minmax(0,1fr)_auto] items-center text-inherit no-underline transition-colors duration-(--dur-fast) ease-out',
+  divider && 'border-b border-(--rule)',
+  rowGap === 3 ? 'gap-y-3' : 'gap-y-2',
+  density !== 'compact' && 'gap-x-6',
+  densities[density],
+  href && 'hover:bg-[var(--row-hover,var(--hover-fill))]',
+  'data-hot:bg-(--hover-fill) data-hot:shadow-[inset_3px_0_0_var(--color-gold)]',
+  className,
+];
+---
+
+<li class:list={['relative', itemClass]}>
+  <slot name="before" />
+  <Tag
+    class:list={rowClass}
+    href={href}
+    target={isExternal ? '_blank' : undefined}
+    rel={isExternal ? 'noopener' : undefined}
+    {...rest}
+  >
+    <span class="flex min-w-0 items-center gap-3"
+      ><slot name="leading" /><slot>{title}</slot>{note && <span class="sr-only"> {note}</span>}</span
+    >
+    {
+      hasSide && (
+        <span class:list={['inline-flex items-center', sideGap === 4 ? 'gap-4' : 'gap-3']}>
+          {meta && <span class="font-mono text-(length:--text-caption) text-(--text-3) tabular-nums">{meta}</span>}
+          <slot name="meta" />
+          {iconName && <Icon name={iconName} size={iconSize} nudge={iconName === 'download' ? undefined : isExternal ? 'diag' : 'x'} />}
+        </span>
+      )
+    }
+    {hasBelow && <span class="col-span-2"><slot name="below" /></span>}
+    {srSuffix && <span class="sr-only">{srSuffix}</span>}
+  </Tag>
+  <slot name="after" />
+</li>

@@ -1,0 +1,43 @@
+---
+/**
+ * Disclosure menu (DESIGN_SYSTEM.md §11.3): a nav button that opens a light
+ * panel of links. Click / Enter / Space toggle; Esc and outside click close and
+ * return focus. Disclosure semantics (aria-expanded), not ARIA menus.
+ * Put MenuItem / MenuGroup inside. Script: scripts/ui/disclosure.ts.
+ */
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  id: string;
+  label: string;
+  align?: 'start' | 'end';
+  triggerClass?: string;
+}
+const { id, label, align = 'start', triggerClass } = Astro.props;
+---
+
+<div class="relative" data-disclosure-root>
+  <button type="button" aria-expanded="false" aria-controls={id} data-disclosure class:list={['group/trigger', triggerClass]}>
+    {label}<Icon
+      name="chevron-down"
+      size="s"
+      class="transition-transform duration-(--dur-base) ease-standard group-aria-expanded/trigger:rotate-180"
+    />
+  </button>
+  <div
+    id={id}
+    data-ground="light"
+    hidden
+    class:list={[
+      'absolute top-[calc(100%+0.5rem)] min-w-[22rem] max-w-[26rem] bg-paper py-2 text-ink shadow-float animate-drop-in motion-reduce:animate-none',
+      align === 'end' ? 'right-0' : 'left-0',
+    ]}
+  >
+    <ul role="list"><slot /></ul>
+  </div>
+</div>
+
+<script>
+  import { initDisclosures } from '../../scripts/ui/disclosure.ts';
+  initDisclosures();
+</script>

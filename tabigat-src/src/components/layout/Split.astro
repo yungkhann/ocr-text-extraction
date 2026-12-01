@@ -1,0 +1,76 @@
+---
+/**
+ * Split — the asymmetric two-column Atlas layout on the 12-column grid
+ * (DESIGN_SYSTEM.md §6, §17.1). Stacked below 1024 px; from 1024 px `start`
+ * begins at column `startCol` and spans `a` columns, then `gap` empty
+ * columns, then `end` spans `b` columns.
+ *
+ *   <Split a={7} gap={1} b={4}>   → 1–7 | 9–12  (text-led, narrow media)
+ *   <Split a={4} gap={1} b={7}>   → 1–4 | 6–12  (aside + list)
+ *
+ * Slots: start, end. Columns stack their children with `stack` spacing.
+ */
+interface Props {
+  a: number;
+  b: number;
+  gap?: number;
+  startCol?: number;
+  /** Row gap when stacked (Tailwind spacing: 8 = 32 px, 12 = 48 px, 16 = 64 px). */
+  gapY?: 8 | 12 | 16;
+  /** Column gap: the fluid grid gap, or 32 px. */
+  gapX?: 'grid' | '8';
+  /** Space between children inside a column. */
+  stack?: 0 | 12 | 16;
+  stickyEnd?: boolean;
+  /** The end column exists only from 1024 px (e.g. a cross-fade stage). */
+  endFrom?: 'all' | 'desktop';
+  class?: string;
+}
+const {
+  a,
+  b,
+  gap = 1,
+  startCol = 1,
+  gapY = 16,
+  gapX = 'grid',
+  stack = 0,
+  stickyEnd = false,
+  endFrom = 'all',
+  class: className,
+} = Astro.props;
+
+// Literal class maps: Tailwind generates only classes written out in source.
+const SPAN: Record<number, string> = {
+  1: 'lg:col-span-1', 2: 'lg:col-span-2', 3: 'lg:col-span-3', 4: 'lg:col-span-4',
+  5: 'lg:col-span-5', 6: 'lg:col-span-6', 7: 'lg:col-span-7', 8: 'lg:col-span-8',
+  9: 'lg:col-span-9', 10: 'lg:col-span-10', 11: 'lg:col-span-11', 12: 'lg:col-span-12',
+};
+const START: Record<number, string> = {
+  1: 'lg:col-start-1', 2: 'lg:col-start-2', 3: 'lg:col-start-3', 4: 'lg:col-start-4',
+  5: 'lg:col-start-5', 6: 'lg:col-start-6', 7: 'lg:col-start-7', 8: 'lg:col-start-8',
+  9: 'lg:col-start-9', 10: 'lg:col-start-10', 11: 'lg:col-start-11', 12: 'lg:col-start-12',
+};
+const GAP_Y = { 8: 'gap-y-8', 12: 'gap-y-12', 16: 'gap-y-16' };
+const GAP_X = { grid: 'gap-x-(--grid-gap)', '8': 'gap-x-8' };
+const STACK = { 0: '', 12: 'gap-12', 16: 'gap-16' };
+const endStart = startCol + a + gap;
+if (endStart + b - 1 > 12) throw new Error(`Split overflows the 12-column grid: ${startCol}+${a}+${gap}+${b}`);
+---
+
+<div class:list={['grid grid-cols-1 lg:grid-cols-12 lg:items-start', GAP_Y[gapY], GAP_X[gapX], className]}>
+  <div class:list={['flex min-w-0 flex-col', STACK[stack], START[startCol], SPAN[a]]}>
+    <slot name="start" />
+  </div>
+  <div
+    class:list={[
+      'flex min-w-0 flex-col',
+      STACK[stack],
+      START[endStart],
+      SPAN[b],
+      stickyEnd && 'lg:sticky lg:top-[calc(var(--header-h)+2rem)]',
+      endFrom === 'desktop' && 'max-lg:hidden',
+    ]}
+  >
+    <slot name="end" />
+  </div>
+</div>

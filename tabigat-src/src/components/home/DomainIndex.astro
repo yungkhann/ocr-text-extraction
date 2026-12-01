@@ -1,0 +1,94 @@
+---
+/**
+ * Five domains (HOMEPAGE_PLAN.md §5): index rows, not cards; layer group names
+ * and counts are live data. Desktop: a sticky cross-fade stage follows the
+ * hovered/focused row. Touch: each row carries its own photograph.
+ */
+import Section from '../layout/Section.astro';
+import Container from '../layout/Container.astro';
+import Split from '../layout/Split.astro';
+import SectionHeader from '../layout/SectionHeader.astro';
+import IndexList from '../ui/IndexList.astro';
+import IndexRow from '../ui/IndexRow.astro';
+import DomainMark from '../ui/DomainMark.astro';
+import Photo from '../media/Photo.astro';
+import CrossfadeStage from '../media/CrossfadeStage.astro';
+import { homeDomains } from '../../lib/homeData.ts';
+import { getPhoto } from '../../lib/photos.ts';
+import { countLabel } from '../../lib/format.ts';
+import { mapHref } from '../../lib/mapState.ts';
+import { domainTintClass } from '../../lib/domainClasses.ts';
+import { localePath, type Locale } from '../../i18n/locales.ts';
+import { s, strings } from '../../i18n/strings.ts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const domains = homeDomains(locale).map((d) => ({ ...d, photo: getPhoto(`domain-${d.key}`) }));
+const mapBase = localePath(locale, 'map');
+---
+
+<Section id="domains" spacing="large" labelledby="domains-title" sentinel>
+  <Container>
+    <Split a={7} gap={1} b={4} stack={16} stickyEnd endFrom="desktop">
+      <Fragment slot="start">
+        <SectionHeader
+          eyebrow={s('domainsEyebrow', locale)}
+          title={s('domainsTitle', locale)}
+          titleId="domains-title"
+          lead={s('domainsLead', locale)}
+          titleClass="max-w-[18ch]"
+        />
+        <IndexList reveal>
+          {
+            domains.map((d) => (
+              <IndexRow
+                href={mapHref(mapBase, { domain: d.key })}
+                density="roomy"
+                meta={d.layerCount !== null ? countLabel(d.layerCount, locale, strings.layerCountForms) : undefined}
+                srSuffix={` — ${s('openDomainOnMap', locale)}`}
+                data-crossfade-target="domains"
+                data-crossfade-key={d.key}
+                rowGap={3}
+                sideGap={4}
+                class:list={['focus-visible:-outline-offset-2', domainTintClass[d.key]]}
+              >
+                {d.photo && (
+                  <div slot="before" class="-mx-(--gutter) mt-8 aspect-[3/2] lg:hidden">
+                    <Photo photo={d.photo} locale={locale} sizes="100vw" caption="none" decorative widths={[480, 768, 1080]} />
+                  </div>
+                )}
+                <DomainMark domain={d.key} size="xl" gap={4}>
+                  <span class="t-display-m text-[clamp(1.75rem,1.2rem+1.6vw,2.75rem)]">{d.name}</span>
+                </DomainMark>
+                {d.groups.length > 0 && (
+                  <span
+                    slot="below"
+                    class="block max-w-[62ch] ps-[calc(var(--size-domain-icon)+1rem)] text-ui-s text-(--text-3)"
+                  >
+                    {d.groups.map((g, i) => (
+                      <>
+                        {i > 0 && <span aria-hidden="true"> · </span>}
+                        <span>{g.name}</span>
+                      </>
+                    ))}
+                  </span>
+                )}
+              </IndexRow>
+            ))
+          }
+        </IndexList>
+      </Fragment>
+      <CrossfadeStage
+        slot="end"
+        name="domains"
+        items={domains.map((d) => ({ key: d.key, photo: d.photo }))}
+        locale={locale}
+        sizes="(min-width: 64rem) 38vw, 100vw"
+        widths={[768, 1080, 1440]}
+        mapZoom={8}
+      />
+    </Split>
+  </Container>
+</Section>

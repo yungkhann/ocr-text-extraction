@@ -1,0 +1,23 @@
+---
+/**
+ * Notice: status as icon + text, never colour alone (DESIGN_SYSTEM.md §2.4).
+ * info sits on the info background; error and success are inline text.
+ */
+import Icon from './Icon.astro';
+import { noticeClass } from './classes.ts';
+interface Props {
+  tone?: 'info' | 'error' | 'success';
+  /** Announce politely when it appears dynamically. */
+  live?: boolean;
+  class?: string;
+}
+const { tone = 'info', live = false, class: className } = Astro.props;
+const icons = { info: 'info', error: 'alert', success: 'check' };
+---
+
+<p
+  role={live ? 'status' : undefined}
+  class:list={[noticeClass(tone), className]}
+>
+  <Icon name={icons[tone]} size="s" /><slot />
+</p>

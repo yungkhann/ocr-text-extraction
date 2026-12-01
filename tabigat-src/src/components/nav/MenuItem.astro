@@ -1,0 +1,18 @@
+---
+/** A link row inside DisclosureMenu. External links get ↗ and the new-tab note. */
+import Link from '../ui/Link.astro';
+interface Props {
+  href: string;
+}
+const { href } = Astro.props;
+---
+
+<li>
+  <Link
+    href={href}
+    variant="plain"
+    icon="arrow"
+    class="flex items-center justify-between gap-4 px-5 py-3 leading-[1.35] text-inherit no-underline hover:bg-mist"
+    ><span><slot /></span></Link
+  >
+</li>

@@ -1,0 +1,305 @@
+{
+  "version": 1,
+  "sourcePaths": [
+    "index.html",
+    "css",
+    "js",
+    "assets",
+    "metal-explorer",
+    "studio/input",
+    "studio/design",
+    "studio.config.json",
+    "scripts",
+    "tests",
+    "tooling/visual-qa/package.json",
+    "tooling/visual-qa/package-lock.json",
+    "tools/qa",
+    "tools/build-dist.mjs",
+    "tools/make-terrain.mjs",
+    "tools/make-map-stills.mjs",
+    "tools/make-geology.mjs",
+    "tools/geology-still.html",
+    "tools/make-sayak.py",
+    "aremca-public",
+    "dist"
+  ],
+  "checks": [
+    {
+      "name": "syntax: page scripts",
+      "command": [
+        "node",
+        "--check",
+        "js/main.js"
+      ]
+    },
+    {
+      "name": "syntax: terrain",
+      "command": [
+        "node",
+        "--check",
+        "js/terrain.js"
+      ]
+    },
+    {
+      "name": "syntax: licences map",
+      "command": [
+        "node",
+        "--check",
+        "js/licences.js"
+      ]
+    },
+    {
+      "name": "syntax: funnel",
+      "command": [
+        "node",
+        "--check",
+        "js/funnel.js"
+      ]
+    },
+    {
+      "name": "syntax: About archives sequence",
+      "command": [
+        "node",
+        "--check",
+        "js/archives.js"
+      ]
+    },
+    {
+      "name": "syntax: geology section",
+      "command": [
+        "node",
+        "--check",
+        "js/geology.js"
+      ]
+    },
+    {
+      "name": "syntax: scroll-state QA tool",
+      "command": [
+        "node",
+        "--check",
+        "tools/qa/scroll-states.mjs"
+      ]
+    },
+    {
+      "name": "syntax: manual-check QA tool",
+      "command": [
+        "node",
+        "--check",
+        "tools/qa/manual-checks.mjs"
+      ]
+    },
+    {
+      "name": "syntax: hero-ridge QA tool",
+      "command": [
+        "node",
+        "--check",
+        "tools/qa/hero-ridge.mjs"
+      ]
+    },
+    {
+      "name": "syntax: nav-contrast QA tool",
+      "command": [
+        "node",
+        "--check",
+        "tools/qa/nav-contrast.mjs"
+      ]
+    },
+    {
+      "name": "syntax: dist-smoke QA tool",
+      "command": [
+        "node",
+        "--check",
+        "tools/qa/dist-smoke.mjs"
+      ]
+    },
+    {
+      "name": "syntax: explorer-check QA tool",
+      "command": [
+        "node",
+        "--check",
+        "tools/qa/explorer-checks.mjs"
+      ]
+    },
+    {
+      "name": "syntax: funnel-check QA tool",
+      "command": [
+        "node",
+        "--check",
+        "tools/qa/funnel-check.mjs"
+      ]
+    },
+    {
+      "name": "syntax: geology-check QA tool",
+      "command": [
+        "node",
+        "--check",
+        "tools/qa/geology-check.mjs"
+      ]
+    },
+    {
+      "name": "syntax: page-weight QA tool",
+      "command": [
+        "node",
+        "--check",
+        "tools/qa/page-weight.mjs"
+      ]
+    },
+    {
+      "name": "syntax: map-check QA tool",
+      "command": [
+        "node",
+        "--check",
+        "tools/qa/map-check.mjs"
+      ]
+    },
+    {
+      "name": "syntax: terrain builder",
+      "command": [
+        "node",
+        "--check",
+        "tools/make-terrain.mjs"
+      ]
+    },
+    {
+      "name": "syntax: map-still renderer",
+      "command": [
+        "node",
+        "--check",
+        "tools/make-map-stills.mjs"
+      ]
+    },
+    {
+      "name": "syntax: geology texture and still builder",
+      "command": [
+        "node",
+        "--check",
+        "tools/make-geology.mjs"
+      ]
+    },
+    {
+      "name": "generated copies are current",
+      "command": [
+        "node",
+        "tools/build-dist.mjs",
+        "--check"
+      ]
+    },
+    {
+      "name": "site contract tests",
+      "command": [
+        "node",
+        "--test",
+        "tests/site.test.mjs"
+      ]
+    },
+    {
+      "name": "asset register",
+      "command": [
+        "node",
+        "scripts/assets.mjs"
+      ]
+    }
+  ],
+  "qa": {
+    "baseURL": "http://127.0.0.1:4317",
+    "routes": [
+      {
+        "path": "/",
+        "name": "home",
+        "steps": [
+          {
+            "action": "visible",
+            "selector": "main h1"
+          },
+          {
+            "action": "click",
+            "selector": "#menuBtn",
+            "maxWidth": 1080
+          },
+          {
+            "action": "visible",
+            "selector": "#nav a[href=\"#about\"]",
+            "maxWidth": 1080
+          },
+          {
+            "action": "screenshot",
+            "name": "menu-open",
+            "maxWidth": 1080
+          },
+          {
+            "action": "press",
+            "selector": "#nav a[href=\"#about\"]",
+            "key": "Escape",
+            "maxWidth": 1080
+          },
+          {
+            "action": "hidden",
+            "selector": "#nav a[href=\"#about\"]",
+            "maxWidth": 1080
+          },
+          {
+            "action": "click",
+            "selector": "button.site[data-marker=\"licence-3\"]"
+          },
+          {
+            "action": "visible",
+            "selector": "button.site[data-marker=\"licence-3\"][aria-pressed=\"true\"]"
+          },
+          {
+            "action": "screenshot",
+            "name": "licence-selected"
+          }
+        ]
+      },
+      {
+        "path": "/metal-explorer/index.html",
+        "name": "metal-explorer",
+        "steps": [
+          {
+            "action": "visible",
+            "selector": "body"
+          }
+        ]
+      }
+    ],
+    "viewports": [
+      {
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "width": 390,
+        "height": 844
+      },
+      {
+        "width": 375,
+        "height": 812
+      }
+    ],
+    "reducedMotion": true,
+    "allowExternalAssetOrigins": [
+      "https://cdn.jsdelivr.net"
+    ],
+    "settleMs": 4000,
+    "timeoutMs": 30000,
+    "budgets": {
+      "domContentLoadedMs": 3000,
+      "transferBytes": 3000000
+    },
+    "axeTags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21aa",
+      "wcag22aa"
+    ]
+  },
+  "maxIterations": 3
+}

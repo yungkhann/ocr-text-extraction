@@ -1,0 +1,58 @@
+---
+/**
+ * Language switch: both options always visible; links to the same page in the
+ * other locale and keeps the current map view (query + hash).
+ */
+import { alternatePath, type Locale } from '../../i18n/locales.ts';
+import { s } from '../../i18n/strings.ts';
+
+interface Props {
+  locale: Locale;
+  route: '' | 'map';
+  class?: string;
+}
+const { locale, route, class: className } = Astro.props;
+const options = [
+  { l: 'kk' as const, label: 'ҚАЗ' },
+  { l: 'ru' as const, label: 'РУС' },
+];
+---
+
+<nav
+  aria-label={s('langLabel', locale)}
+  class:list={['inline-flex items-center gap-2 text-(length:--text-ui-s) tracking-[0.04em]', className]}
+>
+  {
+    options.map(({ l, label }, i) => (
+      <>
+        {i > 0 && (
+          <span class="opacity-40" aria-hidden="true">
+            |
+          </span>
+        )}
+        <a
+          href={alternatePath(l, route)}
+          hreflang={l}
+          lang={l}
+          aria-current={l === locale ? 'true' : undefined}
+          data-lang-link
+          class="inline-flex min-h-11 items-center px-1 text-inherit no-underline opacity-78 hover:opacity-100 aria-[current=true]:font-medium aria-[current=true]:underline aria-[current=true]:decoration-[var(--lang-underline,currentColor)] aria-[current=true]:decoration-2 aria-[current=true]:underline-offset-[0.45em] aria-[current=true]:opacity-100"
+        >
+          {label}
+        </a>
+      </>
+    ))
+  }
+</nav>
+
+<script>
+  // Keep the current map view (query + hash) when switching language.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-lang-link]')) {
+    link.addEventListener('click', () => {
+      const url = new URL(link.href, location.href);
+      url.search = location.search;
+      url.hash = location.hash;
+      link.href = url.href;
+    });
+  }
+</script>

@@ -1,0 +1,14 @@
+---
+/**
+ * Eyebrow: an uppercase label for a true category (≤ 3 words), optionally with
+ * a leading icon. Never decoration (DESIGN_SYSTEM.md §3.2).
+ */
+interface Props {
+  as?: 'span' | 'p';
+  class?: string;
+}
+const { as: Tag = 'span', class: className } = Astro.props;
+const hasIcon = Astro.slots.has('icon');
+---
+
+<Tag class:list={['t-label', hasIcon && 'inline-flex items-center gap-2', className]}><slot name="icon" /><slot /></Tag>

@@ -1,0 +1,9 @@
+---
+/** Select: native <select> with the shared control style. Options in the slot. */
+import type { HTMLAttributes } from 'astro/types';
+import { controlClass } from './controlClass.ts';
+type Props = Omit<HTMLAttributes<'select'>, 'class'> & { class?: string };
+const { class: className, ...rest } = Astro.props;
+---
+
+<select class:list={[controlClass, className]} {...rest}><slot /></select>

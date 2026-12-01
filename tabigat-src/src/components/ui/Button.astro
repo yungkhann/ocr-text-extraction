@@ -1,0 +1,74 @@
+---
+/**
+ * Button (DESIGN_SYSTEM.md §8). Renders <a> with `href`, otherwise <button>.
+ * Variants: primary (one per view) · secondary · outline · text. Sizes: s · m · l.
+ * Grounds decide colours: primary is Spruce on light, Gold on dark/photo.
+ * External links open in a new tab, say so to screen readers and show ↗.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+import { buttonClass } from './classes.ts';
+import { isExternalHref, localeFromUrl } from '../../i18n/locales.ts';
+import { s } from '../../i18n/strings.ts';
+
+type Props = Omit<HTMLAttributes<'a'> & HTMLAttributes<'button'>, 'class' | 'type'> & {
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  /** outline: currentColor border, for quiet controls on photo/dark chrome (header sign-in). */
+  variant?: 'primary' | 'secondary' | 'outline' | 'text';
+  size?: 's' | 'm' | 'l';
+  /** Icon name, `null` for none. Default: → for links, ↗ for external, none for buttons. */
+  icon?: string | null;
+  iconPosition?: 'start' | 'end';
+  iconSize?: 's' | 'm';
+  external?: boolean;
+  disabled?: boolean;
+  class?: string;
+};
+
+const {
+  href,
+  type = 'button',
+  variant = 'primary',
+  size = 'm',
+  icon,
+  iconPosition = 'end',
+  iconSize,
+  external,
+  disabled,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const isExternal = href ? (external ?? isExternalHref(href, Astro.site)) : false;
+const iconName = icon === null ? null : (icon ?? (isExternal ? 'arrow-up-right' : href ? 'arrow-right' : null));
+const resolvedIconSize = iconSize ?? (variant === 'text' || size === 's' ? 's' : 'm');
+const note = isExternal ? s('opensNewTab', localeFromUrl(Astro.url)) : null;
+
+const classes = [buttonClass(variant, size), className];
+const iconEl = iconName ? { name: iconName, nudge: isExternal ? ('diag' as const) : ('x' as const) } : null;
+---
+
+{
+  href ? (
+    <a
+      class:list={classes}
+      href={disabled ? undefined : href}
+      target={isExternal ? '_blank' : undefined}
+      rel={isExternal ? 'noopener' : undefined}
+      aria-disabled={disabled ? 'true' : undefined}
+      {...rest}
+    >
+      {iconEl && iconPosition === 'start' && <Icon name={iconEl.name} size={resolvedIconSize} />}
+      <slot />
+      {note && <span class="sr-only"> {note}</span>}
+      {iconEl && iconPosition === 'end' && <Icon name={iconEl.name} size={resolvedIconSize} nudge={iconEl.nudge} />}
+    </a>
+  ) : (
+    <button class:list={classes} type={type} disabled={disabled} {...rest}>
+      {iconEl && iconPosition === 'start' && <Icon name={iconEl.name} size={resolvedIconSize} />}
+      <slot />
+      {iconEl && iconPosition === 'end' && <Icon name={iconEl.name} size={resolvedIconSize} nudge="x" />}
+    </button>
+  )
+}

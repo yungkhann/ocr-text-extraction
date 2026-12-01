@@ -1,0 +1,13 @@
+---
+/** Checkbox row: native input (18 px, ink), optional leading icon, label text. */
+import type { HTMLAttributes } from 'astro/types';
+import { checkRowClass, checkInputClass } from '../ui/classes.ts';
+type Props = Omit<HTMLAttributes<'input'>, 'class' | 'type'> & { class?: string };
+const { class: className, ...rest } = Astro.props;
+---
+
+<label class:list={[checkRowClass, className]}>
+  <input type="checkbox" class={checkInputClass} {...rest} />
+  <slot name="leading" />
+  <slot />
+</label>

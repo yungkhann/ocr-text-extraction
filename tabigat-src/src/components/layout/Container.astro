@@ -1,0 +1,15 @@
+---
+/**
+ * Container (DESIGN_SYSTEM.md §5): centred, with the fluid page gutter.
+ * Photography escapes containers; text never does.
+ */
+interface Props {
+  size?: 'text' | 'content' | 'wide';
+  as?: 'div' | 'header' | 'footer' | 'nav' | 'section' | 'article';
+  class?: string;
+}
+const { size = 'wide', as: Tag = 'div', class: className } = Astro.props;
+const sizes = { text: 'max-w-(--max-w-text)', content: 'max-w-(--max-w-content)', wide: 'max-w-(--max-w-wide)' };
+---
+
+<Tag class:list={['mx-auto w-full px-(--gutter)', sizes[size], className]}><slot /></Tag>

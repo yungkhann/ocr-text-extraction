@@ -1,0 +1,51 @@
+---
+/**
+ * Cross-fade stage (MOTION_SYSTEM.md §4.3): one photograph per key, stacked;
+ * elements with `data-crossfade-target={name}` + `data-crossfade-key={key}`
+ * swap the visible one on hover intent or focus (450 ms; 120 ms with reduced
+ * motion). Inactive photos are `inert`. Decorative relative to its triggers.
+ */
+import Photo from './Photo.astro';
+import type { Photo as PhotoData } from '../../lib/photos.ts';
+import type { Locale } from '../../i18n/locales.ts';
+
+interface Props {
+  name: string;
+  items: { key: string; photo: PhotoData | undefined }[];
+  locale: Locale;
+  sizes: string;
+  widths?: number[];
+  mapZoom?: number;
+  class?: string;
+}
+const { name, items, locale, sizes, widths, mapZoom, class: className } = Astro.props;
+const shown = items.filter((i) => i.photo);
+---
+
+<div data-crossfade={name} class:list={['relative mt-4 aspect-[4/5]', className]}>
+  {
+    shown.map((item, i) => (
+      <div
+        data-crossfade-item={item.key}
+        data-active={i === 0 ? 'true' : 'false'}
+        inert={i !== 0}
+        class="absolute inset-0 opacity-0 transition-opacity duration-(--dur-slow) ease-standard data-[active=true]:opacity-100 motion-reduce:duration-[120ms]"
+      >
+        <Photo
+          photo={item.photo}
+          locale={locale}
+          sizes={sizes}
+          widths={widths}
+          decorative
+          mapZoom={mapZoom}
+          class="grid h-full grid-rows-[minmax(0,1fr)_auto]"
+        />
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  import { initCrossfades } from '../../scripts/ui/crossfade.ts';
+  initCrossfades();
+</script>

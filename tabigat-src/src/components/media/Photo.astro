@@ -1,0 +1,98 @@
+---
+/**
+ * Photograph (DESIGN_SYSTEM.md §12): AVIF → WebP → JPEG, accurate `sizes`,
+ * intrinsic dimensions (no layout shift), per-breakpoint focal points from the
+ * manifest, the dominant colour as the loading placeholder. No borders,
+ * shadows, radius, filters or overlays — only the legibility scrim, applied by
+ * the composition that puts text on the image.
+ *
+ * The focal/horizon/dominant values are data from the photo manifest, passed
+ * as CSS variables (they differ per image).
+ */
+import { Picture } from 'astro:assets';
+import PlaceCaption from './PlaceCaption.astro';
+import type { Photo as PhotoData } from '../../lib/photos.ts';
+import type { Locale } from '../../i18n/locales.ts';
+
+interface Props {
+  photo: PhotoData | undefined;
+  locale: Locale;
+  sizes: string;
+  widths?: number[];
+  priority?: boolean;
+  caption?: 'below' | 'none';
+  /** Fixed frame ratio; omit to fill the parent's height. */
+  aspect?: '16/9' | '21/9' | '3/2' | '4/5' | '1/1';
+  /** One-time settle on load (hero, LCP-safe — never hidden). */
+  motion?: 'settle';
+  class?: string;
+  imgClass?: string;
+  captionClass?: string;
+  /** Decorative when the same image is described elsewhere (e.g. a cross-fade stage). */
+  decorative?: boolean;
+  mapZoom?: number;
+}
+
+const {
+  photo,
+  locale,
+  sizes,
+  widths = [480, 768, 1080, 1440, 1920, 2560],
+  priority = false,
+  caption = 'below',
+  aspect,
+  motion,
+  class: className,
+  imgClass,
+  captionClass,
+  decorative = false,
+  mapZoom,
+} = Astro.props;
+
+const usableWidths = photo ? widths.filter((w) => w <= photo.image.width) : [];
+if (photo && !usableWidths.includes(photo.image.width) && photo.image.width < (widths.at(-1) ?? 0)) {
+  usableWidths.push(photo.image.width);
+}
+const vars = photo
+  ? `--focal-d:${photo.focalDesktop};--focal-m:${photo.focalMobile};--horizon:${photo.horizon ?? 0.5};--dominant:${photo.dominant}`
+  : undefined;
+const aspects = {
+  '16/9': 'aspect-video',
+  '21/9': 'aspect-[21/9]',
+  '3/2': 'aspect-[3/2]',
+  '4/5': 'aspect-[4/5]',
+  '1/1': 'aspect-square',
+};
+---
+
+<figure class:list={['m-0', className]} style={vars}>
+  <div
+    class:list={[
+      'relative overflow-hidden bg-[var(--dominant,var(--color-spruce))] [&_picture]:contents',
+      aspect ? aspects[aspect] : 'h-full',
+    ]}
+  >
+    {
+      photo ? (
+        <Picture
+          src={photo.image}
+          alt={decorative ? '' : photo.alt[locale]}
+          formats={['avif', 'webp']}
+          widths={usableWidths}
+          sizes={sizes}
+          priority={priority}
+          loading={priority ? 'eager' : 'lazy'}
+          decoding={priority ? 'sync' : 'async'}
+          class:list={[
+            'photo-img size-full object-cover object-(--focal-m) sm:object-(--focal-d)',
+            motion === 'settle' && 'animate-settle motion-reduce:animate-none',
+            imgClass,
+          ]}
+        />
+      ) : (
+        <div class="size-full min-h-48" aria-hidden="true" />
+      )
+    }
+  </div>
+  {photo && caption === 'below' && <PlaceCaption photo={photo} locale={locale} zoom={mapZoom} class:list={['mt-3', captionClass]} />}
+</figure>

@@ -1,0 +1,103 @@
+---
+/**
+ * Regions (HOMEPAGE_PLAN.md §7): a second way in, by place. Outlines come from
+ * the official region layer the map's «Облыс» filter uses (decision D4); every
+ * entry opens the real map with that filter. The list is the accessible
+ * control; the SVG is a pointer-only shortcut (linked highlight, colour only).
+ */
+import Section from '../layout/Section.astro';
+import Container from '../layout/Container.astro';
+import Split from '../layout/Split.astro';
+import SectionHeader from '../layout/SectionHeader.astro';
+import IndexList from '../ui/IndexList.astro';
+import IndexRow from '../ui/IndexRow.astro';
+import outlines from '../../data/oblasts.generated.json';
+import { sortedRegions } from '../../config/regions.ts';
+import { mapHref } from '../../lib/mapState.ts';
+import { localePath, type Locale } from '../../i18n/locales.ts';
+import { s } from '../../i18n/strings.ts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const available = new Set(outlines.regions.map((r) => r.gid));
+const regions = sortedRegions(locale, available);
+const groups = [
+  { title: s('oblastsLabel', locale), items: regions.filter((r) => r.kind === 'oblast') },
+  { title: s('citiesLabel', locale), items: regions.filter((r) => r.kind === 'city') },
+];
+const cityGids = new Set(groups[1]!.items.map((r) => r.gid));
+const nameByGid = new Map(regions.map((r) => [r.gid, r.name[locale]]));
+const mapBase = localePath(locale, 'map');
+// Cities last so their small shapes sit on top of the surrounding oblasts.
+const shapes = [...outlines.regions].sort((a, b) => Number(cityGids.has(a.gid)) - Number(cityGids.has(b.gid)));
+const shape =
+  'stroke-line-strong [stroke-linejoin:round] [stroke-width:1] [vector-effect:non-scaling-stroke] transition-[fill] duration-(--dur-fast) ease-out group-hover/region:fill-gold group-hover/region:stroke-ink group-data-[hot]/region:fill-gold group-data-[hot]/region:stroke-ink';
+---
+
+<Section id="regions" rule labelledby="regions-title">
+  <Container>
+    <Split a={7} gap={0} b={5} gapY={12} stack={12}>
+      <Fragment slot="start">
+        <SectionHeader
+          eyebrow={s('regionsEyebrow', locale)}
+          title={s('regionsTitle', locale)}
+          titleId="regions-title"
+          lead={s('regionsLead', locale)}
+          class="lg:max-w-[calc((100%-6*var(--grid-gap))*6/7+5*var(--grid-gap))]"
+        />
+        <figure class="m-0">
+          <svg viewBox={outlines.viewBox} aria-hidden="true" focusable="false" class="h-auto w-full overflow-visible">
+            {
+              shapes.map((r) => (
+                <a
+                  href={mapHref(mapBase, { region: r.gid })}
+                  tabindex="-1"
+                  data-link-group="regions"
+                  data-link-key={r.gid}
+                  data-link-name={nameByGid.get(r.gid)}
+                  class="group/region pointer-events-none lg:pointer-events-auto"
+                >
+                  <path d={r.d} class:list={[shape, cityGids.has(r.gid) ? 'fill-mist' : 'fill-paper']} />
+                </a>
+              ))
+            }
+          </svg>
+          <figcaption class="t-caption mt-4 flex flex-wrap justify-between gap-x-6 gap-y-2 text-(--text-3)">
+            <span class="min-h-[1.45em] text-(--text)" data-link-label="regions" aria-hidden="true">&nbsp;</span>
+            <span>{s('regionsMapNote', locale)}</span>
+          </figcaption>
+        </figure>
+      </Fragment>
+      <div slot="end" class="lg:pt-2">
+        {
+          groups.map((g, i) => (
+            <>
+              <h3 class:list={['t-label mb-2 text-(--text-3)', i > 0 && 'mt-8']}>{g.title}</h3>
+              <IndexList columns={2} class="lg:grid-cols-1 xl:grid-cols-2">
+                {g.items.map((r) => (
+                  <IndexRow
+                    href={mapHref(mapBase, { region: r.gid })}
+                    title={r.name[locale]}
+                    density="compact"
+                    iconSize="s"
+                    srSuffix={` — ${s('showOnMap', locale)}`}
+                    data-link-group="regions"
+                    data-link-key={r.gid}
+                    data-link-name={r.name[locale]}
+                  />
+                ))}
+              </IndexList>
+            </>
+          ))
+        }
+      </div>
+    </Split>
+  </Container>
+</Section>
+
+<script>
+  import { initLinkedHighlight } from '../../scripts/ui/linked-highlight.ts';
+  initLinkedHighlight('regions');
+</script>

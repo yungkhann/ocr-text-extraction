@@ -1,0 +1,52 @@
+/* TEMPORARY - funnel lab (2026-11-05). Other pictures for the traction funnel (lab/funnel-fx.js, ?fx= in
+ * funnel-lab.html). Every new picture uses the same layout: A (one block, rows on hairlines) and D (scaled up on large
+ * screens), set as html[data-lab="a d"]. Remove this folder and funnel-lab.html once one is chosen. */
+
+/* ---------- A: one block, a ledger instead of boxes ---------- */
+/* the three figures read as rows on hairlines, all three numbers visible from the start (dim until reached) */
+html[data-lab~="a"] .fz-on .fz-step{border:0;border-top:1px solid var(--line-night);border-radius:0;background:none;margin-top:0;padding-inline:4px 0}
+html[data-lab~="a"] .fz-on .fz-step:last-child{border-bottom:1px solid var(--line-night)}
+html[data-lab~="a"] .fz-on .fz-step.on{background:none;border-color:var(--line-night)}
+html[data-lab~="a"].motion .fz-on .fz-step .fz-n .d{transform:none}
+/* the caption under the last row keeps its room at every stage, so the block never shifts as stages change */
+html[data-lab~="a"] .fz-on .fz-more{grid-template-rows:1fr}
+html[data-lab~="a"] .fz-on .fz-step:not(.on) .fz-c{opacity:0}
+html[data-lab~="a"] .fz-on .fz-c{transition:opacity .6s var(--ease)}
+@media (min-width:900px){
+  /* heading and figures together, centred in the height; the dot field takes the whole right side */
+  html[data-lab~="a"] .fz-on .fz-ui{grid-template-rows:1fr auto auto 1fr}
+  html[data-lab~="a"] .fz-on .fz-ui .h2{grid-row:2;grid-column:1/6;align-self:end;margin-bottom:clamp(28px,5vh,64px)}
+  html[data-lab~="a"] .fz-on .fz-steps{grid-row:3;grid-column:1/6;align-self:start}
+  html[data-lab~="a"] .fz-on .fz-frame{grid-column:6/13;grid-row:1/5}
+}
+
+/* ---------- D: scale up on large screens ---------- */
+@media (min-width:1920px){
+  html[data-lab~="d"] .fz-ui.wrap{max-width:2240px}
+  html[data-lab~="d"] .fz-on .fz-ui .h2{font-size:clamp(76px,min(4.6vw,9vh),124px)}
+  html[data-lab~="d"] .fz-on .fz-n{font-size:clamp(80px,min(5vw,10vh),132px)}
+  html[data-lab~="d"] .fz-on .fz-step:not(.on) .fz-n{font-size:clamp(28px,min(1.6vw,3.2vh),42px)}
+  html[data-lab~="d"] .fz-on .fz-step{padding-block:clamp(18px,2.2vh,30px)}
+  html[data-lab~="d"] .fz-l{font-size:18px}
+  html[data-lab~="d"] .fz-c{font-size:18px}
+}
+
+/* ---------- the lab's switcher (not part of any option) ---------- */
+.lab{position:fixed;left:16px;bottom:16px;z-index:100;width:min(340px,calc(100vw - 32px));max-height:calc(100vh - 100px);overflow-y:auto;overscroll-behavior:contain;padding:14px;border-radius:10px;
+  background:rgba(6,20,51,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(232,237,242,.16);
+  color:var(--paper);font:400 13px/1.35 var(--grot);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.lab-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--copper-hi)}
+.lab-h button{all:unset;cursor:pointer;padding:4px 6px;border-radius:4px;color:var(--paper-2);font:inherit}
+.lab-h button:focus-visible,.lab-o:focus-visible,.lab-r:focus-visible{outline:2px solid var(--copper-hi);outline-offset:2px}
+.lab-o{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:26px 1fr;gap:1px 10px;width:100%;padding:6px 8px;border-radius:6px;margin-top:4px;border:1px solid rgba(232,237,242,.12)}
+.lab-o b{grid-row:1/3;align-self:center;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid rgba(232,237,242,.3);font:500 11px/1 var(--mono)}
+.lab-o span{font-weight:500}
+.lab-o small{color:var(--paper-2);font-size:12px}
+.lab-o[aria-pressed="true"]{border-color:var(--copper-hi);background:rgba(229,161,109,.1)}
+.lab-o[aria-pressed="true"] b{background:var(--copper-hi);border-color:var(--copper-hi);color:var(--night)}
+.lab-f{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font:400 10px/1.3 var(--mono);letter-spacing:.06em;color:var(--paper-2)}
+.lab-r{all:unset;cursor:pointer;padding:6px 8px;border-radius:4px;border:1px solid rgba(232,237,242,.2);font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.lab.min .lab-body{display:none}
+.lab.min{width:auto;left:auto;right:12px;bottom:12px;padding:6px 8px}
+.lab.min .lab-h{margin:0}
+.lab.min .lab-h>span{display:none}

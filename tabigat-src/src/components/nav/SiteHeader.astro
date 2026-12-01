@@ -1,0 +1,182 @@
+---
+/**
+ * Global header (DESIGN_SYSTEM.md §11). Every destination of the current
+ * header is kept (tabigat-documentation/NAVIGATION.md); the redesign adds
+ * «Карта» and groups Instructions / Contacts / Feedback under «Анықтама».
+ *
+ * Variants: photo (transparent over a hero; scripts/motion.ts switches its
+ * ground to light once the first Section reaches it) · light · instrument.
+ * The full Kazakh header needs ≈1,300 px, so it appears from 1440 px (2xl);
+ * below that, a compact bar + the menu sheet carry everything.
+ */
+import Icon from '../ui/Icon.astro';
+import Button from '../ui/Button.astro';
+import Link from '../ui/Link.astro';
+import Brand from './Brand.astro';
+import LangSwitch from './LangSwitch.astro';
+import DisclosureMenu from './DisclosureMenu.astro';
+import MenuItem from './MenuItem.astro';
+import MenuGroup from './MenuGroup.astro';
+import { localePath, type Locale } from '../../i18n/locales.ts';
+import { s } from '../../i18n/strings.ts';
+import { legacyHref, EXTERNAL } from '../../config/site.ts';
+
+interface Props {
+  locale: Locale;
+  route: '' | 'map';
+  variant: 'photo' | 'light' | 'instrument';
+}
+const { locale, route, variant } = Astro.props;
+const home = localePath(locale, '');
+const map = localePath(locale, 'map');
+const brandLabel = `TABIGAT.GOV.KZ — ${s('navHome', locale)}`;
+const ground = variant === 'photo' ? 'photo' : variant === 'light' ? 'light' : 'dark';
+
+const variants = {
+  photo:
+    "fixed inset-x-0 top-0 [--h:var(--header-h)] transition-[background-color,color,box-shadow] duration-(--dur-base) ease-standard before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-40 before:bg-[linear-gradient(to_bottom,rgb(23_35_30/0.45),rgb(23_35_30/0))] before:transition-opacity before:duration-(--dur-base) before:ease-standard data-[solid=true]:shadow-[0_1px_0_var(--color-line)] data-[solid=true]:before:opacity-0",
+  light: 'sticky top-0 [--h:var(--header-h)] shadow-[0_1px_0_var(--color-line)]',
+  instrument: 'sticky top-0 [--h:var(--header-h-instrument)]',
+};
+const navLink =
+  'inline-flex min-h-11 items-center gap-2 px-3 text-(length:--text-ui) font-normal whitespace-nowrap text-inherit no-underline hover:underline hover:decoration-1 hover:underline-offset-[0.35em] aria-[current=page]:font-medium aria-[current=page]:shadow-[inset_0_-2px_0_var(--nav-current,currentColor)]';
+const sheetLink =
+  'inline-flex items-center gap-3 text-(length:--text-display-m) leading-[1.1] font-light tracking-display text-inherit no-underline [font-variation-settings:"FLAR"_100]';
+const sheetSubLink = 'inline-flex min-h-11 items-center gap-2 text-salt no-underline';
+// Same as navLink but shown only between 640 and 1439 px (display set per breakpoint).
+const compactMapLink = `${navLink.replace('inline-flex ', '')} hidden sm:inline-flex 2xl:hidden`;
+---
+
+<header
+  data-header
+  data-variant={variant}
+  data-solid="false"
+  data-ground={ground}
+  class:list={[
+    'group/header z-50 text-(--text) [view-transition-name:header] data-[ground=dark]:[--nav-current:var(--color-gold)] data-[ground=photo]:[--nav-current:var(--color-gold)]',
+    variants[variant],
+  ]}
+>
+  <div
+    class:list={[
+      'mx-auto flex h-(--h) items-center gap-8 [&>*]:relative',
+      variant === 'instrument' ? 'px-6' : 'max-w-(--max-w-wide) px-(--gutter)',
+    ]}
+  >
+    <Brand href={home} label={brandLabel} tone="auto" />
+
+    <nav class="ms-auto hidden 2xl:block" aria-label={locale === 'kk' ? 'Негізгі мәзір' : 'Основное меню'}>
+      <ul role="list" class="flex items-center gap-2">
+        <li><a class={navLink} href={map} aria-current={route === 'map' ? 'page' : undefined}>{s('navMap', locale)}</a></li>
+        <li>
+          <DisclosureMenu id="menu-services" label={s('navServices', locale)} triggerClass={navLink}>
+            <MenuItem href={legacyHref(locale, '/online-buy-fishing')}>{s('serviceFishing', locale)}</MenuItem>
+            <MenuItem href={EXTERNAL.treesMap}>{s('serviceTrees', locale)}</MenuItem>
+            <MenuGroup
+              label={s('servicePoymay', locale)}
+              links={[
+                { href: EXTERNAL.poymayGooglePlay, label: 'Google Play' },
+                { href: EXTERNAL.poymayAppStore, label: 'App Store' },
+              ]}
+            />
+          </DisclosureMenu>
+        </li>
+        <li>
+          <a class={navLink} href={legacyHref(locale, '/portal/services')}>
+            {s('navGovServices', locale)}<Icon name="lock" size="s" />
+            <span class="sr-only"> — {s('signInRequired', locale)}</span>
+          </a>
+        </li>
+        <li><a class={navLink} href={legacyHref(locale, '/about')}>{s('navAbout', locale)}</a></li>
+        <li>
+          <DisclosureMenu id="menu-help" label={s('navHelp', locale)} align="end" triggerClass={navLink}>
+            <MenuItem href={legacyHref(locale, '/instructions')}>{s('navInstructions', locale)}</MenuItem>
+            <MenuItem href={legacyHref(locale, '/contacts')}>{s('navContacts', locale)}</MenuItem>
+            <MenuItem href={EXTERNAL.feedbackTelegram}>{s('navFeedback', locale)} · Telegram</MenuItem>
+          </DisclosureMenu>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="ms-auto flex items-center gap-4 2xl:ms-4">
+      <a class={compactMapLink} href={map} aria-current={route === 'map' ? 'page' : undefined}>
+        <Icon name="basemap" size="s" /><span>{s('navMap', locale)}</span>
+      </a>
+      <!-- Shown from 640 px. A `contents` wrapper sets display, so the components keep their own. -->
+      <span class="hidden sm:contents">
+        <LangSwitch locale={locale} route={route} />
+        <Button href={legacyHref(locale, '/login')} variant="outline" size="s" icon={null}>{s('navLogin', locale)}</Button>
+      </span>
+      <button
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-menu"
+        data-menu-open
+        class="-me-2 inline-flex size-11 items-center justify-center text-inherit 2xl:hidden"
+      >
+        <Icon name="menu" /><span class="sr-only">{s('navMenu', locale)}</span>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="site-menu"
+    data-ground="dark"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-label={s('navMenu', locale)}
+    class="fixed inset-0 z-60 flex flex-col overflow-y-auto overscroll-contain bg-spruce px-(--gutter) pb-12 text-salt"
+  >
+    <div class="flex min-h-(--header-h) items-center justify-between">
+      <Brand href={home} label={brandLabel} />
+      <button type="button" data-menu-close class="-me-2 inline-flex size-11 items-center justify-center text-inherit">
+        <Icon name="close" /><span class="sr-only">{s('navClose', locale)}</span>
+      </button>
+    </div>
+    <nav aria-label={s('navMenu', locale)}>
+      <ul role="list" class="mt-8 grid gap-6">
+        <li><a class={sheetLink} href={map}>{s('navMap', locale)}</a></li>
+        <li>
+          <span class:list={[sheetLink, 'text-wormwood']}>{s('navServices', locale)}</span>
+          <ul role="list" class="mt-4 grid gap-3 ps-1 text-(length:--text-heading-s) text-mist">
+            <li><Link href={legacyHref(locale, '/online-buy-fishing')} variant="plain" class={sheetSubLink}>{s('serviceFishing', locale)}</Link></li>
+            <li><Link href={EXTERNAL.treesMap} variant="plain" nudge={false} class={sheetSubLink}>{s('serviceTrees', locale)}</Link></li>
+            <li>
+              {s('servicePoymay', locale)}:{' '}
+              <Link href={EXTERNAL.poymayGooglePlay} variant="plain" icon="none" class={sheetSubLink}>Google Play</Link>{' · '}
+              <Link href={EXTERNAL.poymayAppStore} variant="plain" icon="none" class={sheetSubLink}>App Store</Link>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <a class={sheetLink} href={legacyHref(locale, '/portal/services')}>
+            {s('navGovServices', locale)} <Icon name="lock" size="s" />
+          </a>
+          <span class="mt-1 block text-ui-s text-wormwood">{s('signInRequired', locale)}</span>
+        </li>
+        <li><a class={sheetLink} href={legacyHref(locale, '/about')}>{s('navAbout', locale)}</a></li>
+        <li>
+          <span class:list={[sheetLink, 'text-wormwood']}>{s('navHelp', locale)}</span>
+          <ul role="list" class="mt-4 grid gap-3 ps-1 text-(length:--text-heading-s) text-mist">
+            <li><a class={sheetSubLink} href={legacyHref(locale, '/instructions')}>{s('navInstructions', locale)}</a></li>
+            <li><a class={sheetSubLink} href={legacyHref(locale, '/contacts')}>{s('navContacts', locale)}</a></li>
+            <li><Link href={EXTERNAL.feedbackTelegram} variant="plain" nudge={false} class={sheetSubLink}>{s('navFeedback', locale)} · Telegram</Link></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+    <div class="mt-auto flex flex-wrap items-center justify-between gap-6 pt-16">
+      <LangSwitch locale={locale} route={route} />
+      <Button href={legacyHref(locale, '/login')} icon={null}>{s('navLogin', locale)}</Button>
+    </div>
+  </div>
+</header>
+
+<script>
+  import { initSheet } from '../../scripts/ui/dialog.ts';
+  const sheet = document.getElementById('site-menu');
+  const openButton = document.querySelector<HTMLElement>('[data-menu-open]');
+  const closeButton = document.querySelector<HTMLElement>('[data-menu-close]');
+  if (sheet && openButton && closeButton) initSheet({ sheet, openButton, closeButton, closeWhen: '(min-width: 90rem)' });
+</script>

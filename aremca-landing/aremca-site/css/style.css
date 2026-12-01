@@ -1,0 +1,764 @@
+/* AREMCA - "Read the Ground" (2026-11-06; stakeholder revision 2026-11-23: a photograph hero, Archives, Method and
+ * Evaluation sections, no pinned Descent). One voice (EB Garamond, the Garamond of the wordmark, set very large where
+ * a sentence carries the page; Martian Mono only for coordinates, indices, measurements and controls), one accent
+ * (copper, spent on the read-line, the selected state and the actions), white chapters, a night opening and map, and a
+ * Brand Navy close. The signature is the read-line: a copper hairline that scans the ground in the opening
+ * (js/archives.js), inks the About statement and the platform text, rides the edge of every media wipe and draws the
+ * rule of each service and site card. Every night/light boundary is cut along a real elevation transect of the Sayak
+ * hills (Copernicus DEM GLO-30, assets/sayak/profiles.json). Documents (the sheet, the satellite, the map) are full
+ * bleed; things you use or hold (buttons, the capsule, panels, cards) are rounded. Tokens first, then the page in
+ * reading order; every scene has a no-JS flow layout, a reduced-motion tier and the motion tier. */
+
+@font-face{font-family:"Martian Mono";src:url(../assets/fonts/martian-mono-latin.woff2) format("woff2");font-weight:100 800;font-stretch:75% 112.5%;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Martian Mono";src:url(../assets/fonts/martian-mono-latin-ext.woff2) format("woff2");font-weight:100 800;font-stretch:75% 112.5%;font-display:swap;
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* EB Garamond (SIL OFL 1.1; Georg Duffner and Octavio Pardo's revival of Claude Garamont's roman), variable weight
+   400 to 800, latin subset: the Garamond capitals of the AREMCA wordmark. One family carries every word; Martian Mono
+   is for data only. Garamond sets 11.5% narrower than Inter Tight, the face the page was measured in, with a smaller
+   x-height: size-adjust 113% restores Inter Tight's line lengths and cap height, so every font-size below keeps its
+   measure and no line reflows (measured 2026-11-24). */
+@font-face{font-family:"EB Garamond";src:url(../assets/fonts/eb-garamond-latin.woff2) format("woff2");font-weight:400 800;font-display:swap;
+  size-adjust:113%;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  /* grounds: white and chalk for the light chapters, night for the hero and the close, Map Ground for the night chapter
+     (Evaluate, the funnel, the licences). Brand Navy is not a ground: it is kept for the primary button on light, the
+     sheet's numbered markers and the ranked-target row */
+  --white:#ffffff;--chalk:#f6f8f9;--surface:#eef2f5;--sky:#e9eef2;--night:#061433;--space:#030a1d;--navy:#002060;
+  /* text: ink on light (ink-2 for body, ink-3 for labels, ink-4 for large words the read-line has not reached yet,
+     3.2:1, used at 30px and above only), paper on dark */
+  --ink:#0a1633;--ink-2:#46526b;--ink-3:#687489;--ink-4:#858fa3;--paper:#f2f5f8;--paper-2:#a9b6cf;
+  /* hairlines */
+  --line:rgba(0,32,96,.13);--line-strong:rgba(0,32,96,.3);--line-night:rgba(216,221,227,.16);--line-night-strong:rgba(216,221,227,.34);
+  /* a deep red, kept for data only */
+  --anomaly-deep:#b3202f;
+  /* the night chapter (Evaluate, the funnel and the licences map: one ground, no seam), and copper, the one accent.
+     Copper as text on light grounds is --copper-text (5.1:1 on white, AA at the 11px indices) */
+  --map-bg:#061426;--copper:#c87945;--copper-hi:#e5a16d;--copper-text:#a35d2f;--copper-ring:rgba(200,121,69,.55);--soft:#e8edf2;--slate:#8294a5;--mist:#b4c0cc;
+  /* night scrims, four steps: text shades and soft shadows, image foot, glass and tags, the menu panel */
+  --scrim-1:rgba(6,20,51,.35);--scrim-2:rgba(6,20,51,.6);--scrim-3:rgba(6,20,51,.75);--scrim-4:rgba(6,20,51,.94);
+  /* names over imagery: a tight dark halo, then a wide soft one */
+  --halo:0 0 2px rgba(4,12,22,1),0 0 5px rgba(4,12,22,.95),0 0 12px rgba(4,12,22,.8),0 0 22px rgba(4,12,22,.5);
+  /* type: one family speaks, a mono labels */
+  --serif:"EB Garamond",Garamond,"Times New Roman",serif;
+  --mono:"Martian Mono",ui-monospace,Menlo,Consolas,monospace;
+  /* the one family at four weights. Display: regular, for the sentences that carry the page. Titles, labels and
+     controls a step heavier, in sentence case; capitals are kept for the meta role, the dateline and the map's country
+     names. Garamond's figures are old-style by default: the page sets lining figures, so numbers stand at cap height
+     beside the capitals. Mono is for data only: coordinates, deposit codes, indices, the counter. EB Garamond has no
+     width axis, so the width tokens hold at 100%. */
+  --wd-display:100%;--wd-label:100%;--wd-wide:100%;
+  --fw-display:400;--fw-title:500;--fw-label:500;
+  --h2:clamp(42px,5vw,80px);--h3:clamp(26px,2.6vw,40px);--say:clamp(30px,3.9vw,64px);--step:clamp(21px,1.75vw,30px);
+  --lead:var(--say);--body:clamp(17px,1.3vw,20px);
+  /* grid and rhythm (a 12-column grid with fluid margins, 4 columns on phones) */
+  --margin:max(20px,min(3.65vw,93px));--gutter:max(10px,min(1.05vw,27px));--maxw:1720px;
+  --sec-t:clamp(72px,6.6vw,108px);--sec-b:clamp(56px,5.2vw,88px);--stack:clamp(18px,1.6vw,26px);
+  --edge-h:clamp(28px,4.2vw,72px);--cell:clamp(18px,1.8vw,28px);
+  /* one radius rule: documents (the archive sheet, satellite images, the survey, the map) are square; photographs and
+     panels take --r-l (20px on desktop, 12px on phones); controls take --r-s */
+  --r-s:6px;--r-l:clamp(12px,1.4vw,20px);
+  /* the capsule header: its top offset and height */
+  --cap-top:20px;--cap-h:60px;--hdr:calc(var(--cap-top) + var(--cap-h));
+  /* motion: expo-out for every move, sine-out for colour and opacity */
+  --ease:cubic-bezier(.16,1,.3,1);--ease-q:cubic-bezier(.39,.575,.565,1);--ease-soft:cubic-bezier(.22,1,.36,1);
+  --d-move:1s;--d-fill:.35s;--d-colour:.3s;
+  --focus:var(--navy);
+}
+[data-theme="dark"]{--focus:var(--copper-hi);color:var(--paper)}
+[data-theme="light"]{--focus:var(--navy);color:var(--ink)}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--night);scrollbar-color:rgba(70,82,107,.55) transparent}
+/* the track takes the ground of the chapter at the top of the window (js/main.js), so no strip of night shows beside
+   a white chapter where scrollbars take space */
+html[data-ground="light"]{scrollbar-color:rgba(70,82,107,.45) var(--white)}
+html[data-ground="dark"]{scrollbar-color:rgba(216,221,227,.32) var(--night)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;font-family:var(--serif);font-weight:400;font-size:var(--body);line-height:1.5;letter-spacing:0;font-variant-numeric:lining-nums;color:var(--ink);background:var(--white);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-kerning:normal}
+::selection{background:rgba(229,161,109,.34);color:inherit}
+img{display:block;max-width:100%;height:auto}
+[hidden]{display:none!important}
+h1,h2,h3,p,figure,dl,dd,ol,ul{margin:0}
+ol,ul{padding:0;list-style:none}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:fixed;left:16px;top:-80px;z-index:200;padding:12px 18px;border-radius:var(--r-s);background:var(--paper);color:var(--ink);font-weight:500;text-decoration:none;transition:top .2s}
+.skip:focus{top:16px}
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--margin)}
+.nw{white-space:nowrap}
+main>section{position:relative;z-index:1}
+
+/* ---------- type: hierarchy from size and colour, never from weight ---------- */
+.h2{font-family:var(--serif);font-size:var(--h2);font-weight:var(--fw-display);font-stretch:var(--wd-display);line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
+.h3{font-family:var(--serif);font-size:var(--h3);font-weight:var(--fw-title);line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+.lead{font-family:var(--serif);font-size:var(--lead);font-weight:400;font-stretch:100%;line-height:1.14;letter-spacing:-.012em;text-wrap:pretty}
+/* a chapter head: the title on the grid's left edge, its lead or note beside it (every chapter, the licences included) */
+.sec-head{display:grid;justify-items:start;gap:clamp(18px,2vw,28px);margin-bottom:clamp(36px,4vw,64px)}
+.sec-head .h2{max-width:15ch}
+/* expanded acronyms: the expansion is in the text beside them; the dotted line offers it again on hover. A name is not
+   underlined: in the team's headings and roles the title stays, the line goes */
+abbr[title]{text-decoration:underline dotted 1px;text-underline-offset:.2em;cursor:help}
+.person abbr[title]{text-decoration:none;cursor:inherit}
+
+/* ---------- the button: a panel wipes up from the bottom (0.7s expo-out) and the label turns ----------
+   The label's colour changes only while the pointer or focus is on it, so a theme swap underneath never fades a label
+   through its ground's mid-tone. */
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:44px;padding:0 20px;
+  border:0;border-radius:var(--r-s);background:var(--btn-bg);color:var(--btn-fg);box-shadow:inset 0 0 0 1px var(--btn-line,transparent);
+  font-family:var(--serif);font-stretch:var(--wd-label);font-size:16px;font-weight:var(--fw-label);line-height:1;letter-spacing:0;text-decoration:none;white-space:nowrap;
+  cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:var(--btn-wipe);transform:translate3d(0,101%,0);transition:transform .45s var(--ease-q)}
+.btn:focus-visible::before,.btn:active::before{transform:none;transition:transform var(--d-fill) var(--ease)}
+.btn:focus-visible{color:var(--btn-fg-on);box-shadow:inset 0 0 0 1px transparent}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover::before{transform:none;transition:transform var(--d-fill) var(--ease)}
+  .btn:hover{color:var(--btn-fg-on);box-shadow:inset 0 0 0 1px transparent;transition:color var(--d-colour) var(--ease-q) .06s}
+}
+.btn-primary{--btn-bg:var(--navy);--btn-fg:#fff;--btn-wipe:var(--copper-hi);--btn-fg-on:var(--night)}
+[data-theme="dark"] .btn-primary{--btn-bg:var(--copper-hi);--btn-fg:var(--night);--btn-wipe:var(--paper);--btn-fg-on:var(--night)}
+.btn-ghost{--btn-bg:transparent;--btn-fg:var(--ink);--btn-line:var(--line-strong);--btn-wipe:var(--ink);--btn-fg-on:#fff}
+[data-theme="dark"] .btn-ghost{--btn-fg:var(--paper);--btn-line:rgba(242,245,248,.4);--btn-wipe:var(--paper);--btn-fg-on:var(--night)}
+.btn-arrow{position:relative;flex:none;width:16px;height:1px;background:currentColor;transition:transform .45s var(--ease)}
+.btn-arrow::after{content:"";position:absolute;right:0;top:-3px;width:6px;height:6px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+@media (hover:hover) and (pointer:fine){.btn:hover .btn-arrow{transform:translateX(4px)}}
+.btn:focus-visible .btn-arrow{transform:translateX(4px)}
+/* a text link: the second action beside a button, underlined, no box */
+.text-link{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:16px;font-weight:var(--fw-label);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;
+  text-decoration-color:color-mix(in srgb,currentColor 50%,transparent);transition:text-decoration-color var(--d-colour) var(--ease-q)}
+.text-link:hover{text-decoration-color:currentColor}
+/* the large variant: the email at the close */
+.btn-xl{min-height:64px;padding:0 26px 0 28px;gap:24px;font-family:var(--serif);font-stretch:100%;font-size:clamp(19px,1.9vw,28px);font-weight:400;letter-spacing:-.008em}
+.btn-xl .btn-arrow{width:22px}
+
+/* ---------- header: a floating capsule (solid, owner decision B1 2026-12-02: no glass blur, no shadow) ----------
+   Its theme follows the section under it (js/main.js) and swaps at once: fading the text and the glass together
+   would pass both through the same mid-tone. Only the header's slide is a transition. */
+.site-header{position:fixed;inset:0 0 auto;z-index:60;padding:var(--cap-top) var(--margin) 0;pointer-events:none;color:var(--ink);transition:translate .6s var(--ease)}
+.site-header[data-theme="dark"]{color:var(--paper)}
+.hdr-in{position:relative;pointer-events:auto;max-width:1040px;height:var(--cap-h);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 10px 0 20px}
+.hdr-in::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:var(--r-l);background:rgba(246,248,249,.96);box-shadow:inset 0 0 0 1px rgba(0,32,96,.1)}
+.site-header[data-theme="dark"] .hdr-in::before{background:rgba(6,20,51,.92);box-shadow:inset 0 0 0 1px rgba(216,221,227,.14)}
+/* the logo link is 44px tall (the mark itself 26px), its two colourings stacked and centred */
+.brand{display:flex;align-items:center;min-height:44px;position:relative;z-index:2;width:118px;flex:none}
+.brand .logo{width:118px;height:auto}
+.brand .logo-paper{position:absolute;inset:0;margin:auto;opacity:0}
+.site-header[data-theme="dark"] .logo-navy{opacity:0}
+.site-header[data-theme="dark"] .logo-paper{opacity:1}
+.nav{display:flex;align-items:center;gap:clamp(14px,1.9vw,28px)}
+/* each link is a 44px target; the underline and the active dot keep their places under the word */
+.nav a{position:relative;display:flex;align-items:center;min-height:44px;padding:0;font-size:16px;font-weight:var(--fw-label);font-stretch:var(--wd-label);letter-spacing:0;line-height:1.2;text-decoration:none;white-space:nowrap}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s var(--ease)}
+.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1);transform-origin:0 50%}
+/* the section in view: a copper dot under its link */
+.nav li:not(:last-child) a::before{content:"";position:absolute;left:50%;bottom:0;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--copper);transform:scale(0);transition:transform .45s var(--ease)}
+.nav li:not(:last-child) a[aria-current="true"]::before{transform:none}
+/* the last item, Contact: the one call to action, a wipe button */
+.nav li:last-child{margin-left:clamp(0px,.6vw,8px)}
+.nav li:last-child a{isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--r-s);background:var(--navy);color:#fff;
+  font-family:var(--serif);font-stretch:var(--wd-label);font-size:16px;font-weight:var(--fw-label);letter-spacing:0}
+.nav li:last-child a::after{display:none}
+.nav li:last-child a::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--copper-hi);transform:translate3d(0,101%,0);transition:transform .45s var(--ease-q)}
+.nav li:last-child a:focus-visible::before{transform:none;transition:transform var(--d-fill) var(--ease)}
+.nav li:last-child a:focus-visible{color:var(--night)}
+@media (hover:hover) and (pointer:fine){
+  .nav li:last-child a:hover::before{transform:none;transition:transform var(--d-fill) var(--ease)}
+  .nav li:last-child a:hover{color:var(--night);transition:color var(--d-colour) var(--ease-q) .06s}
+}
+.site-header[data-theme="dark"] .nav li:last-child a{background:var(--copper-hi);color:var(--night)}
+.site-header[data-theme="dark"] .nav li:last-child a::before{background:var(--paper)}
+/* over the hero, Contact steps back to an outline, so the hero's own action is the one filled button in view
+   (audit BTN-01); it fills as usual under the pointer or focus */
+@media (min-width:1081px){
+  .site-header[data-sec="hero"] .nav li:last-child a{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px var(--line-strong)}
+  .site-header[data-sec="hero"][data-theme="dark"] .nav li:last-child a{box-shadow:inset 0 0 0 1px rgba(242,245,248,.4)}
+}
+/* the phone menu button: two bars that cross */
+.menu-btn{display:none;position:relative;z-index:2;width:44px;height:44px;padding:0;margin:0;border:0;border-radius:var(--r-s);background:transparent;cursor:pointer}
+.menu-btn span{position:absolute;left:12px;right:12px;height:1.5px;background:currentColor;transition:transform .45s var(--ease)}
+.menu-btn span:first-child{top:18px}.menu-btn span:last-child{top:25px}
+.menu-btn[aria-expanded="true"] span:first-child{transform:translateY(3.5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+
+/* ---------- the hero (#hero): one AREMCA photograph, full bleed ----------
+   The headline sits in the sky, the summary and the two actions on the darkened ground. One screen (capped on very tall
+   windows); the picture settles once on load and nothing is pinned to the scroll (stakeholder revision 2026-11-23: the
+   four-screen Descent, its placeholder sheet and the scroll cue are gone). */
+.hero{position:relative;display:flex;height:88vh;height:88svh;min-height:560px;max-height:960px;overflow:hidden;isolation:isolate;background:var(--night);color:var(--paper)}
+.hero picture{display:contents}
+.hero-img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 64%}
+.js .hero-img{animation:settle 2.4s var(--ease) both;transform-origin:50% 70%}
+@keyframes settle{from{scale:1.05}}
+/* night from the top for the headline, clear across the horizon and the horses, night again at the foot for the text */
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,var(--scrim-3) 0%,var(--scrim-1) 26%,transparent 44%,transparent 60%,var(--scrim-2) 80%,var(--scrim-4) 100%)}
+.hero-in{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding-top:calc(var(--hdr) + clamp(24px,5svh,64px));padding-bottom:clamp(28px,5svh,56px)}
+.hero-h{max-width:none;font-family:var(--serif);font-size:clamp(40px,min(5.2vw,8.6svh),84px);font-weight:var(--fw-display);font-stretch:var(--wd-display);line-height:1.04;letter-spacing:-.02em;color:var(--paper);text-wrap:balance;
+  text-shadow:0 1px 24px var(--scrim-1)}
+.hl{display:block}
+.hl-in{display:inline-block}
+/* the second line in Paper like the first, on a closer, darker shade: Paper 2 measured 2.74:1 over the sky (audit H1,
+   2026-12-01); large text needs 3:1 */
+.hl+.hl{color:var(--paper);text-shadow:0 1px 3px var(--scrim-2),0 1px 24px var(--scrim-3)}
+.js .hl-in{animation:rise 1.3s var(--ease) both}
+.js .hl:nth-child(2) .hl-in{animation-delay:.1s}
+@keyframes rise{from{translate:0 .35em;opacity:0}}
+.hero-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px 48px}
+.js .hero-foot{animation:rise 1.2s var(--ease) .3s both}
+.hero-sub{max-width:46ch;font-size:clamp(18px,1.5vw,23px);line-height:1.45;color:var(--paper);text-wrap:pretty;text-shadow:0 1px 16px var(--scrim-2)}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.hero-actions .text-link{color:var(--paper);text-shadow:0 1px 12px var(--scrim-2)}
+.hero-actions .btn{min-height:48px}
+
+/* shared: a section lead beside or under its heading, figure captions, the small title step */
+.h4{font-family:var(--serif);font-size:clamp(20px,1.6vw,25px);font-weight:var(--fw-title);line-height:1.2;letter-spacing:-.006em}
+.sec-lead{max-width:48ch;font-size:clamp(18px,1.5vw,23px);line-height:1.45;color:var(--ink-2);text-wrap:pretty}
+[data-theme="dark"] .sec-lead{color:var(--paper-2)}
+figcaption{margin-top:10px;font-size:15px;line-height:1.45;color:var(--ink-2);text-wrap:pretty}
+[data-theme="dark"] figcaption{color:var(--paper-2)}
+@media (min-width:1024px){
+  .sec-split{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:end;justify-items:stretch}
+  .sec-split .h2{grid-column:1/8;max-width:16ch}
+  .sec-split .sec-lead,.sec-split .sec-note{grid-column:8/13}
+}
+/* the stacked head (Archives, Evaluate): the lead under its title, so the four chapter heads do not all split */
+.sec-stack .h2{max-width:20ch}
+.sec-stack .sec-lead{max-width:56ch}
+
+/* ---------- the horizon edge: every boundary between night and light (hero to About, Method to Evaluate, Licences to
+   Management, Management to Contact) is cut along a real elevation transect of the Sayak hills (Copernicus DEM GLO-30,
+   tools/make-sayak.py --profiles-only, assets/sayak/profiles.json: 47.14, 47.12, 47.16 and 47.18°N). Each is painted
+   in the lower section's ground and rises from flat as the boundary scrolls up (--rise, js/main.js); a static profile
+   without motion or JS. Boundaries between two light grounds (About, Archives, Method) are straight cuts. The section
+   above an edge keeps the edge's height clear at its foot ---------- */
+.edge{position:absolute;z-index:3;left:0;right:0;top:0;height:var(--edge-h);transform:translateY(-99%);pointer-events:none}
+.edge svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 100%;transform:scaleY(var(--rise,1))}
+.edge path{fill:var(--edge-fill,#fff)}
+.about .edge,.team .edge{--edge-fill:var(--white)}
+.evaluate .edge{--edge-fill:var(--map-bg)}
+.contact .edge{--edge-fill:var(--night)}
+
+/* ---------- about: what AREMCA does, how and why; a field photograph; the four approved claims ----------
+   (the founder's signed statement was removed at the stakeholder's request, 2026-11-23; the four claims moved here
+   from the retired Services section) */
+.about{background:var(--white);color:var(--ink);padding:calc(var(--sec-t)*.8 + var(--edge-h)*.4) 0 var(--sec-b)}
+.about-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:40px;align-items:start}
+.about-text{grid-column:1/8;display:grid;gap:clamp(20px,2vw,32px)}
+/* the title fits its column on one line on desktop; where it must wrap, balance decides (audit TYP: "What / AREMCA
+   does" came from a 14ch cap, not from the column) */
+.about .h2{max-width:none}
+.about-lead{max-width:30ch;font-size:clamp(22px,2.1vw,34px);line-height:1.2;letter-spacing:-.01em;color:var(--ink);text-wrap:pretty}
+/* the page's list pattern: ruled rows, a label column and a text column, hairlines between */
+.about-how{border-top:1px solid var(--line)}
+.about-how>div{display:grid;grid-template-columns:minmax(96px,.28fr) minmax(0,1fr);gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.about-how dt{font-size:17px;font-weight:600;line-height:1.5;color:var(--ink)}
+.about-how dd{margin:0;max-width:54ch;color:var(--ink-2)}
+.about-fig{grid-column:9/13;margin:0}
+.about-fig img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-l);background:var(--surface)}
+/* Why AREMCA: the four approved claims as hairline-topped columns (the same rule as the rows above, turned on its
+   side): no fill, no radius, no shadow */
+.why{margin-top:clamp(48px,5vw,80px)}
+.why-h{margin-bottom:18px;color:var(--ink)}
+.why-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px var(--gutter)}
+.why-item{padding-top:18px;border-top:1px solid var(--line-strong)}
+.why-item p{max-width:34ch;font-size:19px;line-height:1.5;color:var(--ink-2)}
+.why-item a{color:var(--ink)}
+/* SplitText's line masks clip at the line box: padded below so descenders show, the padding taken back */
+.line-mask{padding-bottom:.16em;margin-bottom:-.16em}
+
+/* ---------- archives: what an archive is, how to read a sheet, why it matters, where the information comes from ----------
+   The sheet is shown at its own resolution (848 x 1034), never enlarged past it; four numbered keys sit on it. */
+.archives{background:var(--chalk);color:var(--ink);padding:var(--sec-t) 0 var(--sec-b)}
+.arc-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:32px;align-items:start}
+.arc-sheet{grid-column:1/6;margin:0;max-width:500px}
+.arc-scan{position:relative;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--line)}
+.arc-scan img{width:100%;height:auto}
+.arc-pin,.arc-n{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font:600 12px/1 var(--mono);font-stretch:87.5%}
+.arc-pin{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;box-shadow:0 0 0 3px rgba(255,255,255,.9)}
+.arc-read{grid-column:7/13;display:grid;gap:20px}
+.arc-key{border-top:1px solid var(--line)}
+.arc-key li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
+.arc-key p{max-width:54ch;color:var(--ink-2)}
+.arc-key b{font-weight:600;color:var(--ink)}
+.arc-note{max-width:54ch;color:var(--ink-2)}
+.arc-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px var(--gutter);margin-top:clamp(48px,5vw,80px)}
+.arc-col .h4{margin-bottom:12px}
+.arc-col p,.ticks li{font-size:18px;line-height:1.5;color:var(--ink-2)}
+.ticks{display:grid;gap:8px}
+.ticks b{font-weight:600;color:var(--ink)}
+.arc-platform{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:16px;align-items:center;margin-top:clamp(40px,4vw,64px)}
+/* the platform screen (1874 x 994) cut to its field table, the confidence column and the review chips (x 980-1760,
+   y 150-680), centred and clipped to itself; the title bar, side rail, raw JSON and toolbar fall outside */
+/* the platform screen is a picture of a panel: --r-l outside, the crop inside it at the control radius */
+.arc-screen{grid-column:5/13;grid-row:1;position:relative;container-type:size;aspect-ratio:16/9;margin:0;overflow:hidden;border-radius:var(--r-l);background:var(--night)}
+.fig-output img{position:absolute;inset:auto;max-width:none;height:auto;object-fit:fill;left:calc(4cqw - 980/780*92cqw);top:calc(50cqh - 375/780*92cqw);width:calc(1874/780*92cqw);
+  clip-path:inset(15.09% 6.08% 41% 52.29% round var(--r-s))}
+.arc-screen-cap{grid-column:1/4;grid-row:1;align-self:end;max-width:40ch;font-size:17px;line-height:1.5;color:var(--ink-2)}
+/* phones: the screen's text would fall to about 5px (audit H3), so four of its rows are set in HTML instead, at the
+   page's own sizes; wider screens show the screen itself */
+.arc-rows{display:none;width:100%;border-collapse:collapse;font-size:16px;line-height:1.4}
+.arc-rows thead th{padding:0 0 8px;font-size:14px;font-weight:600;text-align:left;color:var(--ink-2)}
+.arc-rows thead th:last-child{text-align:right}
+.arc-rows tbody th{padding:12px 12px 2px 0;font-weight:600;text-align:left;color:var(--ink);vertical-align:top}
+.arc-rows td{color:var(--ink-2)}
+.arc-rows td[lang]{font-family:var(--mono);font-size:13px}
+.arc-rows tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k c" "v v";padding-bottom:12px;border-top:1px solid var(--line)}
+.arc-rows thead tr{display:flex;justify-content:space-between}
+.arc-rows thead th:nth-child(2){display:none}
+.arc-rows tbody th{grid-area:k}.arc-rows td:nth-child(2){grid-area:v}.arc-rows td:last-child{grid-area:c;padding-top:12px;text-align:right}
+.conf{display:inline-block;padding:2px 9px;border-radius:var(--r-s);font-size:13px;font-weight:600;line-height:1.4}
+.conf-ok{background:#e1efe9;color:#1d5e4c}
+.conf-check{background:#f3e9d6;color:#7a4e0c}
+.conf-bad{background:#f6e1e3;color:var(--anomaly-deep)}
+@media (max-width:599px){
+  .arc-platform .arc-screen{display:none}
+  .arc-rows{display:table;grid-column:1/-1}
+  .arc-rows thead,.arc-rows tbody{display:block}
+}
+
+/* the sources: a compact footnote band (C2, 2026-12-02): a small title, the four platform inputs in one ruled row,
+   and one note on what else the geologists read */
+.sources{margin-top:clamp(48px,5vw,80px);padding-top:16px;border-top:1px solid var(--line-strong)}
+.src-h{font-size:17px;font-weight:600;line-height:1.4;color:var(--ink)}
+.src-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px var(--gutter);margin-top:12px}
+.src-list li{font-size:16px;line-height:1.5;color:var(--ink-2)}
+.src-list b{font-weight:600;color:var(--ink)}
+.src-note{margin-top:14px;max-width:96ch;font-size:15px;line-height:1.5;color:var(--ink-2)}
+
+/* ---------- method (#platform): three ways of measuring the ground, each with its limits, then how they combine ---------- */
+/* (its foot keeps clear the height of Evaluate's horizon edge) */
+.method{background:var(--white);color:var(--ink);padding:var(--sec-t) 0 calc(var(--sec-b) + var(--edge-h))}
+/* the three methods: remote sensing leads, its layer map beside its text (the chapter's one picture); geophysics and
+   geochemistry follow as two text columns. Each closes on its limits, one sentence on a ruled row, always open (H2) */
+.methods{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(40px,4vw,64px) var(--gutter)}
+.m-card{grid-column:span 6;display:flex;flex-direction:column;gap:14px}
+.m-lead{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:24px;align-items:center}
+.m-lead .m-fig{grid-column:1/8;margin:0}
+.m-text{grid-column:9/13;display:flex;flex-direction:column;gap:14px}
+.m-fig{margin:0 0 6px}
+/* remote sensing: Kazakhstan as a stack of mineral-map layers on a night plate, one shown at a time (the switch
+   needs JS; without it the first layer stands alone) */
+.m-layers{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:4/3;padding:clamp(12px,4%,20px);
+  background:var(--night);border-radius:var(--r-l);overflow:hidden}
+.m-maps{display:grid;flex:1;min-height:0;place-items:center}
+.m-fig .m-maps img{grid-area:1/1;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;background:none;border-radius:0;
+  opacity:0;transition:opacity .45s var(--ease)}
+.m-fig .m-maps img.is-on{opacity:1}
+.m-switch{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.no-js .m-switch{display:none}
+.m-switch button{flex:1 1 auto;min-height:32px;padding:6px 10px;border:1px solid rgba(242,245,248,.22);border-radius:999px;
+  background:transparent;color:var(--paper-2);font:500 14px/1.2 var(--serif);letter-spacing:0;cursor:pointer;
+  transition:color .2s,border-color .2s,background-color .2s}
+.m-switch button:hover{color:var(--paper);border-color:rgba(242,245,248,.5)}
+.m-switch button[aria-pressed="true"]{color:var(--night);background:var(--copper-hi);border-color:var(--copper-hi)}
+.m-switch button:focus-visible{outline:2px solid var(--copper-hi);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.m-fig .m-maps img,.m-switch button{transition:none}}
+.m-card .h3{font-size:clamp(26px,2.2vw,36px)}
+.m-card p{max-width:52ch;color:var(--ink-2)}
+.m-card .m-limit{margin-top:6px;padding-top:12px;border-top:1px solid var(--line);font-size:17px;line-height:1.5}
+.m-limit b{font-weight:600;color:var(--ink)}
+/* combining the evidence: the survey and the text on the section's own ground, no panel */
+.combine{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:28px;align-items:center;margin-top:clamp(56px,5vw,88px)}
+.combine-fig{grid-column:7/13;grid-row:1;margin:0}
+.combine-fig img{width:100%}
+.combine-text{grid-column:1/6;grid-row:1;display:grid;gap:18px}
+.combine-text>p{color:var(--ink-2)}
+/* the layers as a ledger: plain ruled rows, then the one emphasised row, the ranked target, on Brand Navy. Not boxed:
+   none of the rows is a control */
+.stack{display:grid;border-top:1px solid var(--line)}
+.stack li{display:flex;align-items:center;min-height:44px;border-bottom:1px solid var(--line);font-size:17px;font-weight:500;color:var(--ink)}
+.stack .stack-out{margin-top:12px;padding:0 14px;border-bottom:0;background:var(--navy);color:#fff}
+
+/* ---------- evaluate: why an anomaly is not yet a mine, and what the reporting codes do ----------
+   On the night chapter's ground (Map Ground), under its own horizon edge: Evaluate, the funnel and the licences read
+   as one ground with no seam. */
+.evaluate{background:var(--map-bg);color:var(--paper);padding:var(--sec-t) 0 var(--sec-b)}
+/* the six factors as the page's ruled rows (label, then text), beside the drill core; the reporting codes close the
+   chapter as one footnote band (C2, 2026-12-02) */
+.ev-body{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:32px;align-items:start}
+.factors{grid-column:1/8;border-top:1px solid var(--line-night-strong)}
+.factors>div{display:grid;grid-template-columns:minmax(150px,.36fr) minmax(0,1fr);gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--line-night)}
+.factors dt{font-size:19px;font-weight:600;line-height:1.45;color:var(--paper)}
+.factors dd{margin:0;max-width:52ch;color:var(--paper-2)}
+.codes-fig{grid-column:9/13;margin:0}
+.codes-fig img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-l)}
+.codes{max-width:96ch;margin-top:clamp(40px,4vw,64px);padding-top:16px;border-top:1px solid var(--line-night);font-size:16px;line-height:1.55;color:var(--paper-2)}
+.codes b{font-weight:600;color:var(--soft)}
+
+/* ---------- licences: the terrain map (js/licences.js, drawn by js/terrain.js) ----------
+   Static (no JS, or .lx-static when WebGL is missing): the still above the list. Live (html.js, set before the first
+   paint so the layout never changes under the visitor): the terrain fills the map, the list sits over its faded left
+   edge on wide screens, and pins and names follow the ground. */
+.licences{background:var(--map-bg);color:var(--paper);padding-top:calc(var(--hdr) + 32px);overflow:hidden}
+.licences .sec-head{margin-bottom:clamp(32px,4vw,56px)}
+/* a one-line definition under a heading, for a term the section relies on */
+.sec-note{max-width:46ch;margin:0;font-size:var(--body);line-height:1.45;color:var(--paper-2)}
+.lx{position:relative;padding-bottom:calc(var(--sec-b) + var(--edge-h))}
+/* static: the still at its own 3:2, so no edge of Kazakhstan is cropped (the still fades out at its top and bottom) */
+.lx-map{position:relative;aspect-ratio:3/2;overflow:hidden}
+/* the stills are art-directed (<picture>: names drawn at their live size for phones, tablets and wider screens); the
+   wrapper takes no part in layout */
+.lx-map picture{display:contents}
+.lx-still{width:100%;height:100%;object-fit:cover}
+.lx-map>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lx-map>canvas[hidden]{display:none}
+.lx-places,.lx-pins{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.lx-side{padding-top:28px}
+/* live, wide screens: the terrain fills the map and the four cards stand on its foot (the ground fades out under
+   them, js/licences.js); the camera frames Kazakhstan in the part above them */
+.js .lx:not(.lx-static) .lx-map{aspect-ratio:auto;height:min(76svh,760px);min-height:460px}
+.js .lx:not(.lx-static) .lx-still{display:none}
+.js .lx:not(.lx-static) .lx-side{padding-top:8px}
+@media (min-width:900px){.lx-pin span{font-size:16px;line-height:22px;top:-11px}}
+/* the four sites: cards, each the map's button for its site. Name, metals in words and the approved symbols (the
+   reference specimens and their "not from this site" captions were removed on 2026-11-11, audit LIC-02) */
+.sites{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gutter);width:100%;pointer-events:auto}
+/* each card: the licence's button (name, metals in words, the approved symbols), then its Sentinel-2 plate */
+.site-card{display:flex;flex-direction:column;overflow:hidden;border-radius:var(--r-l);background:rgba(6,20,38,.84);box-shadow:inset 0 0 0 1px var(--line-night);transition:box-shadow .4s var(--ease-q)}
+.site-card:has(.site[aria-pressed="true"]){box-shadow:inset 0 0 0 1px var(--copper-ring)}
+.site{position:relative;isolation:isolate;flex:1 0 auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr;row-gap:6px;
+  width:100%;padding:18px 16px 16px 20px;border:0;border-radius:var(--r-l) var(--r-l) 0 0;background:transparent;
+  text-align:left;cursor:pointer;color:inherit;font:inherit;transition:background-color .4s var(--ease-q)}
+.site-plate{margin:0;padding:0 12px 12px}
+/* the Sentinel-2 plate is a document: square inside its rounded card */
+.site-plate img{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--map-bg)}
+.site-plate figcaption{margin-top:8px;font:450 11.5px/1.4 var(--mono);font-stretch:87.5%;letter-spacing:.01em;color:var(--paper-2)}
+/* selected: the copper ring on the card and the copper name; no second rule or dot */
+.site[aria-pressed="true"]{background:rgba(10,30,58,.6)}
+@media (hover:hover) and (pointer:fine){.site:hover{background:rgba(12,34,64,.6)}}
+.site-n{grid-column:1;font-family:var(--serif);font-size:clamp(24px,2.1vw,34px);font-weight:var(--fw-display);line-height:1.05;letter-spacing:-.012em}
+.site-p{grid-column:1;margin-top:6px;font-size:17px;line-height:1.38;color:var(--soft);text-wrap:pretty}
+/* the approved symbols, for specialists, under the metals in words */
+.site-m{grid-column:1;font-family:var(--mono);font-stretch:87.5%;font-size:11.5px;font-weight:450;color:var(--paper-2);line-height:1.5;letter-spacing:.01em}
+.site[aria-pressed="true"] .site-n{color:var(--copper-hi)}
+.lx-foot{display:grid;gap:6px;margin-top:20px;pointer-events:auto}
+/* the map's instruction, over the cards: a plain caption */
+.approx{max-width:100%;margin:0 0 12px;font-size:15px;line-height:1.4;color:var(--paper-2);pointer-events:auto}
+/* each metal links to its story in the Metal Explorer (its #Symbol deep link); outside the licence buttons, since a link
+   cannot sit inside a button. Heavy rare earths have no single story there, so they are not linked */
+.lx-more{font-size:16px;line-height:1.7;color:var(--paper-2);pointer-events:auto}
+/* each metal is a 44px-tall target: inline, so its comma stays on its line (sweep M12), padded above and below */
+.lx-more a{position:relative;display:inline;padding-block:12px;color:var(--soft);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+/* a short name ("gold") gets a 44px-wide target, centred on the word, through the comma's space */
+.lx-more a::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:max(100%,44px);translate:-50% 0}
+.lx-more a:hover{color:var(--copper-hi)}
+/* pins: a copper dot in a ring, the site's name beside it; the selected one larger and brighter, still */
+.lx-pin{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;opacity:0;transition:opacity .6s var(--ease) calc(var(--i)*.14s)}
+.lx-in .lx-pin{opacity:1}
+.lx-pin i{position:absolute;left:-14px;top:-14px;width:28px;height:28px}
+.lx-pin i::before{content:"";position:absolute;left:9.5px;top:9.5px;width:9px;height:9px;border-radius:50%;background:var(--copper);box-shadow:0 0 0 1.5px rgba(6,20,38,.7);transition:transform .4s var(--ease),background-color .4s}
+.lx-pin i::after{content:"";position:absolute;inset:3px;box-sizing:border-box;border:1px solid var(--copper-ring);border-radius:50%;transition:transform .4s var(--ease),border-color .4s}
+.lx-pin span{position:absolute;left:16px;top:-10px;white-space:nowrap;font-size:14px;font-weight:500;line-height:20px;letter-spacing:0;color:var(--soft);
+  text-shadow:var(--halo);-webkit-text-stroke:3px rgba(4,12,22,.82);paint-order:stroke fill;opacity:0;transition:opacity .5s var(--ease),color .4s}
+.lx-named .lx-pin span{opacity:1}
+.lx-pin.flip span{left:auto;right:16px}
+.lx-pin.up span,.lx-pin.down span{left:0;translate:-50% 0}
+.lx-pin.up span{top:-36px}.lx-pin.down span{top:16px}
+.lx-named .lx-pin.mute span{opacity:0}
+.lx-pin.on i::before{background:var(--copper-hi);transform:scale(1.35)}
+/* a card and its pin light each other */
+.lx-pin.hl i::after{transform:scale(1.6);border-color:var(--copper-hi)}
+.lx-pin.hl span{color:var(--copper-hi)}
+/* the leader: a copper hairline from the lit card up to its pin (wide screens, where the cards stand on the map) */
+.lx-lead{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;opacity:0;transition:opacity .35s var(--ease-q)}
+.lx-lead.on{opacity:1}
+.lx-lead line{stroke:var(--copper-hi);stroke-width:1;vector-effect:non-scaling-stroke}
+.lx-lead circle{fill:var(--copper-hi)}
+.site.hl .site-n{color:var(--copper-hi)}
+.lx-pin.on i::after{border-color:var(--copper-hi);transform:scale(1.25)}
+.lx-pin.on span{color:var(--copper-hi)}
+.lx-focus .lx-pin:not(.on){opacity:.55}
+/* place names: small, quiet, never in copper */
+.lx-pl{position:absolute;left:0;top:0;white-space:nowrap;line-height:1;opacity:0;translate:-50% -50%;transition:opacity .6s var(--ease);
+  text-shadow:var(--halo);-webkit-text-stroke:2.5px rgba(4,12,22,.82);paint-order:stroke fill}
+.lx-named .lx-pl{opacity:1}
+.lx-named .lx-pl.off,.lx-pl.off{opacity:0;transition-duration:.2s}
+.lx-kz{font-size:13px;font-weight:600;font-stretch:var(--wd-label);letter-spacing:.32em;text-transform:uppercase;color:rgba(232,237,242,.8)}
+.lx-country{font-size:11px;font-weight:600;font-stretch:var(--wd-label);letter-spacing:.22em;text-transform:uppercase;color:var(--mist)}
+/* water upright: there is no EB Garamond italic on the page, and a slanted regular is a fake */
+.lx-water{font-size:12px;font-weight:450;font-stretch:var(--wd-label);letter-spacing:.05em;color:var(--soft);-webkit-text-stroke:3.5px rgba(4,12,22,.88);isolation:isolate}
+/* water names often fall on bright shore or salt flats: a soft shade under the whole name */
+.lx-water::before{content:"";position:absolute;inset:-7px -12px;z-index:-1;background:radial-gradient(closest-side,rgba(4,12,22,.62),rgba(4,12,22,0))}
+.lx-city{font-size:12px;font-weight:450;color:var(--soft);translate:0 -50%;padding-left:10px}
+.lx-city.flip{translate:-100% -50%;padding:0 10px 0 0}.lx-city.flip::before{left:auto;right:-2.5px}
+.lx-city::before{content:"";position:absolute;left:-2.5px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--soft);box-shadow:0 0 0 1.5px rgba(6,20,38,.6)}
+
+/* ---------- traction: the archive drawer, one folder for every prospect (js/funnel.js, 2026-12-01) ----------
+   Static (no JS, or a window too short for the stage): the heading and the full list, every caption shown. With
+   js/funnel.js (.fz-on): a tall track with a sticky 100svh stage; the canvas draws the drawer of 174 folders inside
+   .fz-frame, and the list marks the current stage: 174 prospects listed, 19 sites explored, 4 sites selected. The list
+   is a ruled ledger, no cards: each row is its figure and its label. The night ground runs on into the licences map
+   with no seam. */
+.traction{background:var(--map-bg);color:var(--paper)}
+.fz-stage{position:relative;overflow:hidden}
+.fz-plate,.fz-sites{display:none}
+.fz-ui{position:relative;z-index:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);padding-block:var(--sec-t) var(--sec-b)}
+.fz-ui .h2{grid-column:1/7;max-width:11ch;margin-bottom:clamp(28px,4vh,48px)}
+.fz-frame{display:none}
+.fz-steps{grid-column:1/8;list-style:none;margin:0;padding:0;position:relative}
+/* the stages are a ruled ledger, not boxes (DESIGN.md: lists as ruled rows). Each row: the figure hanging in its own
+   column, and the label beside it. */
+.fz-steps{--numw:clamp(112px,8.6vw,150px)}
+.fz-step{position:relative;display:grid;grid-template-columns:var(--numw) minmax(0,1fr);grid-template-areas:"n l" ". c";
+  column-gap:clamp(16px,1.6vw,28px);align-items:end;padding:clamp(12px,1.8vh,18px) 0;border-top:1px solid var(--line-night)}
+.fz-step:last-child{border-bottom:1px solid var(--line-night)}
+.fz-fig{display:contents}
+.fz-l{grid-area:l;font-family:var(--serif);font-size:17px;font-weight:500;font-stretch:var(--wd-label);letter-spacing:0;line-height:1.2;color:var(--paper-2);transition:color .4s}
+.fz-n{grid-area:n;display:block;font-family:var(--serif);font-weight:var(--fw-display);font-stretch:var(--wd-display);font-size:clamp(40px,min(5vw,8vh),80px);line-height:.9;letter-spacing:-.015em;
+  font-variant-numeric:lining-nums tabular-nums;color:var(--paper);transition:color .4s}
+/* with motion, each figure's digits (the existing text, wrapped by js/main.js) rise behind a mask when their stage
+   arrives, and stay once it has passed */
+.fz-n .d{display:inline-block}
+html.motion .fz-on .fz-n{overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+html.motion .fz-on .fz-step .fz-n .d{transition:transform .8s var(--ease) calc(var(--i,0)*70ms)}
+.fz-step[data-stage="2"] .fz-n{color:var(--copper-hi)}
+.fz-more{grid-area:c}
+.fz-c{margin:10px 0 0;max-width:42ch;font-size:17px;line-height:1.45;color:var(--paper-2)}
+
+/* the scroll-linked stage: three stages, each held for about 40% of a screen of scrolling */
+.fz-on{height:220vh;height:220svh}
+.fz-on .fz-stage{position:sticky;top:0;height:100vh;height:100svh}
+.fz-on .fz-plate{display:block;position:absolute;inset:0}
+.fz-on .fz-canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.fz-on .fz-sites{display:block;list-style:none;margin:0;padding:0}
+.fz-on .fz-sites li{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;font-size:16px;font-weight:500;line-height:20px;letter-spacing:.01em;color:var(--paper);
+  text-shadow:0 0 4px rgba(0,8,20,.95),0 0 10px rgba(0,8,20,.8)}
+.fz-on .fz-ui{height:100%;grid-template-rows:auto 1fr auto auto;padding-block:calc(var(--hdr) + clamp(16px,4vh,44px)) clamp(16px,3vh,36px)}
+/* the section title size, held down only where the pinned stage would not fit it (audit TYP-01) */
+.fz-on .fz-ui .h2{grid-row:1;margin:0;font-size:clamp(34px,8vh,var(--h2))}
+/* the field takes the stage's full height on the right, so it ends level with the stages, not above them */
+.fz-on .fz-frame{display:block;grid-column:6/13;grid-row:1/5;min-height:0}
+.fz-on .fz-steps{grid-column:1/6;grid-row:3/5;align-self:end}
+.fz-on .fz-step .fz-n{color:#7a849a}
+.fz-on .fz-step.done .fz-n{color:var(--paper-2)}
+.fz-on .fz-step.on .fz-n{color:var(--paper)}
+.fz-on .fz-step[data-stage="2"].on .fz-n{color:var(--copper-hi)}
+.fz-on .fz-step.on .fz-l{color:var(--soft)}
+/* the active stage: a copper rule over its figure */
+.fz-on .fz-step::after{content:"";position:absolute;left:0;top:-1px;width:var(--numw);height:1px;background:var(--copper-hi);transform:scaleX(0);transform-origin:0 50%;
+  transition:transform .5s cubic-bezier(.23,1,.32,1)}
+.fz-on .fz-step.on::after{transform:scaleX(1)}
+/* the active stage leads: its figure large, the others reduced */
+.fz-on .fz-step:not(.on) .fz-n{font-size:clamp(22px,min(2vw,3vh),28px)}
+.fz-on .fz-n{transition:color .4s,font-size .6s var(--ease)}
+.fz-on .fz-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.fz-on .fz-more>p{overflow:hidden;min-height:0}
+.fz-on .fz-step.on .fz-more{grid-template-rows:1fr}
+.fz-measure *{transition:none!important}
+/* the four open files are links to their licences (js/funnel.js lays them over the drawing): invisible boxes with a copper
+   focus ring; they take the pointer only once the four are out */
+.fz-files{display:none}
+.fz-on .fz-files{display:block;position:absolute;inset:0;z-index:2;pointer-events:none}
+.fz-file{position:absolute;left:0;top:0;border-radius:2px;pointer-events:none;-webkit-tap-highlight-color:transparent}
+.fz-files.on .fz-file{pointer-events:auto;cursor:pointer}
+.fz-file:focus-visible{outline:2px solid var(--copper-hi);outline-offset:4px}
+/* the place of the file under the pointer, on devices that hover */
+.fz-tip{position:absolute;left:0;top:0;z-index:3;pointer-events:none;opacity:0;padding:6px 10px 7px;border-radius:6px;white-space:nowrap;
+  background:rgba(6,20,38,.94);border:1px solid var(--line-night-strong);font:500 16px/1.25 var(--serif);color:var(--paper);
+  transition:opacity .15s cubic-bezier(.23,1,.32,1)}
+.fz-tip span{display:block;margin-top:2px;font-weight:400;color:var(--copper-hi)}
+.fz-tip.on{opacity:1}
+/* short desktop screens: the heading takes two lines so the list keeps clear of it */
+@media (min-width:900px) and (max-height:820px){
+  .fz-on .fz-ui .h2{max-width:none;padding-right:8px;font-size:clamp(34px,min(3.9vw,6.8vh),56px)}
+}
+
+/* ---------- management: the board ----------
+   One row of four portraits (in colour, owner request 2026-11-24; no zoom on hover), names at h3, roles: the three
+   executives, then, behind a hairline and under its own label, the head of the advisory board. Two by two on narrower
+   screens. (The list and the advisory block share the section's grid: the list is a subgrid.) */
+.team{background:var(--white);color:var(--ink);padding:var(--sec-t) 0 calc(var(--sec-b) + var(--edge-h))}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gutter);row-gap:56px}
+.person{position:relative}
+.person .ph{position:relative;isolation:isolate;aspect-ratio:4/5;overflow:hidden;margin-bottom:24px;border-radius:var(--r-l);background:var(--sky)}
+/* four portraits from four sittings, made to read as one set: each is cropped (--z about --o, set on its figure) so
+   heads are a similar size with the eyes near the same height. No vignette and no mask (owner decision C3) */
+.person .ph img{width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transform-origin:var(--o,50% 30%)}
+.person .h3{font-size:clamp(24px,2.2vw,34px)}
+.role{margin-top:8px;font-family:var(--serif);font-stretch:var(--wd-label);font-size:16px;font-weight:var(--fw-label);line-height:1.4;letter-spacing:0;color:var(--ink)}
+.bio{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink-2);max-width:36ch}
+.team .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gutter);row-gap:56px}
+.team .sec-head{grid-column:1/-1;margin-bottom:clamp(8px,2vw,32px)}
+.people{grid-column:1/4;grid-row:2;grid-template-columns:subgrid}
+.advisory{position:relative;grid-column:4;grid-row:2}
+.advisory::before{content:"";position:absolute;left:calc(-.5*var(--gutter) - .5px);top:0;bottom:0;width:1px;background:var(--line)}
+.person-wide{display:block}
+.person-wide .ph{margin:0 0 24px}
+.pw-text .h3{font-size:clamp(24px,2.2vw,34px)}
+/* every name keeps two lines' room (2 x the h3's 1.08 line height), so a two-line name leaves its role and bio on the
+   row's line (audit TEAM-01) */
+@media (min-width:1024px){.team .person .h3{min-height:2.16em}}
+
+/* ---------- contact: the close, on Night, the ground the page opens on ---------- */
+.contact{background:var(--night);color:var(--paper);padding-top:var(--sec-t)}
+.contact-in{display:grid;gap:clamp(56px,7vw,104px)}
+.contact-top{display:grid;justify-items:start;align-content:center;gap:var(--stack)}
+.talk{max-width:14ch;font-family:var(--serif);font-size:clamp(48px,6.6vw,104px);font-weight:var(--fw-display);font-stretch:var(--wd-display);line-height:1;letter-spacing:-.02em;color:var(--paper);text-wrap:balance}
+.mailrow{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:12px;margin-top:clamp(12px,2vw,28px)}
+.mailrow .btn-ghost{min-height:64px;padding:0 24px}
+.contact-note{max-width:44ch;font-size:clamp(18px,1.5vw,22px);line-height:1.45;color:var(--paper-2)}
+/* the footer: the mark, every credit the page owes (the map, the satellite and relief), the year */
+.foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:20px 48px;padding-block:32px 40px;border-top:1px solid var(--line-night);font-size:16px;color:var(--paper-2)}
+.foot img{width:118px}
+.credits{display:grid;gap:8px;max-width:92ch}
+.foot .credit{max-width:66ch;font-size:13px;line-height:1.55}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .menu-btn{display:block}
+  /* the menu: a night-glass panel under the capsule, on the right. It scrolls on its own when its links are taller
+     than the window (a phone held sideways, 200% zoom); the page is locked while it is open (js/main.js) and Lenis
+     leaves its wheel alone (data-lenis-prevent). The two actions wait at its foot, within thumb reach */
+  .nav-wrap{position:fixed;z-index:1;top:calc(var(--hdr) + 8px);right:var(--margin);bottom:max(12px,env(safe-area-inset-bottom));width:min(420px,calc(100vw - 2*var(--margin)));
+    visibility:hidden;opacity:0;translate:0 -8px;overflow-y:auto;overscroll-behavior:contain;border-radius:var(--r-l);background:rgba(6,20,51,.97);color:var(--paper);
+    box-shadow:inset 0 0 0 1px rgba(216,221,227,.14);
+    transition:opacity .35s var(--ease-q),translate .6s var(--ease),visibility 0s .6s}
+  .nav-wrap.open{visibility:visible;opacity:1;translate:none;transition:opacity .35s var(--ease-q),translate .6s var(--ease)}
+  .nav{flex-direction:column;align-items:stretch;gap:0;min-height:100%;justify-content:center;padding:18px 22px 22px}
+  .nav li{border-bottom:1px solid var(--line-night);opacity:0;translate:0 10px;transition:opacity .4s var(--ease-q),translate .7s var(--ease)}
+  .nav-wrap.open .nav li{opacity:1;translate:none;transition-delay:calc(var(--i,0)*45ms + 80ms)}
+  .nav li:nth-child(2){--i:1}.nav li:nth-child(3){--i:2}.nav li:nth-child(4){--i:3}.nav li:nth-child(5){--i:4}.nav li:nth-child(6){--i:5}.nav li:nth-child(7){--i:6}
+  .nav a{padding:13px 0;font-family:var(--serif);font-size:clamp(26px,5.4vw,32px);font-weight:var(--fw-display);font-stretch:var(--wd-display);letter-spacing:-.012em;line-height:1.1}
+  .nav a::after{display:none}
+  .nav li:not(:last-child) a::before{left:auto;right:2px;bottom:auto;top:50%;margin:-2px 0 0}
+  /* Contact: the one button, at the foot within thumb reach; Metal Explorer is a row like the others */
+  .nav li:last-child{margin:auto 0 0;padding-top:28px;border:0}
+  .nav li:last-child a,.site-header[data-theme="dark"] .nav li:last-child a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 18px;border-radius:var(--r-s);
+    font-family:var(--serif);font-stretch:var(--wd-label);font-size:16px;font-weight:var(--fw-label);letter-spacing:0}
+  .nav li:last-child a,.site-header[data-theme="dark"] .nav li:last-child a{background:var(--copper-hi);color:var(--night)}
+  .nav li:last-child a::before,.site-header[data-theme="dark"] .nav li:last-child a::before{background:var(--paper)}
+  @media (max-height:560px){.nav{padding-block:8px 14px}.nav a{padding:8px 0;font-size:22px}.nav li:last-child{padding-top:12px}}
+  /* the open menu is always on the night ground, whichever ground the header was on: its focus ring is the copper one */
+  .site-header.menu-open{color:var(--paper);--focus:#e5a16d;pointer-events:auto}
+  .site-header.menu-open .logo-navy{opacity:0}.site-header.menu-open .logo-paper{opacity:1}
+  .site-header.menu-open .hdr-in::before{background:var(--scrim-4);box-shadow:inset 0 0 0 1px rgba(216,221,227,.14)}
+  /* the page behind the open menu dims; a click on it closes the menu (js/main.js) */
+  .site-header::after{content:"";position:fixed;inset:0;z-index:-2;background:rgba(3,10,29,.5);opacity:0;visibility:hidden}
+  .site-header.menu-open::after{opacity:1;visibility:visible}
+}
+@media (max-width:1023px){
+  .about-text{grid-column:1/-1}
+  .about-fig{grid-column:1/-1;max-width:560px}
+  .why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .arc-sheet,.arc-read{grid-column:1/-1}
+  .arc-sheet{max-width:520px}
+  .arc-platform .arc-screen,.arc-screen-cap{grid-column:1/-1;grid-row:auto}
+  .combine-fig,.combine-text{grid-column:1/-1;grid-row:auto}
+  .factors,.codes-fig{grid-column:1/-1}
+  .codes-fig{max-width:560px}
+  .codes-fig img{aspect-ratio:4/3}
+  .m-lead .m-fig,.m-text{grid-column:1/-1}
+  .src-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:899px){
+  .arc-cols{grid-template-columns:1fr}
+  .m-card{grid-column:1/-1}
+  .m-card p,.m-lead .m-fig{max-width:640px}
+  .hero-foot{grid-template-columns:1fr}
+  .fz-ui .h2,.fz-steps{grid-column:1/-1}
+  .fz-on{height:210svh}
+  .fz-on .fz-ui{display:flex;flex-direction:column;padding-block:calc(var(--hdr) + 12px) 12px}
+  /* the chapter title on the display scale (42px phones, 63px tablets), held down only on short screens */
+  .fz-on .fz-ui .h2{font-size:min(var(--h2),6.2svh);max-width:14ch}
+  .fz-on .fz-frame{flex:1 1 auto;min-height:24svh;margin:28px calc(-1*var(--margin)) 8px}
+  .fz-on .fz-steps{align-self:stretch}
+  .fz-steps{--numw:clamp(76px,22vw,104px)}
+  .fz-on .fz-step{padding:9px 0}
+  .fz-on .fz-n{font-size:clamp(34px,10vw,52px)}
+  .fz-on .fz-c{margin-top:4px;font-size:14px}
+  .js .lx:not(.lx-static) .lx-map{height:min(72svh,max(380px,118vw));min-height:0;max-height:720px}
+  .js .lx:not(.lx-static) .lx-side{padding-top:24px}
+  .sites{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* two by two, and the advisory board on its own row under its label, so the advisor is never read as one of the
+     executives (audit MOB-01) */
+  .team .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:80px}
+  .people{grid-column:1/-1;grid-row:2/4;grid-template-rows:subgrid;row-gap:inherit}
+  .advisory{grid-column:1;grid-row:4}
+  .advisory::before{display:none}
+}
+@media (max-width:899px) and (max-height:720px){
+  /* short screens: smaller figures, so the stage still holds every line */
+  .fz-steps{--numw:58px}
+  .fz-on .fz-step{padding:6px 0;column-gap:12px}
+  .fz-on .fz-n{font-size:26px}
+  .fz-on .fz-step:not(.on) .fz-n{font-size:20px}
+  .fz-on .fz-l{font-size:14px}
+  .fz-on .fz-c{font-size:13px;line-height:1.38}
+}
+@media (max-width:899px) and (max-height:600px){
+  /* the shortest phones (an iPhone SE's browser window): the rows and the field sit closer */
+  .fz-on .fz-step{padding:4px 0}
+  .fz-on .fz-frame{min-height:22svh;margin:14px calc(-1*var(--margin)) 4px}
+}
+@media (max-width:599px){
+  :root{--cap-top:12px;--cap-h:54px;--body:17px}
+  .hdr-in{padding:0 5px 0 16px}
+  .brand,.brand .logo{width:108px}
+  /* the hero on a phone: the tall crop, the headline in the sky, the summary and the actions stacked at the foot */
+  .hero-img{object-position:50% 60%}
+  .hero::before{background:linear-gradient(180deg,var(--scrim-4) 0%,var(--scrim-3) 24%,var(--scrim-1) 38%,transparent 52%,transparent 58%,var(--scrim-2) 76%,var(--scrim-4) 100%)}
+  /* the summary's own shade: on short phones the foot rises onto the sunlit horizon, where the gradient above is clear
+     (audit 2026-11-24: 1.5:1 at 360x740), so the shade follows the text rather than a share of the photograph */
+  .hero-foot{position:relative;isolation:isolate}
+  .hero-foot::before{content:"";position:absolute;z-index:-1;inset:-56px calc(-1 * var(--margin)) 0;pointer-events:none;
+    background:linear-gradient(180deg,transparent,var(--scrim-3) 56px,var(--scrim-3) calc(100% - 32px),transparent)}
+  .about-lead{line-height:1.3}
+  .hero-h{font-size:clamp(34px,min(10.4vw,6.6svh),54px)}
+  .hero-sub{font-size:16px}
+  .hero-actions{flex-direction:column}
+  .hero-actions .btn{min-height:50px}
+  .about-how>div{grid-template-columns:1fr}
+  .why-grid,.src-list{grid-template-columns:1fr}
+  .factors>div{grid-template-columns:1fr}
+  .arc-key li{gap:12px}
+  /* phones: the field photograph at 4:3 and the map only as tall as the country needs, so neither leaves dead space */
+  .about-fig img{aspect-ratio:4/3}
+  .js .lx:not(.lx-static) .lx-map{height:min(60svh,max(320px,94vw))}
+  /* phones: two up, so the board is one screen of faces, not three */
+  .team .wrap{column-gap:14px;row-gap:64px}
+  .person .ph{margin-bottom:16px}
+  .person .h3,.pw-text .h3{font-size:21px;line-height:1.08;letter-spacing:-.008em}
+  .person .role{font-size:13px}
+  .person .bio{font-size:15px;line-height:1.4}
+  .sites{grid-template-columns:1fr}
+  .mailrow .btn{width:100%}
+  .btn-xl{font-size:21px}
+  .foot{grid-template-columns:1fr}
+}
+@media (max-height:380px){:root{--cap-top:8px;--cap-h:46px}}
+@media (max-width:599px) and (max-height:600px){
+  /* very short narrow windows: a compact foot, the two actions side by side */
+  .hero-in{gap:16px;padding-bottom:12px}
+  .hero-sub{font-size:14px;line-height:1.35}
+  .hero-actions{flex-direction:row;gap:6px}
+  .hero-actions .btn{min-height:44px;padding:0 10px;gap:8px;font-size:13px;font-stretch:100%}
+}
+@media (min-width:600px) and (max-width:1023px) and (min-height:561px){
+  /* tablets: type set for the tablet, not a phone's stretched (titles about 58px at 768) */
+  :root{--h2:clamp(48px,7.6vw,72px);--say:clamp(32px,5.2vw,48px)}
+  .hero-h{font-size:clamp(46px,min(8vw,9svh),88px)}
+}
+@media (max-height:560px) and (min-width:600px){
+  /* short landscape windows: a smaller headline and a compact foot */
+  .hero-h{font-size:clamp(28px,min(5.4vw,9svh),64px)}
+  .hero-in{gap:12px;padding-top:calc(var(--hdr) + 8px);padding-bottom:12px}
+  .hero-sub{font-size:15px}
+  .hero-actions .btn{min-height:44px}
+}
+
+/* reduced motion: everything is shown in its final state; no smooth scroll, scrub or loops. Transitions are 0s,
+   not a token .01ms: any duration turns every property change into a transition (transition-property defaults to
+   all), and the old value then shows for a frame, e.g. navy links on the dark header after a theme swap. */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+  .js .hero-img,.js .hl-in,.js .hero-foot{animation:none}
+}

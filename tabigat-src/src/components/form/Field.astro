@@ -1,0 +1,29 @@
+---
+/**
+ * Field (DESIGN_SYSTEM.md §17.7): visible label (or legend for a group), the
+ * control (slot), optional hint, and an error message that is hidden until
+ * shown by script — errors are text, never colour alone.
+ */
+interface Props {
+  label: string;
+  /** id of the control the label points at (omit when `group`). */
+  for?: string;
+  /** Render as fieldset + legend (checkbox groups, radio groups). */
+  group?: boolean;
+  hint?: string;
+  error?: string;
+  /** Key the script uses to show the error: [data-error-for="key"]. */
+  errorKey?: string;
+  class?: string;
+}
+const { label, for: htmlFor, group = false, hint, error, errorKey, class: className } = Astro.props;
+const Tag = group ? 'fieldset' : 'div';
+const labelClass = 'p-0 text-ui-s font-medium';
+---
+
+<Tag class:list={['m-0 grid min-w-0 gap-2 border-0 p-0', className]}>
+  {group ? <legend class={labelClass}>{label}</legend> : <label class={labelClass} for={htmlFor}>{label}</label>}
+  <slot />
+  {hint && <p class="text-ui-s text-(--text-3)">{hint}</p>}
+  {error && <p class="text-ui-s text-(--error)" data-error-for={errorKey} hidden>{error}</p>}
+</Tag>

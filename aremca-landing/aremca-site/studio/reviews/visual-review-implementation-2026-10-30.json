@@ -1,0 +1,290 @@
+{
+ "version": 1,
+ "runId": "e89c55d9-dec5-469b-8c88-67373ce14088",
+ "reviewer": "An independent Claude agent with a fresh context (not the implementing agent); three rounds, 2026-10-30",
+ "method": "independent-agent",
+ "verdict": "pass",
+ "summary": "Round 3 (run e89c55d9). R-7 is fixed. Re-tested exactly as reproduced (720x450@2, 844x390 and 568x320, motion on, scroll to y=1200, menu opened by keyboard after 0, 150 and 1000 ms), the menu now always opens at its top. 'About us' is focused and fully visible below the bar with its whole yellow ring. R-1 still holds: every link is reached by Tab and by the wheel, clear of the bar. Nothing else in the menu regressed: Escape closes it and returns focus to the menu button, the page unlocks, and links chosen from a scrolled menu work by Enter and by click or tap. All 36 captures are pixel-identical to round 2, apart from the Metal Explorer's randomly placed 3D background shapes. All five manual checks pass. R-1, R-2, R-3, R-6 and R-7 are resolved. R-4 and R-5 remain open as preferences only, so there is no open defect. Before/after: Against round 2 (run fc7dd8ad), after pixel-comparing every tile: the 26 home captures are identical (0-6 differing pixels), so the openMenu() change does not alter the page in any captured state. The 10 Metal Explorer captures differ only in the randomly placed 3D shapes in the hero background. Against the original before/after sheets there are still no visual regressions; the dark navy system, typography and layout are preserved.",
+ "captures": [
+  {
+   "id": "home-1920-no-preference-initial",
+   "sha256": "a222f5d83c547281e90b9bc6c83617b1f42ffcdfd412dd363cdd6c21b15a9501",
+   "observation": "Hero, descriptor chip and both buttons (See the four sites / How we find targets) sit cleanly on the photo; About heading 'What AREMCA does', cross-section with caption 01, Platform (Read step), funnel (174 lit, 19, 4), Licences list beside a dim map, Services ledger, Management and advisory board all lay out inside the centred column with no overlap or overflow. Long dark gaps are the sticky runways. The no-preference full-page capture ends in a ~950px pale band where Contact should be; live (checked at 1440x900, where the page is 14479px against a 15586px capture) and Contact/footer render fully, so this is the known full-page artifact. Round 3: re-tiled and pixel-compared with round 2. Identical (0-6 differing pixels), so the openMenu() change has no visible effect in the captures."
+  },
+  {
+   "id": "home-1920-no-preference-licence-selected",
+   "sha256": "9e547c2b815f910bbae4f5d9cdb57bdbddb37bb23acbac0aaa79b265f297be79",
+   "observation": "Same page with Kyzylsay selected: the map is zoomed to Kyzylsay with its pin and label, Ishimski/Astana/KAZAKHSTAN labels placed without collisions, Kyzylsay highlighted in the list. Funnel captured at its 19 stage (scroll position). No layout defects; foot band is the known artifact. Round 3: re-tiled and pixel-compared with round 2. Identical (0-6 differing pixels), so the openMenu() change has no visible effect in the captures."
+  },
+  {
+   "id": "home-1920-reduce-initial",
+   "sha256": "1b404698034576b79588c6d9f08391373ad460f7d16c582686f936d4a8a5bcf3",
+   "observation": "Reduced-motion page is shorter (14741px) and every section is present through Contact and footer; map shows labels and border, platform shows all three steps stacked with images. No overlap, clipping or overflow seen at overview scale. Round 3: re-tiled and pixel-compared with round 2. Identical (0-6 differing pixels), so the openMenu() change has no visible effect in the captures."
+  },
+  {
+   "id": "home-1920-reduce-licence-selected",
+   "sha256": "8adebc09295501092fb62c69e226508352d0a81984176327d86f79981f15148c",
+   "observation": "Kyzylsay selected under reduced motion: map cut to Kyzylsay, row highlighted, funnel above shows 4 Priority sites with the four names. The fixed header and a focused 'Skip to content' chip appear mid-page; that is the fixed header captured at the scroll offset plus harness focus (a real mouse click does not reveal the skip link), not a page defect. Round 3: re-tiled and pixel-compared with round 2. Identical (0-6 differing pixels), so the openMenu() change has no visible effect in the captures."
+  },
+  {
+   "id": "home-1440-no-preference-initial",
+   "sha256": "65062ea618b083ba062b6f13b7b47c620781703b863c4a0402d7109fd7e756d7",
+   "observation": "Hero headline, descriptor chip and buttons are legible over the photo; nav order About us, Platform, Licences, Services, Management, Metal Explorer, Contact us. About caption 01 'Below the valley' sits under the cross-section, Platform shows step 01 Read beside the archive map, funnel 174/19/4 list, Licences with definition line and Metal Explorer links, Services, team portraits. Licence map labels are not yet drawn (entrance plays on view; verified live). The no-preference full-page capture ends in a ~950px pale band where Contact should be; live at 1440x900 the page is 14479px (capture 15586px) and Contact/footer render fully, so this is the known full-page artifact. Round 3: re-tiled and pixel-compared with round 2. Identical (0-6 differing pixels), so the openMenu() change has no visible effect in the captures."
+  },
+  {
+   "id": "home-1440-no-preference-licence-selected",
+   "sha256": "2683049f3b3e096a7b1dac31290cf3bd3afe547f9b27eda34b5d4d227157c1b7",
+   "observation": "Kyzylsay selected: map zoomed with the Kyzylsay pin and Ishimski label, list row in copper, funnel above at stage 19. Layout intact, text readable; the Kazakhstan border and labels render. Round 3: re-tiled and pixel-compared with round 2. Identical (0-6 differing pixels), so the openMenu() change has no visible effect in the captures."
+  },
+  {
+   "id": "home-1440-reduce-initial",
+   "sha256": "db442941390af2662a33aad96f4cfed82260d581ff03ae22a5e0d679fd3cb8da",
+   "observation": "Reduced motion: platform shows all three steps (Read, Combine, Choose) with their images stacked; funnel list at 174 with the plate; Licences map with all labels and border; Services, Management, Contact 'Let's talk.', footer credits. No defects. Round 3: re-tiled and pixel-compared with round 2. Identical (0-6 differing pixels), so the openMenu() change has no visible effect in the captures."
+  },
+  {
+   "id": "home-1440-reduce-licence-selected",
+   "sha256": "fb44cf7c6a2ae95d9e2860faa4d0121d7aa85e41fe75bbb8b508d76301558b70",
+   "observation": "Kyzylsay selected with reduced motion; funnel above shows '4 Priority sites — Sayak, Kyzylsay, Tleumbet and Ishimski.' The fixed header and focused skip chip appear mid-page (full-page/harness artifact). Map, list and links readable. Round 3: re-tiled and pixel-compared with round 2. Identical (0-6 differing pixels), so the openMenu() change has no visible effect in the captures."
+  },
+  {
+   "id": "home-768-no-preference-initial",
+   "sha256": "9acaef56c69d795e60a3712bafad47bf8c13714cdacabc3ec24cc4a36e4d131e",
+   "observation": "Tablet: menu button replaces the nav; hero descriptor on one line with both buttons and LONDON · ASTANA; About text then cross-section and caption; platform images full width with captions; funnel heading, plate and list; Licences map above a two-column site list; Services ledger; three-up team grid and advisory card; Contact and footer complete. No overlap or overflow. Round 3: re-tiled and pixel-compared with round 2. Identical (0-6 differing pixels), so the openMenu() change has no visible effect in the captures."
+  },
+  {
+   "id": "home-768-no-preference-menu-open",
+   "sha256": "15e0a18ac24ac126b9b81aed323d7a43eecf531555fa8497dc677e31140d2111",
+   "observation": "Open menu: Night overlay with paper logo and close icon, seven large links with hairline dividers, all within the 1100px crop; nothing behind bleeds through. Round 3: re-tiled and pixel-compared with round 2. Identical (0-6 differing pixels), so the openMenu() change has no visible effect in the captures. The open menu at this height still shows all seven links centred, with the close icon."
+  },
+  {
+   "id": "home-768-no-preference-licence-selected",
+   "sha256": "6d4a0e225e3e485c31aa0316f36240a18396518a96e17e65304118a4afb9c01d",
+   "observation": "Kyzylsay selected: map zoomed and labelled, Kyzylsay copper in the two-column list. The fixed header and focused skip chip are drawn mid-page over the licence intro (capture artifact). Round 3: re-tiled and pixel-compared with round 2. Identical (0-6 differing pixels), so the openMenu() change has no visible effect in the captures."
+  },
+  {
+   "id": "home-768-reduce-initial",
+   "sha256": "89c8b2e8071b2ae1f260b83b745d8b2c1f80be301080bcdb5a764f8d46ffb296",
+   "observation": "Reduced motion at 768: all sections present, map labelled, platform steps stacked, funnel list visible; same layout as no-preference, no defects at overview scale. Round 3: re-tiled and pixel-compared with round 2. Identical (0-6 differing pixels), so the openMenu() change has no visible effect in the captures."
+  },
+  {
+   "id": "home-768-reduce-menu-open",
+   "sha256": "1582613c3735499abd657940983a897db2df5d4f6dca12f0525a9c985bc180b8",
+   "observation": "Menu open identical to no-preference: seven links, close button, Night ground; readable. Round 3: re-tiled and pixel-compared with round 2. Identical (0-6 differing pixels), so the openMenu() change has no visible effect in the captures. The open menu at this height still shows all seven links centred, with the close icon."
+  },
+  {
+   "id": "home-768-reduce-licence-selected",
+   "sha256": "6513248fe1713a58fa49a923c360c3028c6a70985d5727bef7fb75846e69521c",
+   "observation": "Same as the no-preference selected state; header/skip chip appear mid-page (artifact) and the skip chip partly covers 'A licence is government permission...' only in this capture. Round 3: re-tiled and pixel-compared with round 2. Identical (0-6 differing pixels), so the openMenu() change has no visible effect in the captures."
+  },
+  {
+   "id": "home-390-no-preference-initial",
+   "sha256": "a35d67774f02c93be78181dc3980f2c5d33eeaa96c3988ca424d7344d9fe5946",
+   "observation": "Phone: headline fits two lines, descriptor chip and two full-width buttons; About heading and lead, cross-section with 250 m scale and caption 01; platform images above Read/Combine/Choose captions with expanded acronyms; funnel plate and list; Licences heading/definition, site list with metals in words and Metal Explorer links; Services, stacked portraits, Contact two-column details, footer. Map labels not yet drawn (on-view entrance). No overflow. Round 3: re-tiled and pixel-compared with round 2. Identical (0-6 differing pixels), so the openMenu() change has no visible effect in the captures."
+  },
+  {
+   "id": "home-390-no-preference-menu-open",
+   "sha256": "0994a1c225705abd267aaf4a3296e20b7b8b82a45221932928e15206899f6074",
+   "observation": "Menu open: logo, close icon, seven links at large size with dividers; ample space, readable. Round 3: re-tiled and pixel-compared with round 2. Identical (0-6 differing pixels), so the openMenu() change has no visible effect in the captures. The open menu at this height still shows all seven links centred, with the close icon."
+  },
+  {
+   "id": "home-390-no-preference-licence-selected",
+   "sha256": "db3c8589f8299017e808c3205ae194b2d7fdddfae68d6e0f040e3a8bc28e6131",
+   "observation": "Kyzylsay selected: map zoomed with Kyzylsay and Ishimski labels; list row copper; text legible. Round 3: re-tiled and pixel-compared with round 2. Identical (0-6 differing pixels), so the openMenu() change has no visible effect in the captures."
+  },
+  {
+   "id": "home-390-reduce-initial",
+   "sha256": "61ce7c4e5b774f69dd612344a5f24bf4419b1b8b0af4cbd324ac3af7747cc104",
+   "observation": "Reduced motion phone: identical length; map shows RUSSIA/Kyzylsay/Ishimski/Tleumbet/Sayak/Almaty labels without collisions, funnel plate settled, everything through the footer present. Round 3: re-tiled and pixel-compared with round 2. Identical (0-6 differing pixels), so the openMenu() change has no visible effect in the captures."
+  },
+  {
+   "id": "home-390-reduce-menu-open",
+   "sha256": "ba96fd56a03381d5a69593cb7b130ccf2088033b9963d1716ff287581da2ef10",
+   "observation": "Menu open, same as no-preference; fine. Round 3: re-tiled and pixel-compared with round 2. Identical (0-6 differing pixels), so the openMenu() change has no visible effect in the captures. The open menu at this height still shows all seven links centred, with the close icon."
+  },
+  {
+   "id": "home-390-reduce-licence-selected",
+   "sha256": "67fc1603e533865e27acdca31462ff3d328bb6108569a88de89d73b42ca0de6c",
+   "observation": "Kyzylsay selected; identical to no-preference selected crop; fine. Round 3: re-tiled and pixel-compared with round 2. Identical (0-6 differing pixels), so the openMenu() change has no visible effect in the captures."
+  },
+  {
+   "id": "home-375-no-preference-initial",
+   "sha256": "79eb7d5ccbae7398ffa02e7ff82672f3db05d351507803f0fdb98ac3f6a4591c",
+   "observation": "375 phone: headline and buttons fit; About, cross-section, platform, funnel list, Licences, Services, team, Contact and footer all present; long blank stretches are the sticky runways. No clipping or horizontal overflow. Round 3: re-tiled and pixel-compared with round 2. Identical (0-6 differing pixels), so the openMenu() change has no visible effect in the captures."
+  },
+  {
+   "id": "home-375-no-preference-menu-open",
+   "sha256": "2cb9cc181dd2df8b7b78152ed4119790baebc8a132bec07febf9d427170d7e92",
+   "observation": "Menu open at 375: seven links fit with room to spare; close icon and logo clear. Round 3: re-tiled and pixel-compared with round 2. Identical (0-6 differing pixels), so the openMenu() change has no visible effect in the captures. The open menu at this height still shows all seven links centred, with the close icon."
+  },
+  {
+   "id": "home-375-no-preference-licence-selected",
+   "sha256": "49dcc48bdc2be269792da0a935855e7aef465cb118b653c20085110f863cdf1b",
+   "observation": "Kyzylsay selected: map zoom with labels, list row highlighted; fine. Round 3: re-tiled and pixel-compared with round 2. Identical (0-6 differing pixels), so the openMenu() change has no visible effect in the captures."
+  },
+  {
+   "id": "home-375-reduce-initial",
+   "sha256": "2d73ecbd3b7827edeaaf9a71a26e62da7a2aeb23d189e0f44f112a39ebe41fd1",
+   "observation": "Reduced motion 375: all content in final states, map labels drawn, funnel settled; no defects. Round 3: re-tiled and pixel-compared with round 2. Identical (0-6 differing pixels), so the openMenu() change has no visible effect in the captures."
+  },
+  {
+   "id": "home-375-reduce-menu-open",
+   "sha256": "5abce8abeef588b95cf0fc8b67023efe8adbdcbb9905e1c8194023e866cffded",
+   "observation": "Same menu as no-preference; fine. Round 3: re-tiled and pixel-compared with round 2. Identical (0-6 differing pixels), so the openMenu() change has no visible effect in the captures. The open menu at this height still shows all seven links centred, with the close icon."
+  },
+  {
+   "id": "home-375-reduce-licence-selected",
+   "sha256": "3f9996603a67b225ea4aa664cdc03c0fe823a8573b78b0fe163dd19a395838c0",
+   "observation": "Same selected state as no-preference; fine. Round 3: re-tiled and pixel-compared with round 2. Identical (0-6 differing pixels), so the openMenu() change has no visible effect in the captures."
+  },
+  {
+   "id": "metal-explorer-1920-no-preference-initial",
+   "sha256": "27c4ab3d103340af5c5402c57644d643e881150f38c269b5f7abb08a99635389",
+   "observation": "Explorer header (logo | Metal Explorer, Highlights, Periodic table, AREMCA home); hero H1 'Metal Explorer' with 118/94 stats, copper atom, quick-pick symbols and Motion on; highlight cards; full periodic table with NdPr mix tile, family legend, 'Pick any element to begin' panel and footer. No defects. Round 3: re-tiled and pixel-compared with round 2. Only the hero's floating 3D shapes moved (0.04-2.3% of pixels), and I looked again at the 768 and 390 tiles to confirm the header, list and table are unchanged."
+  },
+  {
+   "id": "metal-explorer-1920-reduce-initial",
+   "sha256": "8617e51c28979ee832a55e46d920dcff45b0081ccdc71fdfffd8d2a606a9d424",
+   "observation": "Same layout with 'Animations are paused by your device's reduced-motion setting. Play animations' and Motion off; fine. Round 3: re-tiled and pixel-compared with round 2. Only the hero's floating 3D shapes moved (0.04-2.3% of pixels), and I looked again at the 768 and 390 tiles to confirm the header, list and table are unchanged."
+  },
+  {
+   "id": "metal-explorer-1440-no-preference-initial",
+   "sha256": "0333ee9fe7002c509c30d005b21d04bde30fb8fc681e0ff75c7a7bc1de28102b",
+   "observation": "Hero, highlights carousel with arrows, periodic table and legend all aligned; table cells readable; footer with Sources. No defects. Round 3: re-tiled and pixel-compared with round 2. Only the hero's floating 3D shapes moved (0.04-2.3% of pixels), and I looked again at the 768 and 390 tiles to confirm the header, list and table are unchanged."
+  },
+  {
+   "id": "metal-explorer-1440-reduce-initial",
+   "sha256": "538792fe60491b73a5d7cf5ef6c7f84b61629f2c363a56f263c7869a6eac4731",
+   "observation": "Reduced-motion notice and Motion off shown under the quick-pick; otherwise identical; fine. Round 3: re-tiled and pixel-compared with round 2. Only the hero's floating 3D shapes moved (0.04-2.3% of pixels), and I looked again at the 768 and 390 tiles to confirm the header, list and table are unchanged."
+  },
+  {
+   "id": "metal-explorer-768-no-preference-initial",
+   "sha256": "c25fcc31b7bef469de050c521eee51a202dfbaf71eac2b6e1bbdfe4f2c2b1a2f",
+   "observation": "Tablet keeps the full table (scaled) with a 3-column legend; header nav fits; hero atom large; fine. Round 3: re-tiled and pixel-compared with round 2. Only the hero's floating 3D shapes moved (0.04-2.3% of pixels), and I looked again at the 768 and 390 tiles to confirm the header, list and table are unchanged."
+  },
+  {
+   "id": "metal-explorer-768-reduce-initial",
+   "sha256": "e49b631ebfa7b07a36f6fb785da51cf207c43d6d32be87a249d6266e24f88652",
+   "observation": "Same with reduced-motion notice; fine. Round 3: re-tiled and pixel-compared with round 2. Only the hero's floating 3D shapes moved (0.04-2.3% of pixels), and I looked again at the 768 and 390 tiles to confirm the header, list and table are unchanged."
+  },
+  {
+   "id": "metal-explorer-390-no-preference-initial",
+   "sha256": "53e951fb5ec6a68ba1ab7f62b2273268b5ad43d8f33b226dedcb3e6fc0e799ff",
+   "observation": "Phone: header shows Highlights, Table and a visible '← AREMCA' home link; H1 on one line; atom, quick-pick wraps to two rows; highlight cards scroll sideways; 'Element list / Full table' toggle with 'Find an element' search, a contained list of 44px rows, legend and detail prompt. The list count reads 'All 118 elements, plus NdPr oxide. Type to narrow the list.', which agrees with the hero. Round 3: re-tiled and pixel-compared with round 2. Only the hero's floating 3D shapes moved (0.04-2.3% of pixels), and I looked again at the 768 and 390 tiles to confirm the header, list and table are unchanged."
+  },
+  {
+   "id": "metal-explorer-390-reduce-initial",
+   "sha256": "727b8d7de52b74883eefbd35cc4c55baed919e5b64d8e2fe3b1fbcb3918fd2fd",
+   "observation": "Same as no-preference with the reduced-motion notice. The list count reads 'All 118 elements, plus NdPr oxide. Type to narrow the list.', which agrees with the hero. Round 3: re-tiled and pixel-compared with round 2. Only the hero's floating 3D shapes moved (0.04-2.3% of pixels), and I looked again at the 768 and 390 tiles to confirm the header, list and table are unchanged."
+  },
+  {
+   "id": "metal-explorer-375-no-preference-initial",
+   "sha256": "372a43aed0f20ed97bb6c2655bfda363ec694ed30656eb493e4cbb04a56b2fb6",
+   "observation": "375: header links and home link fit, H1, stats, list and legend readable; quick-pick wraps 7+3. The list count reads 'All 118 elements, plus NdPr oxide. Type to narrow the list.', which agrees with the hero. Round 3: re-tiled and pixel-compared with round 2. Only the hero's floating 3D shapes moved (0.04-2.3% of pixels), and I looked again at the 768 and 390 tiles to confirm the header, list and table are unchanged."
+  },
+  {
+   "id": "metal-explorer-375-reduce-initial",
+   "sha256": "801dc5e0bea1c1fd6c120b478fe09268a8e9263c891605f000be73157711e1f9",
+   "observation": "Same with reduced-motion notice; fine. The list count reads 'All 118 elements, plus NdPr oxide. Type to narrow the list.', which agrees with the hero. Round 3: re-tiled and pixel-compared with round 2. Only the hero's floating 3D shapes moved (0.04-2.3% of pixels), and I looked again at the 768 and 390 tiles to confirm the header, list and table are unchanged."
+  }
+ ],
+ "findings": [
+  {
+   "id": "R-1",
+   "type": "defect",
+   "severity": "medium",
+   "status": "resolved",
+   "description": "Round 1: the open mobile menu could not scroll, so links were off screen and one sat over the logo in short windows. Round 2, checked live: .nav-wrap has overflow-y:auto. At 720x450@2 (scrollHeight 434, clientHeight 374), 844x390@3 (434/314) and 568x320@2 (434/244), Tab reaches all seven links and Close menu, and each focused link sits wholly between the bar (76px) and the bottom of the window. The wheel scrolls the menu (scrollTop 60/120/190) while the page stays at 600. Links are 24px under 560px tall. None is drawn over the bar; scrolled links pass under it. Escape closes the menu, focus returns to the button, and page scrolling comes back. A link chosen from a scrolled menu goes to its section. At 390x844 and 768x1024 the list is still centred and does not scroll (regression check). One edge case remains, R-7. Round 3: still holds after the openMenu() change. At 720x450@2, 844x390 and 568x320@2, Tab reaches all seven links and Close menu, each fully clear of the bar and the bottom of the window. The wheel scrolls the menu to its maximum (60/120/190px) while the page stays at y=1200.",
+   "where": "http://127.0.0.1:4317/ menu open at 720x450@2, 844x390, 568x320@2 (review/manual3/r1-*-wheel.png)"
+  },
+  {
+   "id": "R-2",
+   "type": "defect",
+   "severity": "low",
+   "status": "resolved",
+   "description": "Round 1: the Metal Explorer header was 339px wide at 320. Round 2: the document is 320px at 320, and also equal to the width at 340, 360, 374, 375 and 390. Under 375 the logo is drawn 18px tall; '← AREMCA home' ends at 319px and is fully visible, with its focus ring showing. At 375 and up the logo is 22px as before. The only element past the edge is DIV.tip at -9..9px, a hidden tooltip that does not change the document width, the same as in round 1.",
+   "where": "http://127.0.0.1:4317/metal-explorer/index.html at 320x640@2 (review/manual2/exp320-t3500.png, exp320-focus2.png)"
+  },
+  {
+   "id": "R-3",
+   "type": "defect",
+   "severity": "low",
+   "status": "resolved",
+   "description": "Round 1: the list said 'All 119 elements' under a hero that says 118. Round 2: live at 320-390 and in the 390/375 captures it reads 'All 118 elements, plus NdPr oxide. Type to narrow the list.', which agrees with the hero.",
+   "where": "metal-explorer-390-*-initial, metal-explorer-375-*-initial; live at 390x844"
+  },
+  {
+   "id": "R-4",
+   "type": "preference",
+   "severity": "low",
+   "status": "open",
+   "description": "Unchanged by design: when an element story opens, the focus box on its heading runs into the eyebrow line above it.",
+   "where": "http://127.0.0.1:4317/metal-explorer/index.html#Nb at 1440x900"
+  },
+  {
+   "id": "R-5",
+   "type": "preference",
+   "severity": "low",
+   "status": "open",
+   "description": "Unchanged by design: with reduced motion, GSAP ScrollTrigger's idle rAF loop still runs. Re-checked: no animations are running and two screenshots 1.2 s apart in the funnel are identical. Round 3: unchanged. Under reduced motion, getAnimations() reports nothing running and screenshots 1.2 s apart are identical at 1440 and 390.",
+   "where": "http://127.0.0.1:4317/ at 1440x900, reducedMotion reduce"
+  },
+  {
+   "id": "R-6",
+   "type": "preference",
+   "severity": "low",
+   "status": "resolved",
+   "description": "Round 1: stale passages. Round 2: in studio/design/DESIGN.md, the About motion paragraph now says the captions take turns in one sticky slot and the section is about 2.5-2.7 screens, and the reduced-motion list says three settled funnel states. REFERENCE_ANALYSIS.md has a 'Superseded (2026-10-30)' bullet on the removed US$100M+. IMPLEMENTATION.md records round 1.",
+   "where": "studio/design/DESIGN.md (Motion), studio/design/REFERENCE_ANALYSIS.md (Cycle 10), studio/plans/IMPLEMENTATION.md (last section)"
+  },
+  {
+   "id": "R-7",
+   "type": "defect",
+   "severity": "low",
+   "status": "resolved",
+   "description": "Round 2: opened by keyboard after scrolling down, in a short window with motion on, the menu started scrolled by 36px and its focused first link was half under the bar. Round 3, re-tested exactly as reproduced (scroll to y=1200, focus the menu button, Enter after 0, 150 and 1000 ms) at 720x450@2, 844x390@3 and 568x320@2: the menu's scrollTop stays 0 at every sample from 30 to 900 ms. 'About us' settles at 84-140px under the 76px bar, is focused, and shows its full 2px #f2d04b ring (review/manual3/r7-720x450-open.png, r7-844x390-open.png). In the first ~250 ms the whole overlay rides down with the header as it slides back in; that is the existing header motion, and the list never scrolls. A tap after scrolling up also opens at scrollTop 0. With reduced motion, at 390x844 and at 768x1024 it opens at 0 too. No page errors.",
+   "where": "http://127.0.0.1:4317/ at 720x450@2, 844x390, 568x320@2, scrolled to y=1200, menu opened by keyboard"
+  }
+ ],
+ "manualChecks": {
+  "keyboard": {
+   "status": "pass",
+   "observation": "At 1440 the Tab order is: Skip to content, AREMCA home, About us, Platform, Licences, Services, Management, Metal Explorer, Contact us, the two hero buttons, then the licence buttons. Enter on each nav link goes to its section, which is placed at the top of the viewport and receives focus. The funnel (#traction) has no nav link, by design. Licences: Enter on Kyzylsay set it pressed alone (ftff), Tab then Space moved the selection to Tleumbet (fftf), and Space again cleared it (ffff). Menu at 720x450@2, 844x390, 568x320@2, 390x844 and 768x1024: opening by keyboard focuses 'About us'; Tab cycles through the seven links and Close menu and wraps; Escape closes the menu and returns focus to #menuBtn (aria-expanded false). Enter on Contact us from a menu scrolled to the bottom goes to #contact and closes the menu; a click or tap on Management does the same for #management. Metal Explorer: Enter on the Zr tile opens Zirconium (#Zr) and focuses its heading; a #Be deep link opens Beryllium; on a phone, typing 'zirc' in Find an element then Tab and Enter opens #Zr. No page errors."
+  },
+  "focus": {
+   "status": "pass",
+   "observation": "The 2px ring is navy rgb(0,32,96) on the desktop header over the light hero, and #f2d04b on the hero buttons, the dark licence list and the open menu at every size. That now includes the first link at open in short windows (R-7 fixed) and links reached in a scrolled menu, such as Contact us at 568x320. After a tap, no ring shows on the auto-focused link (no focus-visible for pointer input), which is correct. Metal Explorer tiles and the focused story heading show solid rings (R-4's cramped heading ring is unchanged and only a preference)."
+  },
+  "zoom": {
+   "status": "pass",
+   "observation": "Overflow was sampled through the full height of each page. Home at 720x450@2, 640x800 and 320x640: the document equals the viewport width and nothing sits outside it. Metal Explorer at the same three sizes: the document equals the viewport; the only element past the edge is the hidden DIV.tip at -9..9px, which does not widen the page. With the menu open at 720x450@2 (200% zoom) and 568x320@2, every link is reachable and none is cut off at open."
+  },
+  "reducedMotion": {
+   "status": "pass",
+   "observation": "With reduced motion at 1440 and 390: the About captions switch 1, 2, 3 in discrete steps as you scroll; the funnel goes 174, 19, then 4 with the names Sayak, Kyzylsay, Tleumbet and Ishimski at the 4 stage; getAnimations() reports nothing running; and screenshots 1.2 s apart are identical. The menu at 720x450 with reduced motion opens at once at scrollTop 0. The Metal Explorer reduced-motion captures show the paused notice and Motion off."
+  },
+  "motion": {
+   "status": "pass",
+   "observation": "With full motion at 1440x900 and 390x844, stepping 0.3 of a viewport through About and 0.4 through the funnel: the captions take turns in order, 01, 02, 03, each at full opacity while in view. The funnel reads 174, then 19, then 4. The four copper-named marks (Sayak, Kyzylsay, Tleumbet, Ishimski) appear only at the last stage and stay until the stage leaves, as in the end-state screenshot (review/manual3/fz-no-preference-1440-end.png), where 'Sayak, Kyzylsay, Tleumbet and Ishimski.' sits under the 4. The menu's open animation runs without moving the list's scroll position."
+  }
+ },
+ "artifacts": [
+  {
+   "path": "studio/plans/IMPLEMENTATION.md",
+   "sha256": "ec0428963d5923a37bff6dea2a77add1caeafcecf2ff7f5d4199da68a78aa487",
+   "status": "complete",
+   "observation": "Complete and consistent with what I saw. The round-1 entry still matches (R-1 to R-3 and R-6 fixed, R-4 and R-5 open). The new round-2 entry describes R-7 and its fix (reset to the top, focus with preventScroll) exactly as it now behaves live. The 'Targets not met' note (About 2.68 screens at 1440, page length) stays honest."
+  },
+  {
+   "path": "studio/design/DESIGN.md",
+   "sha256": "ae085e8925a68169cc356f54ad9f889ec9011206db0a3f4653d25390ab35a63c",
+   "status": "complete",
+   "observation": "Unchanged since round 2 and consistent with the page: one sticky caption slot and about 2.5-2.7 screens for About, a three-stage funnel ending on four named marks, and three settled funnel states under reduced motion. It has no menu-scrolling detail, which is not a contradiction."
+  },
+  {
+   "path": "studio/design/REFERENCE_ANALYSIS.md",
+   "sha256": "1f942e80d2e8d386d6453a5e6d88c43456b8ed19d9e99831aa8cf8a1798b5419",
+   "status": "complete",
+   "observation": "Unchanged since round 2 and consistent. The cycle-10 US$100M+ passage is kept as history with a 'Superseded (2026-10-30)' note, and no new reference is claimed for the simplification."
+  }
+ ]
+}

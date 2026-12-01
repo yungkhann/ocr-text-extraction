@@ -1,0 +1,55 @@
+---
+/**
+ * Tabs (DESIGN_SYSTEM.md §17.8): WAI-ARIA tablist with roving tabindex, arrow
+ * keys, Home/End. Pair each tab with a TabPanel of the same id.
+ * Selecting a tab dispatches `tabs:change` ({ detail: { name } }) on the list;
+ * programmatic selection: `selectTab(list, name)` from scripts/ui/tabs.ts.
+ */
+import Icon from './Icon.astro';
+interface Tab {
+  id: string;
+  label: string;
+  icon?: string;
+}
+interface Props {
+  name: string;
+  label: string;
+  tabs: Tab[];
+  selected?: string;
+  class?: string;
+}
+const { name, label, tabs, selected = tabs[0]?.id, class: className } = Astro.props;
+---
+
+<div
+  role="tablist"
+  aria-label={label}
+  data-tabs={name}
+  class:list={['grid shrink-0 auto-cols-fr grid-flow-col border-b border-(--rule)', className]}
+>
+  {
+    tabs.map((tab) => {
+      const on = tab.id === selected;
+      return (
+        <button
+          role="tab"
+          type="button"
+          id={`tab-btn-${tab.id}`}
+          aria-controls={`tab-${tab.id}`}
+          aria-selected={on ? 'true' : 'false'}
+          tabindex={on ? undefined : -1}
+          data-tab={tab.id}
+          class="inline-flex min-h-13 items-center justify-center gap-2 text-(length:--text-ui) text-(--text-2) shadow-[inset_0_-2px_0_transparent] transition-[color,box-shadow] duration-(--dur-fast) ease-out focus-visible:-outline-offset-4 aria-selected:font-medium aria-selected:text-(--text) aria-selected:shadow-[inset_0_-2px_0_var(--text)]"
+        >
+          {tab.icon && <Icon name={tab.icon} size="s" />}
+          {tab.label}
+        </button>
+      );
+    })
+  }
+</div>
+
+<script>
+  import { initTabs } from '../../scripts/ui/tabs.ts';
+  initTabs();
+</script>

@@ -1,0 +1,9 @@
+---
+/** Text input (text, search, number, date) with the shared control style. */
+import type { HTMLAttributes } from 'astro/types';
+import { controlClass } from './controlClass.ts';
+type Props = Omit<HTMLAttributes<'input'>, 'class'> & { class?: string };
+const { class: className, type = 'text', ...rest } = Astro.props;
+---
+
+<input type={type} class:list={[controlClass, className]} {...rest} />

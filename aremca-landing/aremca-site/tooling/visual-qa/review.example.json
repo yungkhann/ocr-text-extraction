@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "runId": "Copy from the report after opening its screenshots",
+  "reviewer": "Reviewer name or agent context",
+  "method": "independent-agent",
+  "verdict": "pending",
+  "summary": "Record the visual rubric and manual keyboard/motion checks actually performed",
+  "captures": [{ "id": "Capture id from report", "sha256": "Capture hash from report", "observation": "Specific visible observation after opening the image" }],
+  "findings": [],
+  "manualChecks": {
+    "keyboard": { "status": "pending", "observation": "Navigation and core journey via keyboard" },
+    "focus": { "status": "pending", "observation": "Visible focus, dialog trapping/return where applicable" },
+    "zoom": { "status": "pending", "observation": "Content and controls at 200% zoom or equivalent text scaling" },
+    "reducedMotion": { "status": "pending", "observation": "Readable static content, no nonessential motion" },
+    "motion": { "status": "pending", "observation": "Observe timing/interactions live; record trace or metrics if required" }
+  },
+  "artifacts": [
+    { "path": "studio/plans/IMPLEMENTATION.md", "sha256": "Hash after reading", "status": "pending", "observation": "Plan fits the brief and configured journeys/checks" },
+    { "path": "studio/design/DESIGN.md", "sha256": "Hash after reading", "status": "pending", "observation": "Implemented direction fits the content and brief" },
+    { "path": "studio/design/REFERENCE_ANALYSIS.md", "sha256": "Hash after reading", "status": "pending", "observation": "References observed, unavailable or explicitly none" }
+  ],
+  "limitation": "Record review limits; required for self-review"
+}

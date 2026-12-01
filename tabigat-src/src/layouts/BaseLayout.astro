@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+import IconSprite from '../components/ui/IconSprite.astro';
+import SkipLink from '../components/ui/SkipLink.astro';
+import { htmlLang, localePath, type Locale } from '../i18n/locales.ts';
+import { s } from '../i18n/strings.ts';
+
+interface Props {
+  locale: Locale;
+  route: '' | 'map';
+  title: string;
+  description: string;
+  /** Atlas pages load the editorial motion layer; the map never does (MOTION_SYSTEM.md §10.1). */
+  register: 'atlas' | 'instrument';
+  ogImage?: string;
+  /** Id of the element the skip link targets. */
+  mainId?: string;
+}
+
+const { locale, route, title, description, register, ogImage, mainId = 'main' } = Astro.props;
+const site = Astro.site ?? new URL('https://tabigat.gov.kz');
+const canonical = new URL(localePath(locale, route), site).href;
+const alternates = (['kk', 'ru'] as const).map((l) => ({ l, href: new URL(localePath(l, route), site).href }));
+---
+
+<!doctype html>
+<html lang={htmlLang(locale)} data-register={register} class:list={[register === 'instrument' && 'h-full overflow-hidden']}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {alternates.map(({ l, href }) => <link rel="alternate" hreflang={l} href={href} />)}
+    <link rel="alternate" hreflang="x-default" href={alternates[0]!.href} />
+    <meta name="theme-color" content="#17231e" />
+    <link rel="icon" type="image/png" href="/images/favicon-64.png" />
+    <link rel="preload" href="/fonts/commissioner-var.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={locale === 'kk' ? 'kk_KZ' : 'ru_RU'} />
+    {ogImage && <meta property="og:image" content={new URL(ogImage, site).href} />}
+    <slot name="head" />
+  </head>
+  <body class:list={[register === 'instrument' && 'flex h-full flex-col overflow-hidden']}>
+    <IconSprite />
+    <SkipLink href={`#${mainId}`}>{s('skipToContent', locale)}</SkipLink>
+    <slot />
+    {
+      register === 'atlas' && (
+        <script>
+          import { initMotion } from '../scripts/motion.ts';
+          initMotion();
+        </script>
+      )
+    }
+  </body>
+</html>

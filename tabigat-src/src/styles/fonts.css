@@ -1,0 +1,62 @@
+/*
+ * Self-hosted, OFL-licensed faces (licences in /public/fonts). Subset to Latin,
+ * Latin Extended-A and Cyrillic (U+0400–052F), which covers Kazakh in Cyrillic
+ * and the 2021 Latin alphabet, plus ₸ and №. Verified coverage: DESIGN_DIRECTION.md §7.1.
+ *
+ * The fallback faces carry metric overrides so the swap from system fonts to the
+ * web fonts barely moves the layout (CLS budget, MOTION_SYSTEM.md §10.2).
+ */
+@font-face {
+  font-family: 'Commissioner';
+  src: url('/fonts/commissioner-var.woff2') format('woff2');
+  font-weight: 200 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Literata';
+  src: url('/fonts/literata-var.woff2') format('woff2');
+  font-weight: 350 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Literata';
+  src: url('/fonts/literata-italic-var.woff2') format('woff2');
+  font-weight: 350 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/fonts/plex-mono-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/fonts/plex-mono-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Metric-matched fallbacks: measured against Arial / Georgia on mixed Kazakh,
+   Russian and Latin text (average advance width and vertical metrics). */
+@font-face {
+  font-family: 'Commissioner Fallback';
+  src: local('Arial'), local('Helvetica');
+  size-adjust: 100.4%;
+  ascent-override: 101.3%;
+  descent-override: 20.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Literata Fallback';
+  src: local('Georgia'), local('Times New Roman');
+  size-adjust: 108.1%;
+  ascent-override: 108.9%;
+  descent-override: 28.5%;
+  line-gap-override: 0%;
+}

@@ -1,0 +1,317 @@
+{
+  "version": 1,
+  "runId": "4a961cab-2fe9-4c2e-b3bb-53d703e1eec4",
+  "reviewer": "Independent review agent (Claude), round 3, 2026-11-24",
+  "method": "independent-agent",
+  "verdict": "fail",
+  "summary": "Round 3, the final round. I verified F4 and F5 live in one GPU Chromium, swept the table's full, collapsed (#Cu) and phone 'Full table' views from 375 to 1440, ran axe's target-size rule on the table, and reopened all 33 captures of run 4a961cab. Apart from lazy loading in one 1920 capture, every capture is pixel-identical to 308a5879. Both fixes hold. Symbols are at least 11px in every view, and the full table fits its box with no sideways scroll from 600 to 640. The sweep found two minor defects. F6 is a regression from F5's fix: at about 600-607px the collapsed table's cells shrink to 27.8x22.3, and axe fails 88 of them on WCAG 2.5.8 target size. F7 predates the pass: the info tile's atomic mass is 10px at every width. Both are one-line CSS fixes, but with defects open the gate's rule gives fail.",
+  "captures": [
+    {
+      "id": "home-1920-no-preference-initial",
+      "sha256": "1511571e62adb5cf42c6e6ae5dd107328cb430a62e5f549e2e12732f212ac35a",
+      "observation": "Opened as a 1/10-scale sheet and a full-width crop of y 10940-11700 beside 308a5879. The only difference is lazy loading at capture: the Ishimski plate is blank in this run, while Sayak, Kyzylsay and Tleumbet are loaded. Otherwise as before: copper only on the hero's primary button, hairline columns in Why AREMCA and the factors, the map dim at scroll 0, Management's edge below the cards."
+    },
+    {
+      "id": "home-1920-no-preference-licence-selected",
+      "sha256": "cb4ccc98e780a521a511e33207be90bbeed98641b2ee0e16f3551e12696446bb",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/10-scale sheet. Kyzylsay is selected with the copper card title and the map framed on the site. The fixed capsule and skip link are painted mid-page, a full-page-capture artifact."
+    },
+    {
+      "id": "home-1920-reduce-initial",
+      "sha256": "1c8e0f9f18aae69bb5c44da7b95ade1f932c41ee80d05466aa547422c89a9290",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/10-scale sheet. Final states throughout: the map lit with its copper border and no pale Ustyurt sheet, four horizon edges at full height, the funnel at '4'."
+    },
+    {
+      "id": "home-1920-reduce-licence-selected",
+      "sha256": "eaba4f83305298ed1d0337072466be9fa70c36083dafd7a00f20936fe7bf8ceb",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/10-scale sheet. Kyzylsay is selected; Management's white edge sits under the cards; Archives' sources are ruled columns on chalk."
+    },
+    {
+      "id": "home-1440-no-preference-initial",
+      "sha256": "529f077c0d93cdf9e49a0d9a3b469b0a14542043b69e15600ab85edefce836db",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/8-scale sheet. Hero second line in Paper 2; 'What AREMCA does' on one line; ruled A-D ledger with the navy Ranked target row; Evaluate on Map Ground under its edge; licences head left-aligned."
+    },
+    {
+      "id": "home-1440-no-preference-licence-selected",
+      "sha256": "1d8aa21efdb745175403b6dbf728e55035b8679f15c8a7c9f4ca681f5e19afaa",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/8-scale sheet. Map zoomed to Kyzylsay with the card's copper rule; the capsule's copper dot is under 'Licences'. The capsule and skip link appear mid-page, a capture artifact."
+    },
+    {
+      "id": "home-1440-reduce-initial",
+      "sha256": "7970f5283b5bb75cf1131df0ae55b7f2e6cda0418b56e08cd1e2ce33bf0c304b",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/8-scale sheet. Static edges, the map at rest with neighbours uniformly dimmed, all three funnel stages, the Contact edge on Night."
+    },
+    {
+      "id": "home-1440-reduce-licence-selected",
+      "sha256": "8e7f822a8acaa5f8998756a1b4ba3882c3dc743596f5e72927e02e05a300029b",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/8-scale sheet. Kyzylsay selected; square Sentinel-2 plates in rounded cards; the Tleumbet plate still shows cloud (owner item)."
+    },
+    {
+      "id": "home-768-reduce-initial",
+      "sha256": "1c8c1b7ea5a9acf9c1264179e8b2dcc8d43a4cf003c3dadb76760644ef5710a6",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/6-scale 4-column sheet. Three-line hero over the darkened foot (no phone shade at 768, and none is needed); two-column factors; Management two by two."
+    },
+    {
+      "id": "home-768-reduce-menu-open",
+      "sha256": "75e5d59b4af8fb7697c6d6045372ab57108393b7c8699592d6f4d6a3ca813c10",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/6-scale sheet. Night menu panel at the right with five links on hairlines, Metal Explorer as an outline and Contact us in copper; the page behind is dimmed."
+    },
+    {
+      "id": "home-768-reduce-licence-selected",
+      "sha256": "59d41965055f03fafd1aeb7b91150e668cf8cc800d5e645956c172c9cacdbbf5",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/6-scale sheet. The funnel at '4' with four named pins; Kyzylsay selected in the card list; no overflow."
+    },
+    {
+      "id": "home-390-no-preference-initial",
+      "sha256": "2e04e9ce4b880e30263498c0ba4c9eacc43143b3d95cdf4b82ccf334442afb73",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/5-scale sheet and a full-size crop of y 300-720. The summary sits on the new Scrim 3 shade, which fades in about 56px above the text with no hard edge; the horizon stays visible above it."
+    },
+    {
+      "id": "home-390-no-preference-menu-open",
+      "sha256": "88fceb11b7c554e9b1dfe94ecb2d6c56e707d1bf5341079c16daacd79f599a21",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/5-scale sheet and the crop of y 300-720. The menu panel covers the hero foot, Management to Metal Explorer are visible, and nothing is clipped. The diff shows a small change behind the panel (the shade)."
+    },
+    {
+      "id": "home-390-no-preference-licence-selected",
+      "sha256": "10c5af6c36cf35ef6bc2339666a92920366a06c30c5b348d1974900762a28392",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/5-scale sheet and the full-size hero-foot crop. The summary is on the shade, legible; the rest matches d34fce4a, including the capture-only ghost pin label at the map's top-left."
+    },
+    {
+      "id": "home-390-reduce-initial",
+      "sha256": "257276bd0852be170d7356c884d68225377d8fc75c3019c9b61b1ff3c5a88ce5",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/5-scale sheet and the full-size crop. Four summary lines on the shade, the buttons below, and the white horizon edge under the hero."
+    },
+    {
+      "id": "home-390-reduce-menu-open",
+      "sha256": "40ad8d710655413e3da939441a8f2f09cd4af02c3aee889407de4339b4c7a2b4",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/5-scale sheet and the crop of y 300-720. Menu open over the hero; the small diff behind the panel is the shade; links and actions unchanged."
+    },
+    {
+      "id": "home-390-reduce-licence-selected",
+      "sha256": "6dad25229a072609599e7e7c003c802d50744f74fcaa9a28bbbf42395a5f2fb2",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/5-scale sheet and the hero-foot crop. Summary on the shade; funnel final '4'; Kyzylsay card selected; capsule and skip link mid-page (capture artifact)."
+    },
+    {
+      "id": "home-375-no-preference-initial",
+      "sha256": "4e12a5f984e113e5994b4f633a3ab3230ad627fca6a9c9917b7a9cd7a132f66f",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/5-scale sheet and the full-size crop. The first summary line, which failed contrast in d34fce4a over the sunlit band, now sits on the shade and reads clearly; measured live at 375x812 with no glyph pixel under 4.5:1."
+    },
+    {
+      "id": "home-375-no-preference-menu-open",
+      "sha256": "0dbc564fe91b5ac77dfde7812c971c8e892af74e40b3e8c42b38010459f097ad",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/5-scale sheet and the crop of y 300-720. Menu panel with Management and the Metal Explorer outline in view; the small diff behind the panel is the shade."
+    },
+    {
+      "id": "home-375-no-preference-licence-selected",
+      "sha256": "7404cbf3ac008f4e8bc9f6c7fd1c2791c3410c3ec2352cc4f915ebcedf2d5418",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/5-scale sheet and the hero-foot crop. Summary on the shade; licences and funnel as in d34fce4a."
+    },
+    {
+      "id": "home-375-reduce-initial",
+      "sha256": "8394123713136a3caddbad34ad43f4add2253d73f6845b856140a53e63bf692f",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/5-scale sheet and the full-size crop. Five summary lines on the shade, the copper and outline buttons, the hero's white edge below."
+    },
+    {
+      "id": "home-375-reduce-menu-open",
+      "sha256": "ae82bf3ddc3b41f4fd347a9b38e2a3ec72ae3863b2284fad247154cfe8412a1e",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/5-scale sheet and the full-size crop of y 300-720. The panel shows Management and Metal Explorer at its foot, with nothing cut off at 375."
+    },
+    {
+      "id": "home-375-reduce-licence-selected",
+      "sha256": "d01e6bc87831eed9bff0abde64a14a3a06e5edb0b1484e56c1ac4c6ff6507651",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/5-scale sheet and the full-size hero-foot crop. Summary on the shade, white edge under the buttons; Kyzylsay selected below."
+    },
+    {
+      "id": "metal-explorer-1920-no-preference-initial",
+      "sha256": "11ee755bc73910b3cf556727f9ac9b725f5a9de638bc5b9c20c89686d9aef08c",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/4-scale 2-column sheet. The only diff from d34fce4a is two 3px rows at the range cells. The marks read '57-71' and '89-103' on one line at 11px. Company measure, copper CTA, Cu chip and motion switch, and the plain empty-state prompt are unchanged."
+    },
+    {
+      "id": "metal-explorer-1920-reduce-initial",
+      "sha256": "24af3fba4ace141b825a68ccb97d488705e669a7fd08bc0acd0ea2d51c97508e",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/4-scale sheet. Same 3px-row diff at the range cells; reduced-motion notice with 'Play animations' and 'Motion off'."
+    },
+    {
+      "id": "metal-explorer-1440-no-preference-initial",
+      "sha256": "f9a504a749a79716882d3eac783c8f88fd892176f386f59dd453b12023fa28f3",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/4-scale sheet and a full-size crop of the marks (y 2240-2350). '57-71' sits on one line, centred in a 68x75 cell; 44px chips and arrows; Sources a 46px summary."
+    },
+    {
+      "id": "metal-explorer-1440-reduce-initial",
+      "sha256": "73535e373932107b072ccbe05cfd060c3f7826dd7806084cb911d122a6576240",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/4-scale sheet. The range cells are the only change; the layout and reduced notice match d34fce4a."
+    },
+    {
+      "id": "metal-explorer-768-no-preference-initial",
+      "sha256": "409adac7ce5a07df2003d521fffad7e6dced1359190c707471937b0b71da4e86",
+      "observation": "Pixel-identical to 308a5879. At 768 the table already fit its box, and the symbols were already above 11px (13.97px live), so F4 and F5 do not show here. I reopened the sheet. The range labels sit on two centred 11px lines inside their 36x40 cells, with nothing clipped."
+    },
+    {
+      "id": "metal-explorer-768-reduce-initial",
+      "sha256": "86b1eaa9376095745508d93ed3fbd6b3221a88f0c0d60e44bebbdb00c29fad2c",
+      "observation": "Pixel-identical to 308a5879; I reopened the sheet. Two-line range labels inside their cells; the reduced notice wraps under 'Open copper history'."
+    },
+    {
+      "id": "metal-explorer-390-no-preference-initial",
+      "sha256": "48d8cf3f454483e0ab85f15e1767f12d0711ea1ce481fbc412786e5c7391495b",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/2-scale 3-column sheet. Element list view with the 'Element list / Full table' switch; chips wrap 7+3 at 44px; footer Sources at 44px."
+    },
+    {
+      "id": "metal-explorer-390-reduce-initial",
+      "sha256": "3ec7eabb8201a2c6119e0bb1b473d2d879c4a521d500d84c7343a2ad3db509a8",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/2-scale sheet. Reduced notice, grey 'Motion off', copper Cu chip, the families legend two-up."
+    },
+    {
+      "id": "metal-explorer-375-no-preference-initial",
+      "sha256": "60ab48c739ac3ec87b6b4c39822d1c50bcdf8d54c1be4d76a9efe68c2931e83f",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/2-scale sheet. Chips wrap 6+4 with Cu in copper; list view; the carousel card is cut at the right edge as a scroll cue."
+    },
+    {
+      "id": "metal-explorer-375-reduce-initial",
+      "sha256": "94960b49d688e814fc1b4e16466797bab5615caf29cc44661983c8a7668bee5f",
+      "observation": "Pixel-identical to run 308a5879 (diff threshold 40, no changed band). I reopened it as a contact sheet in the round-3 montages, and round 2's full-size crops still apply. Round 2 notes, which still hold: opened as a 1/2-scale sheet. The reduced notice wraps to three lines; list view and legend fit without overflow."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "type": "defect",
+      "status": "resolved",
+      "where": "Home hero summary (.hero-sub), index.html:53; fix at css/style.css:703-705 (phone block @media (max-width:599px))",
+      "observation": "Round 1: on short phones the summary's first lines failed AA over the sunlit horizon (375x812 line 1 at a p10 of 1.88:1; 360x740 line 1 at 1.53:1). Round 2, measured live at glyph pixels with the text hidden and its shadow kept: 0% of summary glyph pixels are under 4.5:1 at 320x568, 360x740, 375x667, 375x812, 390x844, 414x896, 430x932, 599x900 and 599x600. The shade fades in about 56px above the text with no visible edge, and .hero clips it (scrollWidth - innerWidth = 0 at every size). The second headline line keeps a p10 of at least 3.58:1 (large text). At 600 and 768 there is no shade; at those sizes the summary sits on the dark foot.",
+      "suggestion": "None.",
+      "evidence": "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/3038e91f-c553-41c6-a450-d32d7c978863/scratchpad/review/k11.mjs, /private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/3038e91f-c553-41c6-a450-d32d7c978863/scratchpad/review/live/m-k11a.png, /private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/3038e91f-c553-41c6-a450-d32d7c978863/scratchpad/review/live/m-k11b.png, /private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/3038e91f-c553-41c6-a450-d32d7c978863/scratchpad/review/s16/MHF2.png"
+    },
+    {
+      "id": "F2",
+      "severity": "major",
+      "type": "defect",
+      "status": "resolved",
+      "where": "metal-explorer/index.html:1390 (html body,html[data-theme] body{--focus:#e5a16d}), the new a/summary/input/select :focus-visible rule after it, and :1049 (.step uses var(--focus)); DESIGN.md:365",
+      "observation": "Computed --focus on body is #e5a16d. Tabbing through 175 stops from the top and 16 in the Cu detail gives these rings: 3px copper on the hero CTA, nucleus chips, Open copper history, the motion switch, 119 table cells, the family legend, the Live price link, Notes and sources, and Explore its history; 2px copper on the eight trail steps. Sampled against real ground pixels these measure 6.66-8.83:1. The header, highlight arrows and cards, and the footer Sources take 3px Brand Navy (14.3-15.3:1). At 390 the list rows ring copper. DESIGN.md:365 now calls the trade-tier bars slate, which matches the grey gradient.",
+      "suggestion": "Optional: the code comment at metal-explorer/index.html:1385-1387 still lists 'the trade-tier bars' under copper and says 'nothing is set under 11px'. Correct it.",
+      "evidence": "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/3038e91f-c553-41c6-a450-d32d7c978863/scratchpad/review/k12.mjs, /private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/3038e91f-c553-41c6-a450-d32d7c978863/scratchpad/review/k13.mjs, /private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/3038e91f-c553-41c6-a450-d32d7c978863/scratchpad/review/live/m-k13x2.png"
+    },
+    {
+      "id": "F3",
+      "severity": "minor",
+      "type": "defect",
+      "status": "resolved",
+      "where": "metal-explorer/index.html:1436 (html body .pe.mark .s{font-size:11px;white-space:normal;text-align:center;line-height:1.15}) and :1594 (the <wbr> after the hyphen)",
+      "observation": "Live: both range labels are 11px and fit their cells at every width measured. At 600, 768 and 900 they break after the hyphen onto two lines (text 23x26 in cells of 30x33, 36x40 and 42x46). At 1024, '57-71' sits on one line while '89-103' takes two (48x53 cell). At 1440 and 1920 both are on one line. The 768 captures in 308a5879 show the two-line marks with nothing clipped.",
+      "suggestion": "None (see P3 for the 1024 mismatch).",
+      "evidence": "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/3038e91f-c553-41c6-a450-d32d7c978863/scratchpad/review/k14.mjs, /private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/3038e91f-c553-41c6-a450-d32d7c978863/scratchpad/review/live/m-k14.png, /private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/3038e91f-c553-41c6-a450-d32d7c978863/scratchpad/review/s16/MK.png"
+    },
+    {
+      "id": "F4",
+      "severity": "minor",
+      "type": "defect",
+      "status": "resolved",
+      "where": "metal-explorer/index.html:822 (.pe .s clamp(11px,2.05cqw,22px)) and :835 (.groups.pt.compact .pe .s clamp(11px,1.7cqw,15px))",
+      "observation": "Verified live. Element symbols are now at least 11px in all three views.\n- Full table: 11px at 600, 11.02px at 610, 11.59px at 640, 13.97px at 768, 18.6px at 1024, 22px at 1440.\n- Collapsed table after choosing an element: 11px at 600 and 640, 11.58px at 768, 15px at 1024 and 1440.\n- Phone 'Full table' and its collapsed form at 390 and 375: 11px.\nCell numbers are 11px or more, and no cell's text spills outside its cell. HEAD gives 10px symbols in the phone Full table and 9.1px in the collapsed table at 600. Text elsewhere in the table that is still under 11px is F7.",
+      "suggestion": "None.",
+      "evidence": "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/3038e91f-c553-41c6-a450-d32d7c978863/scratchpad/review/k18.mjs, /private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/3038e91f-c553-41c6-a450-d32d7c978863/scratchpad/review/k20.mjs"
+    },
+    {
+      "id": "F5",
+      "severity": "minor",
+      "type": "defect",
+      "status": "resolved",
+      "where": "metal-explorer/index.html:1439 (@media (min-width:600px){html body .ptgrid{min-width:0!important}})",
+      "observation": "Verified live. At 600, 610, 620, 630 and 640 the full table's scrollWidth equals its clientWidth (528/528 to 565/565), and the page doesn't overflow. At 600 the noble-gas column (He to Og) is in view, and cells are 27.8x30.6. The phone's opt-in 'Full table' keeps its 560px minimum and scrolls sideways, as documented (560/322 at 390). DESIGN.md:374-376 now describes this.",
+      "suggestion": "None, but see F6, which this change caused.",
+      "evidence": "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/3038e91f-c553-41c6-a450-d32d7c978863/scratchpad/review/k18.mjs, /private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/3038e91f-c553-41c6-a450-d32d7c978863/scratchpad/review/live/m-k18.png"
+    },
+    {
+      "id": "F6",
+      "severity": "minor",
+      "type": "defect",
+      "status": "open",
+      "where": "metal-explorer/index.html:833 (.groups.pt.compact .pe{height:auto;aspect-ratio:1/.8}) together with :1439 (min-width:0 from 600px); the collapsed table at about 600-607px",
+      "observation": "A regression from F5's fix. Without the 560px minimum, the collapsed table at a 600px viewport has cells of 27.8x22.3 with a 23.8px row pitch. axe-core's target-size rule (WCAG 2.5.8, AA) fails 88 cells there: 'Target has insufficient size (27.8px by 22.3px, should be at least 24px by 24px)', and there is not enough space to neighbours. At 610 (28.3x22.7) and above, axe passes the spacing exception; HEAD at 600 (29.6x23.7) passes. The full table at 600 (27.8x30.6) and the phone's collapsed table (30.2x24.1) pass.",
+      "suggestion": "Give collapsed cells a 24px floor (for example min-height:24px on .groups.pt.compact .pe, or a 1/.86 aspect ratio). Then rerun axe's target-size rule on #groups at 600 with #Cu.",
+      "evidence": "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/3038e91f-c553-41c6-a450-d32d7c978863/scratchpad/review/k19.mjs, /private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/3038e91f-c553-41c6-a450-d32d7c978863/scratchpad/review/live/k18-600-compact.png"
+    },
+    {
+      "id": "F7",
+      "severity": "minor",
+      "type": "defect",
+      "status": "open",
+      "where": "metal-explorer/index.html:646 (.pbig small{font:500 10px var(--mono)}), the info tile beside the table; against DESIGN.md:240 and :369 ('nothing under 11px') and the override comment at :1387",
+      "observation": "The atomic mass in the table's info tile is 10px wherever the tile shows: on hover or tap at 1440, 768 and 390, and by default in the phone Full table (live: '55.845' at 10px for Fe; '150.36' for Sm). At 1440 the panel repeats the mass at a readable size. On narrow tables and phones that panel is hidden, so the 10px figure is the only mass shown. This predates the pass; HEAD has it too. My earlier sweeps measured the table without a hovered element, so they missed it.",
+      "suggestion": "Set .pbig small to 11px (the tile is 52-86px wide and fits it), then sweep the table with an element hovered at 600, 768 and 1440 and in the phone Full table.",
+      "evidence": "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/3038e91f-c553-41c6-a450-d32d7c978863/scratchpad/review/k20.mjs, /private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/3038e91f-c553-41c6-a450-d32d7c978863/scratchpad/review/k21.mjs, /private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/3038e91f-c553-41c6-a450-d32d7c978863/scratchpad/review/live/k21-pbig-1440.png"
+    },
+    {
+      "id": "P1",
+      "severity": "minor",
+      "type": "preference",
+      "status": "open",
+      "where": "Metal Explorer empty state (#intro), all widths",
+      "observation": "The plain prompt is right, but it sits in a full-width night slab under the table that reads like a banner or a button.",
+      "suggestion": "Set the prompt as a line of text under the table, or open copper by default as the brief allowed."
+    },
+    {
+      "id": "P2",
+      "severity": "minor",
+      "type": "preference",
+      "status": "open",
+      "where": "Metal Explorer periodic table (#groups .pe buttons)",
+      "observation": "Arrow keys do nothing in the table, so it costs 119 Tab stops between the highlights and the family legend (pre-existing, operable).",
+      "suggestion": "Use a roving tabindex with arrow keys, so the table is one Tab stop in and one out."
+    },
+    {
+      "id": "P3",
+      "severity": "minor",
+      "type": "preference",
+      "status": "open",
+      "where": "metal-explorer/index.html:1436, at about 1000-1100px",
+      "observation": "At 1024, '57-71' fits on one line while '89-103' breaks onto two, so the two marks set differently in the same column.",
+      "suggestion": "Break both or neither: use a forced break below the width where '89-103' fits, instead of <wbr>."
+    }
+  ],
+  "manualChecks": {
+    "keyboard": {
+      "status": "pass",
+      "observation": "Round 3 changed only CSS sizes in the Explorer table, so round 2's checks stand. In the Explorer at 1440: 175 Tab stops from the top and 16 in the Cu detail, in logical order with no traps; Enter on a cell opens its detail. On the home page: skip link, header, disclosures, licence cards and the phone menu's trap, Escape and focus return. In round 3, the collapsed and phone tables still take focus and Enter as buttons; table cells stay buttons in all three views."
+    },
+    "focus": {
+      "status": "pass",
+      "observation": "Unchanged since round 2, which measured against real ground pixels. Night grounds have copper rings at 6.66-8.83:1, and the light header, highlights and footer have Brand Navy at 14.3-15.3:1. The round-3 changes don't touch outlines."
+    },
+    "zoom": {
+      "status": "pass",
+      "observation": "Round 3: the page doesn't overflow at 600, 610, 620, 630, 640, 768, 1024, 1440, 390 or 375 in any table view, and the full table no longer scrolls inside itself from 600. Earlier rounds checked 720x450 at DPR 2 on both pages and the 320px reflow of the home hero. The crowded collapsed cells at about 600-607px are F6, a target-size issue, not reflow."
+    },
+    "reducedMotion": {
+      "status": "pass",
+      "observation": "Unchanged code paths. The 4a961cab reduce captures are pixel-identical to 308a5879: static edges and funnel, the hero shade in place, and the Explorer's 'Animations are paused...' with 'Motion off'."
+    },
+    "motion": {
+      "status": "pass",
+      "observation": "Unchanged code paths; round 1's live scroll checks (edges rising, funnel 174 to 19 to 4, licence fly) and round 2's shade check stand. The 4a961cab no-preference captures are identical to 308a5879 apart from lazy-loading timing in one 1920 capture."
+    }
+  },
+  "artifacts": [
+    {
+      "path": "studio/plans/IMPLEMENTATION.md",
+      "sha256": "46b1a8b9ab7f30b53a75f0ed376d2cc7e050e6ded171715126ab2ba8e950f6e9",
+      "status": "complete",
+      "observation": "Changed in round 3: a 'Review rounds' entry now records rounds 1 and 2 (F1-F3, then F4 and F5) and the verification steps. It matches the code. It does not yet mention F6, the target-size side effect of the F5 fix."
+    },
+    {
+      "path": "studio/design/DESIGN.md",
+      "sha256": "f735b18213c5a7b93f8578a898f1c89ecca26b89b19e238450af1bc069cc9209",
+      "status": "complete",
+      "observation": "Unchanged; its top note defers to the root DESIGN.md. Root DESIGN.md:369 and :374 now match the symbols and the table's fit. Its 'nothing under 11px' is still contradicted by the 10px tile mass (F7)."
+    },
+    {
+      "path": "studio/design/REFERENCE_ANALYSIS.md",
+      "sha256": "bcda77395647eb20cfe726794645a2276cca8dad5c11f541ea134964219ac843",
+      "status": "complete",
+      "observation": "Unchanged, which is right for a refinement pass. Earlier cycles analysed the references in a browser; the cycle 9/10 entries state plainly that no reference was opened."
+    }
+  ],
+  "limitation": "One engine: Playwright's bundled Chromium, headless, Metal GPU. No WebKit, Firefox or real devices. Touch was synthesised. axe's target-size rule is the only automated WCAG 2.5.8 check I ran; I did not measure tap accuracy. Round 3 re-measured only the Explorer table, because no other code changed. Keyboard, focus, motion and the home page rest on rounds 1 and 2 plus pixel identity of the new captures. home-768-no-preference again has no capture (screenshot failure). I did not rerun the engineering checks or the visual audit. Full-page captures paint fixed elements at the capture position and lazy-load images unevenly; I treated these as artifacts."
+}

@@ -1,0 +1,102 @@
+---
+/**
+ * Page hero (DESIGN_SYSTEM.md §12.6, HOMEPAGE_PLAN.md §4): a full-bleed
+ * photograph; the headline lives in the sky, the lead and actions sit low over
+ * land or water, the place caption runs along the bottom edge.
+ *
+ * Motion (MOTION_SYSTEM.md §3.4, §5): the photo settles once and is never
+ * hidden (LCP); the text rises on load; the caption fades in last; the hero is
+ * a sticky curtain the next Section slides over; the photo drifts ≤ 3.5%.
+ *
+ * size: full (home, ≈ one viewport) · page (other Atlas pages, ≈ 72%).
+ */
+import Photo from './Photo.astro';
+import PlaceCaption from './PlaceCaption.astro';
+import Heading from '../ui/Heading.astro';
+import type { Photo as PhotoData } from '../../lib/photos.ts';
+import type { Locale } from '../../i18n/locales.ts';
+
+interface Props {
+  photo: PhotoData | undefined;
+  locale: Locale;
+  title: string;
+  titleId?: string;
+  lead?: string;
+  size?: 'full' | 'page';
+  curtain?: boolean;
+  parallax?: boolean;
+}
+const { photo, locale, title, titleId = 'hero-title', lead, size = 'full', curtain = true, parallax = true } = Astro.props;
+const hasActions = Astro.slots.has('actions');
+const heights = {
+  full: 'h-auto min-h-[min(100svh,46rem)] sm:h-[min(100svh,56rem)] sm:min-h-[34rem]',
+  page: 'h-auto min-h-[min(80svh,36rem)] sm:h-[min(72svh,44rem)] sm:min-h-[28rem] [--parallax-range:min(72svh,44rem)]',
+};
+const photoEl = { sizes: '100vw', priority: true, caption: 'none' as const, motion: 'settle' as const, class: 'h-full' };
+---
+
+<section
+  data-ground="photo"
+  aria-labelledby={titleId}
+  class:list={['relative isolate overflow-hidden bg-spruce text-salt', heights[size], curtain && 'curtain']}
+>
+  <div class="absolute inset-0 -z-2">
+    {
+      parallax ? (
+        <div class="parallax-layer">
+          <Photo photo={photo} locale={locale} {...photoEl} />
+        </div>
+      ) : (
+        <Photo photo={photo} locale={locale} {...photoEl} />
+      )
+    }
+  </div>
+  <!-- Legibility scrims: the only gradients in the system (DESIGN_SYSTEM.md §2.5). -->
+  <div
+    class="pointer-events-none absolute inset-0 -z-1 bg-[linear-gradient(to_bottom,rgb(23_35_30/0.5)_0%,rgb(23_35_30/0.3)_28%,rgb(23_35_30/0.68)_48%,rgb(23_35_30/0.72)_100%)] sm:bottom-auto sm:h-[55%] sm:bg-[linear-gradient(to_bottom,rgb(23_35_30/0.5),rgb(23_35_30/0))]"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="pointer-events-none absolute inset-x-0 bottom-0 -z-1 hidden h-1/2 bg-[linear-gradient(to_top,rgb(23_35_30/0.66),rgb(23_35_30/0))] sm:block"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div
+    class="relative mx-auto grid h-full min-h-[inherit] w-full max-w-(--max-w-wide) grid-rows-[auto_1fr_auto] px-(--gutter) pt-[calc(var(--header-h)+3rem)] pb-4 sm:min-h-0"
+  >
+    <Heading
+      level={1}
+      size={size === 'full' ? 'display-xl' : 'display-l'}
+      id={titleId}
+      class="max-w-[15ch] self-start [--motion-delay:200ms] motion-safe:animate-rise"
+    >
+      {title}
+    </Heading>
+    <div class="max-w-[40rem] self-end pb-12">
+      {
+        lead && (
+          <p class="t-lead-sans text-mist [--motion-delay:calc(200ms+var(--stagger))] motion-safe:animate-rise">{lead}</p>
+        )
+      }
+      {
+        hasActions && (
+          <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 [--motion-delay:calc(200ms+2*var(--stagger))] motion-safe:animate-rise">
+            <slot name="actions" />
+          </div>
+        )
+      }
+    </div>
+    {
+      photo && (
+        <PlaceCaption
+          photo={photo}
+          locale={locale}
+          as="div"
+          class="animate-fade-in [--motion-delay:600ms] [--text-3:var(--color-mist)] [--text:var(--color-salt)] motion-reduce:animate-none"
+        />
+      )
+    }
+  </div>
+</section>

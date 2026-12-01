@@ -1,0 +1,33 @@
+{
+  "hook": {
+    "enabled": true,
+    "limits": {
+      "maxFindings": 5,
+      "maxChars": 8000
+    }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T20:07:16.850Z",
+        "reason": "agent decision 2026-12-02 (owner delegated): opacity-0 images are the header logo's second colouring (theme swap) and the Method remote-sensing layers shown one at a time by the layer switch"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T20:07:28.799Z",
+        "reason": "agent decision 2026-12-02 (owner delegated): the only flagged shadows are the Night-coloured text shade over the hero photograph (DESIGN.md Hero), a measured 7.4:1 legibility fix, not a chromatic glow"
+      }
+    ]
+  }
+}

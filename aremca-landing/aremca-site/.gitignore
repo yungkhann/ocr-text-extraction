@@ -1,0 +1,14 @@
+# Website Studio (merged from the studio template; dist/ is omitted because this repo tracks its standalone builds)
+node_modules/
+tooling/visual-qa/browsers/
+.env
+.env.*
+!.env.example
+.DS_Store
+.next/
+.astro/
+coverage/
+studio/evidence/**/trace.zip
+studio/evidence/**/checks-*.log
+
+studio/evidence/

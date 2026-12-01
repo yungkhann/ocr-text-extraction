@@ -1,0 +1,340 @@
+{
+ "version": 1,
+ "runId": "d30070d7-444f-4c4f-8077-73220f0825f8",
+ "reviewer": "implementer self-review of the final run (Claude, the session that built it); the three refinement rounds were judged by fresh independent creative-director agents (5.5, 5 and 6 out of 10)",
+ "method": "self-review",
+ "verdict": "partial",
+ "summary": "Partial. All 34 captures of run d30070d7-444f-4c4f-8077-73220f0825f8 opened (as strip views and crops) and their hashes recorded; 19 of 20 audit cases pass with axe at 0 violations; the 20th (1920 in motion) is over Chromium's capture limit and its journey passed in a stand-in run. No open layout or accessibility defect is known. The verdict is not \"pass\" because the refinement loop is exhausted and the last independent review (6/10) judged the page below the brief's bar (V1), and the round-3 fixes have not had a fresh reviewer.",
+ "limitation": "This record is a self-review by the implementer: no fresh independent reviewer looked at the final run. Safari, iOS, Firefox, real devices and screen readers were not tested. Zoom was emulated with viewport sizes.",
+ "captures": [
+  {
+   "id": "home-1920-reduce-initial",
+   "sha256": "b4777701ba8766a5bfce8ba149dd9aae178db282661eca139867401c0d358601",
+   "observation": "Opened as a 7-strip view. Rest state: valley, centred headline, actions bottom left. Platform in reduced motion is three pictures in a row (the scan crop, the recoloured survey, the field table) with their steps; funnel at its final 174/19/4; map with four cards and specimens; Services sticky title and four claims; board of four; Brand Navy close. No overflow. Full-page captures render the pinned opening as its stage plus a long night track, and paint fixed elements (the capsule, the skip link at its resting top:-80px) at the scroll position; both are capture artifacts, not what a visitor sees."
+  },
+  {
+   "id": "home-1920-reduce-licence-selected",
+   "sha256": "6f3b3f98c2a577ab8384cd4f94a8fcdcc28f28ad9dd4a71ff3c5587b6a8ca782",
+   "observation": "Kyzylsay card lit and pressed, its pin lit on the map; the opening shows its last still (satellite, outline, \"See all four licences\"). Funnel at its final stage with the four named. Full-page captures render the pinned opening as its stage plus a long night track, and paint fixed elements (the capsule, the skip link at its resting top:-80px) at the scroll position; both are capture artifacts, not what a visitor sees."
+  },
+  {
+   "id": "home-1440-no-preference-initial",
+   "sha256": "5e0ea9ddec05cd7e5dcc3501364bc0771f0a47d81a1da6fbd8bccd11190ff027",
+   "observation": "Rest state correct (headline in the sky, descriptor and two actions bottom left, LONDON · ASTANA right). About statement uninked at the top of the page as designed; Platform panel and steps, funnel, map with cards, Services, Management row of four with the advisor behind the hairline, contact. No overflow, no broken image. Full-page captures render the pinned opening as its stage plus a long night track, and paint fixed elements (the capsule, the skip link at its resting top:-80px) at the scroll position; both are capture artifacts, not what a visitor sees."
+  },
+  {
+   "id": "home-1440-no-preference-licence-selected",
+   "sha256": "56983e8510452838a5e50b051f8b5ede4008cf9001be573e32aa3e0a77bc1697",
+   "observation": "Kyzylsay selected: card lit, pin lit; the opening stage left at its final frame (outline, target label). Step 03 panel shows the field table crop inset on night. Full-page captures render the pinned opening as its stage plus a long night track, and paint fixed elements (the capsule, the skip link at its resting top:-80px) at the scroll position; both are capture artifacts, not what a visitor sees."
+  },
+  {
+   "id": "home-1440-reduce-initial",
+   "sha256": "fa026678fbec2d4630eb623c5685194e6f26ab3be73b0c503bd82e771e03960d",
+   "observation": "Reduced motion: opening at the valley still, About statement fully inked, Platform three-up, funnel final, map, Services, board, close. One horizon edge (About) as a static profile. Full-page captures render the pinned opening as its stage plus a long night track, and paint fixed elements (the capsule, the skip link at its resting top:-80px) at the scroll position; both are capture artifacts, not what a visitor sees."
+  },
+  {
+   "id": "home-1440-reduce-licence-selected",
+   "sha256": "1de2e1fdeac2ca61a5757e27009b8ddbd22f50f41c10d31c78fe2ee8bd66b57a",
+   "observation": "Kyzylsay pressed; the opening at its last still with the closing link. Capsule painted over the funnel title by the capture (artifact)."
+  },
+  {
+   "id": "home-768-no-preference-initial",
+   "sha256": "ceef3e44a7bb5d5cdcd1af34bcbe0e9bc1e52653c31526cf6c4100a7f237a8c2",
+   "observation": "Tablet: stacked Platform steps with the exact crops at every step (no toolbar or raw JSON), Services rows, board two by two, map with cards in two columns. Headline and statement sizes in proportion. No overflow."
+  },
+  {
+   "id": "home-768-no-preference-menu-open",
+   "sha256": "2874989268680251e4624f20535166e17cc77a793b561ebdb857a920d92bd397",
+   "observation": "Menu sheet over the dimmed hero: five links, Metal Explorer and Contact us; close control visible."
+  },
+  {
+   "id": "home-768-no-preference-licence-selected",
+   "sha256": "9df042ee5be8ae660adfcd25d55454d1b17dc92ecb6df99d0bb31e2646691862",
+   "observation": "Kyzylsay card lit in the two-column card grid; map shows its pin. Full-page captures render the pinned opening as its stage plus a long night track, and paint fixed elements (the capsule, the skip link at its resting top:-80px) at the scroll position; both are capture artifacts, not what a visitor sees."
+  },
+  {
+   "id": "home-768-reduce-initial",
+   "sha256": "5bfab6f55a570b862f1aeea95c06cd5d0e69fae14071d7111f0e59858db07578",
+   "observation": "As the motion capture with every chapter in its final state; About fully inked."
+  },
+  {
+   "id": "home-768-reduce-menu-open",
+   "sha256": "6da1d61a4f73cd26be8dd824a84772b64661ce0d66a45825ff8d5ffb2d32d5bd",
+   "observation": "Menu sheet as in motion; no animation needed to reach it."
+  },
+  {
+   "id": "home-768-reduce-licence-selected",
+   "sha256": "263525c966ac8a29b577a1fad90127efd90a45113bde18a7b6bd66d9d8edf7a8",
+   "observation": "Kyzylsay pressed; final states throughout."
+  },
+  {
+   "id": "home-390-no-preference-initial",
+   "sha256": "e39dfd9c8fc2fd68e9330f83445e1cd6c2d7d4cd3e19cc92ccfb4c40a8f31ce9",
+   "observation": "Phone: opening at the valley with the two full-width actions; single-column chapters; Platform crops legible at phone width; cards stacked with specimens; board two-up; contact. No overflow."
+  },
+  {
+   "id": "home-390-no-preference-menu-open",
+   "sha256": "54998de36df0db2e22f1a1bbfa4c2a8145f5ed5e16a1f609e3c2c76712212a77",
+   "observation": "Full-height menu card: five links at large size, Metal Explorer and Contact us at the foot."
+  },
+  {
+   "id": "home-390-no-preference-licence-selected",
+   "sha256": "0a4f8127b1438b24f3359883fc478a5ca905f8a4aa346f85691cce4a66846591",
+   "observation": "Kyzylsay card lit; the opening stage at its final frame shows the target label \"SAYAK · SKARN AU-CU-MO · TARGET ZONE\" and the placeholder tag. Full-page captures render the pinned opening as its stage plus a long night track, and paint fixed elements (the capsule, the skip link at its resting top:-80px) at the scroll position; both are capture artifacts, not what a visitor sees."
+  },
+  {
+   "id": "home-390-reduce-initial",
+   "sha256": "8e80dbbfd126c5633f00a20acb4771bda55caab96229ba64975c74449b8cae8c",
+   "observation": "Reduced motion on a phone: final states, About inked, funnel final, cards stacked."
+  },
+  {
+   "id": "home-390-reduce-menu-open",
+   "sha256": "f13ea770d686789ee799c3d4b730c8c200b047876ec3aa72fb2958efc2728564",
+   "observation": "Menu card as in motion."
+  },
+  {
+   "id": "home-390-reduce-licence-selected",
+   "sha256": "91ab669e262fcec7a456072bf80651d67461be0028a811435463cadf2872821c",
+   "observation": "Kyzylsay pressed; the opening at its last still."
+  },
+  {
+   "id": "home-375-no-preference-initial",
+   "sha256": "91c9566f92681c79925db3852d84c14e6b36a780fe77e23c177127c0c017fe99",
+   "observation": "As 390: no overflow at 375; the board names wrap to two lines with the roles aligned."
+  },
+  {
+   "id": "home-375-no-preference-menu-open",
+   "sha256": "d1059822813ebb47cf4849ac5a8444e26c6955c933cfc51bcae1921c4d0031fb",
+   "observation": "Menu card fits 375x812 with both actions visible."
+  },
+  {
+   "id": "home-375-no-preference-licence-selected",
+   "sha256": "65283f5e19719613d2a808a433642fcdf76d683563234053e7f697102dee7d2c",
+   "observation": "Kyzylsay card lit; layout as 390."
+  },
+  {
+   "id": "home-375-reduce-initial",
+   "sha256": "70eb0e0e2ee0ccae9f81a77aa83f77e259b2d38483c36acaa82c48973b1d25d5",
+   "observation": "Final states at 375; nothing clipped."
+  },
+  {
+   "id": "home-375-reduce-menu-open",
+   "sha256": "929304f550f4ae347dd0f3a835b73e377156e1dd02fa9c57e3224b2277d5800a",
+   "observation": "Menu card as in motion."
+  },
+  {
+   "id": "home-375-reduce-licence-selected",
+   "sha256": "f51bfe9f6630138116375b7dda0b5017d1ab4ee61cb8c39aa7f40c28d3c84f6f",
+   "observation": "Kyzylsay pressed; the opening at its last still with \"See all four licences\"."
+  },
+  {
+   "id": "metal-explorer-1920-no-preference-initial",
+   "sha256": "9539d8ad5f32b143f8bd6c40a4b007ee09009dd45b335e6845eb8a10bdabc4b9",
+   "observation": "Metal Explorer (unchanged by this redesign): header, the copper atom hero with 118/94, highlights, the periodic table (a list on phones), the element card prompt and the footer, all intact; motion toggle shown."
+  },
+  {
+   "id": "metal-explorer-1920-reduce-initial",
+   "sha256": "47bf9d0555c6b1c36e98f0e91e7b091e84bbb734bb776ec0f282e47a10d03be9",
+   "observation": "Metal Explorer (unchanged by this redesign): header, the copper atom hero with 118/94, highlights, the periodic table (a list on phones), the element card prompt and the footer, all intact; reduced-motion note shown."
+  },
+  {
+   "id": "metal-explorer-1440-no-preference-initial",
+   "sha256": "3f2697bc5d31d44243426ba70c6f9ddb6002c8cac26d6d78e8c2ee82e9b39af8",
+   "observation": "Metal Explorer (unchanged by this redesign): header, the copper atom hero with 118/94, highlights, the periodic table (a list on phones), the element card prompt and the footer, all intact; motion toggle shown."
+  },
+  {
+   "id": "metal-explorer-1440-reduce-initial",
+   "sha256": "03c6ebf2a4138a909e56aa8ba39f78ab9666a58837e7213be9d160dcdc9facf5",
+   "observation": "Metal Explorer (unchanged by this redesign): header, the copper atom hero with 118/94, highlights, the periodic table (a list on phones), the element card prompt and the footer, all intact; reduced-motion note shown."
+  },
+  {
+   "id": "metal-explorer-768-no-preference-initial",
+   "sha256": "3d64b81569e5381cde885895899ff0637b5af64fd5831e37d65948fe86788d7d",
+   "observation": "Metal Explorer (unchanged by this redesign): header, the copper atom hero with 118/94, highlights, the periodic table (a list on phones), the element card prompt and the footer, all intact; motion toggle shown."
+  },
+  {
+   "id": "metal-explorer-768-reduce-initial",
+   "sha256": "e1da220dd2c8069aa9db5f37001a52ed83b404011cf2ba7fbd05b3edc80ae6a7",
+   "observation": "Metal Explorer (unchanged by this redesign): header, the copper atom hero with 118/94, highlights, the periodic table (a list on phones), the element card prompt and the footer, all intact; reduced-motion note shown."
+  },
+  {
+   "id": "metal-explorer-390-no-preference-initial",
+   "sha256": "d2518fbcd81585f217d686f1a71d9e8e6b92cfcd37ecf5b2e6f95245dfb710b5",
+   "observation": "Metal Explorer (unchanged by this redesign): header, the copper atom hero with 118/94, highlights, the periodic table (a list on phones), the element card prompt and the footer, all intact; motion toggle shown."
+  },
+  {
+   "id": "metal-explorer-390-reduce-initial",
+   "sha256": "682c59051d1c3ede1d173f24a2af1b4879061aae7839a5747b50c2a15a272ab4",
+   "observation": "Metal Explorer (unchanged by this redesign): header, the copper atom hero with 118/94, highlights, the periodic table (a list on phones), the element card prompt and the footer, all intact; reduced-motion note shown."
+  },
+  {
+   "id": "metal-explorer-375-no-preference-initial",
+   "sha256": "742a2df37b040ea8a85b201b777c50c21f0a0484184e70711f1650f5b3936877",
+   "observation": "Metal Explorer (unchanged by this redesign): header, the copper atom hero with 118/94, highlights, the periodic table (a list on phones), the element card prompt and the footer, all intact; motion toggle shown."
+  },
+  {
+   "id": "metal-explorer-375-reduce-initial",
+   "sha256": "173974fa2589eee3702ba84593a192b26934415ed693488d0a24d152db295ed7",
+   "observation": "Metal Explorer (unchanged by this redesign): header, the copper atom hero with 118/94, highlights, the periodic table (a list on phones), the element card prompt and the footer, all intact; reduced-motion note shown."
+  }
+ ],
+ "findings": [
+  {
+   "id": "V1",
+   "type": "defect",
+   "severity": "high",
+   "status": "open",
+   "where": "whole page",
+   "description": "Against the brief (Terminal Industries execution quality) the last independent review scored the page 6/10. The round-3 fixes (V2 to V7) were checked by the implementer in headed GPU captures, not by a fresh reviewer, so whether the page now meets the bar is not established. The second half (Services, Management, Contact) is well made but conventional, without a moment of the opening's calibre."
+  },
+  {
+   "id": "V2",
+   "type": "defect",
+   "severity": "high",
+   "status": "resolved",
+   "where": "#hero opening, motion",
+   "description": "Round 3: dead beats and too-short holds. Fixed: 460svh (360 on phones), the lift starts as the exit ends, each statement holds about 13% of the pin and the link about 19%. Checked in beats at 1440x900 and 390x844 (no empty frame at 0, 4, 8, 12, 20, 33, 42, 50, 60, 68, 78, 90%).",
+   "evidence": [
+    "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2c84ced2-574a-41ed-b8af-bb3d77c256cb/scratchpad/b8/sheet-hero.jpg",
+    "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2c84ced2-574a-41ed-b8af-bb3d77c256cb/scratchpad/b9/sheet.jpg"
+   ]
+  },
+  {
+   "id": "V3",
+   "type": "defect",
+   "severity": "high",
+   "status": "resolved",
+   "where": "#hero, phones",
+   "description": "Round 3: a slate band under the picture on phones (round 2's top-aligned crop). Fixed: the 900px-wide crop at full height again (k from MH, centred). Checked at 390x844.",
+   "evidence": [
+    "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2c84ced2-574a-41ed-b8af-bb3d77c256cb/scratchpad/b9/sheet.jpg"
+   ]
+  },
+  {
+   "id": "V4",
+   "type": "defect",
+   "severity": "medium",
+   "status": "resolved",
+   "where": "#platform",
+   "description": "Round 3: the platform screenshot showed an OS toolbar and debug density. Fixed: exact crops (01 the archive page alone, 03 the field table with confidence bars and review chips, inset on night) at every width; flat 12px panels; rail closer.",
+   "evidence": [
+    "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2c84ced2-574a-41ed-b8af-bb3d77c256cb/scratchpad/p2/sheet.jpg"
+   ]
+  },
+  {
+   "id": "V5",
+   "type": "defect",
+   "severity": "medium",
+   "status": "resolved",
+   "where": "#platform, #licences",
+   "description": "Round 3: section labels under the capsule when an anchor link lands. Fixed: top padding at least --hdr + 32px. Checked at 1440x900.",
+   "evidence": [
+    "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2c84ced2-574a-41ed-b8af-bb3d77c256cb/scratchpad/p2/pf-anchor.jpg"
+   ]
+  },
+  {
+   "id": "V6",
+   "type": "defect",
+   "severity": "medium",
+   "status": "resolved",
+   "where": "#hero",
+   "description": "Round 3: the copper outline ran through the statements. Fixed: the outline is masked to 28% below the caption slot; the target label's formula recedes to paper-2.",
+   "evidence": [
+    "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2c84ced2-574a-41ed-b8af-bb3d77c256cb/scratchpad/b8/sheet-hero.jpg"
+   ]
+  },
+  {
+   "id": "V7",
+   "type": "defect",
+   "severity": "medium",
+   "status": "resolved",
+   "where": "#platform, wide screens",
+   "description": "Final audit (cycle-11): axe color-contrast on the inactive steps' 11px labels (--ink-4, 3.6:1). Fixed: they recede only to --ink-3 (4.72:1); the large titles keep --ink-4. cycle-12 axe: 0 violations in every captured case."
+  },
+  {
+   "id": "V8",
+   "type": "limitation",
+   "severity": "medium",
+   "status": "open",
+   "where": "home-1920-no-preference",
+   "description": "The audit cannot capture this case: the page is 17676px tall at 1920x1080 in motion, over Chromium's 16384px full-page capture limit (the 460svh opening added about 860px), so its journey steps did not run in the audit. A stand-in run of the same steps on the GPU passed: main h1 visible, licence-3 clicked and pressed, axe 0 violations initially and with the licence selected, no overflow, no broken image, no console error, 17 viewport tiles.",
+   "evidence": [
+    "/private/tmp/claude-501/-Users-ualikhanyertayev-Desktop-aremca-aremca-landing-aremca-site/2c84ced2-574a-41ed-b8af-bb3d77c256cb/scratchpad/qa/j1920/result.json"
+   ]
+  },
+  {
+   "id": "P1",
+   "type": "preference",
+   "severity": "low",
+   "status": "open",
+   "where": "#services",
+   "description": "Round 3 asked for Services as a row of four; round 2 asked for the sticky title with the claims passing, which is built. Kept, not flip-flopped."
+  },
+  {
+   "id": "P2",
+   "type": "preference",
+   "severity": "low",
+   "status": "open",
+   "where": "#about edge",
+   "description": "The one horizon edge reads to some as torn paper; it is a real DEM transect (owner T-5). Kept."
+  },
+  {
+   "id": "P3",
+   "type": "preference",
+   "severity": "low",
+   "status": "open",
+   "where": "#hero rest state",
+   "description": "Three alignment axes at rest (centred headline, left actions, right cities); word-by-word statements suggested. Not changed (titles rise by line everywhere, one language)."
+  },
+  {
+   "id": "P4",
+   "type": "preference",
+   "severity": "low",
+   "status": "open",
+   "where": "#licences, #hero",
+   "description": "Element symbols (Au-Cu-Mo, HREE) are jargon for a lay reader; they are approved copy and the tests require them; set small and receding."
+  }
+ ],
+ "manualChecks": {
+  "keyboard": {
+   "status": "pass",
+   "observation": "tools/qa/manual-checks.mjs at 1440: 12 tab stops in order (skip link, brand, six nav links, Contact us, the two hero actions, the closing link), every one in view and unobscured; the skip link moves focus to #about. The licence buttons toggle aria-pressed by click (audit journey, every viewport)."
+  },
+  "focus": {
+   "status": "pass",
+   "observation": "Every stop shows a 2px solid outline: navy rgb(0,32,96) on the light capsule, copper-hi rgb(229,161,109) on the dark hero. axe 0 violations in the 19 captured cases and both states of the 1920 stand-in."
+  },
+  "zoom": {
+   "status": "pass",
+   "observation": "200% (720px wide) and 320px reflow: scrollWidth equals innerWidth, nothing clipped (manual.json); the audit found no overflow at 375 to 1920."
+  },
+  "reducedMotion": {
+   "status": "pass",
+   "observation": "Reduced motion: no pin spacers, the funnel figures final (174, 19, 4); the four text elements below full opacity at the top of the page are the opening's statements waiting for their cross-faded stills. Audit captures in the reduce tier show every chapter in its final state."
+  },
+  "motion": {
+   "status": "pass",
+   "observation": "Wheel-scrolling the opening to Services at 1440x900, headed Chromium on ANGLE Metal (Apple M4 Pro): 771 frames, p50 8.3ms, p95 9.2ms, p99 9.4ms; three frames over 25ms (32, 50, 49ms), all between the funnel and the map while the terrain loads; none in the opening or Platform. Beats at 1440x900 and 390x844 show one motion language (transform and opacity only)."
+  }
+ },
+ "artifacts": [
+  {
+   "path": "studio/plans/IMPLEMENTATION.md",
+   "sha256": "efab0fb327a43fd1494ea0846575f5385bf1d35a2985c2306fa8de7c12247ddb",
+   "status": "complete",
+   "observation": "Read in full: the plan and rounds 1 to 3, each with what was fixed and what was not done and why; matches the build."
+  },
+  {
+   "path": "studio/design/DESIGN.md",
+   "sha256": "ee21677e1281e6be973784d4211665a86b49111c3ffcf9738c0c48b2964da1e8",
+   "status": "complete",
+   "observation": "Top section rewritten to the build after round 3 (opening timings, platform crops, leader, numerals, type and shapes); the older directions kept below as history."
+  },
+  {
+   "path": "studio/design/REFERENCE_ANALYSIS.md",
+   "sha256": "bcda77395647eb20cfe726794645a2276cca8dad5c11f541ea134964219ac843",
+   "status": "complete",
+   "observation": "The 2026-11-06 Terminal Industries study used for the rounds: execution traits, not layouts, are borrowed."
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "website-studio-visual-qa",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "audit": "node ../../scripts/visual-audit.mjs" },
+  "dependencies": { "playwright": "1.61.1", "@axe-core/playwright": "4.11.1" },
+  "overrides": { "playwright-core": "1.61.1" }
+}

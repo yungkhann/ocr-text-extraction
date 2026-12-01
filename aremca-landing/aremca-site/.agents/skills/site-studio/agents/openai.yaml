@@ -1,0 +1,6 @@
+interface:
+  display_name: "Site Studio"
+  short_description: "Build, inspect, and refine a complete website"
+  default_prompt: "Use $site-studio to build this website end to end from studio/input/."
+policy:
+  allow_implicit_invocation: true

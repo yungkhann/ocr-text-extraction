@@ -1,0 +1,193 @@
+{
+ "note": "Written by tools/make-ground.py.",
+ "sites": {
+  "sayak": {
+   "scene": "S2A_43TFN_20260829_0_L2A",
+   "date": "2026-08-29",
+   "crs": "EPSG:32643",
+   "size": [
+    2400,
+    1600
+   ],
+   "resolutionM": 10,
+   "centre": [
+    76.93,
+    47.17
+   ],
+   "centreIsApproximate": true,
+   "corners": {
+    "nw": [
+     76.77412,
+     47.24449
+    ],
+    "ne": [
+     77.09105,
+     47.23914
+    ],
+    "sw": [
+     76.76933,
+     47.10058
+    ],
+    "se": [
+     77.08541,
+     47.09526
+    ]
+   },
+   "cloudCover": 0,
+   "composites": {
+    "true": "B04 B03 B02",
+    "swir": "B12 B11 B02 (20 m SWIR resampled to 10 m)"
+   },
+   "relief": {
+    "source": "Copernicus DEM GLO-30 (COG, AWS open data)",
+    "contourIntervalM": 10,
+    "indexContourM": 50,
+    "elevationM": [
+     467,
+     605
+    ]
+   }
+  },
+  "kyzylsay": {
+   "scene": "S2C_40UFA_20260920_0_L2A",
+   "date": "2026-09-20",
+   "crs": "EPSG:32640",
+   "size": [
+    1600,
+    1000
+   ],
+   "resolutionM": 10,
+   "centre": [
+    59.102,
+    49.8159
+   ],
+   "centreIsApproximate": true,
+   "corners": {
+    "nw": [
+     58.99267,
+     49.86279
+    ],
+    "ne": [
+     59.21513,
+     49.85876
+    ],
+    "sw": [
+     58.98898,
+     49.77291
+    ],
+    "se": [
+     59.21103,
+     49.76888
+    ]
+   },
+   "cloudCover": 0,
+   "composites": {
+    "true": "B04 B03 B02",
+    "swir": "B12 B11 B02 (20 m SWIR resampled to 10 m)"
+   },
+   "relief": {
+    "source": "Copernicus DEM GLO-30 (COG, AWS open data)",
+    "contourIntervalM": 10,
+    "indexContourM": 50,
+    "elevationM": [
+     280,
+     388
+    ]
+   }
+  },
+  "tleumbet": {
+   "scene": "S2C_43UFS_20260810_0_L2A",
+   "date": "2026-08-10",
+   "crs": "EPSG:32643",
+   "size": [
+    1600,
+    1000
+   ],
+   "resolutionM": 10,
+   "centre": [
+    76.9335,
+    50.8236
+   ],
+   "centreIsApproximate": true,
+   "corners": {
+    "nw": [
+     76.82171,
+     50.87036
+    ],
+    "ne": [
+     77.04895,
+     50.86659
+    ],
+    "sw": [
+     76.81821,
+     50.78048
+    ],
+    "se": [
+     77.04502,
+     50.77672
+    ]
+   },
+   "cloudCover": 0.004622,
+   "composites": {
+    "true": "B04 B03 B02",
+    "swir": "B12 B11 B02 (20 m SWIR resampled to 10 m)"
+   },
+   "relief": {
+    "source": "Copernicus DEM GLO-30 (COG, AWS open data)",
+    "contourIntervalM": 10,
+    "indexContourM": 50,
+    "elevationM": [
+     235,
+     376
+    ]
+   }
+  },
+  "ishimski": {
+   "scene": "S2B_42UUB_20260810_0_L2A",
+   "date": "2026-08-10",
+   "crs": "EPSG:32642",
+   "size": [
+    1600,
+    1000
+   ],
+   "resolutionM": 10,
+   "centre": [
+    66.4905,
+    51.2547
+   ],
+   "centreIsApproximate": true,
+   "corners": {
+    "nw": [
+     66.37346,
+     51.29709
+    ],
+    "ne": [
+     66.60274,
+     51.30201
+    ],
+    "sw": [
+     66.37857,
+     51.20727
+    ],
+    "se": [
+     66.60741,
+     51.21217
+    ]
+   },
+   "cloudCover": 0,
+   "composites": {
+    "true": "B04 B03 B02",
+    "swir": "B12 B11 B02 (20 m SWIR resampled to 10 m)"
+   },
+   "relief": {
+    "source": "Copernicus DEM GLO-30 (COG, AWS open data)",
+    "contourIntervalM": 10,
+    "indexContourM": 50,
+    "elevationM": [
+     225,
+     306
+    ]
+   }
+  }
+ }
+}

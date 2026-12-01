@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="AREMCA - a critical minerals platform for global markets. Data-driven exploration across Central Asia.">
+<meta name="theme-color" content="#061433">
+<title>AREMCA</title>
+<script>
+/* runs before paint: marks JS as available, so the scroll scenes lay out right from the first frame */
+(function(d){d.classList.remove('no-js');d.classList.add('js');})(document.documentElement);
+</script>
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/hero-sky-2000.webp" imagesrcset="assets/img/hero-sky-1200.webp 1200w, assets/img/hero-sky-1600.webp 1600w, assets/img/hero-sky-2000.webp 2000w" imagesizes="(max-aspect-ratio: 3/2) 150vh, 100vw" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/hero-land-2000.webp" imagesrcset="assets/img/hero-land-1200.webp 1200w, assets/img/hero-land-1600.webp 1600w, assets/img/hero-land-2000.webp 2000w" imagesizes="(max-aspect-ratio: 3/2) 150vh, 100vw" fetchpriority="high">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="assets/img/favicon-64.png">
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+
+<header class="site-header" id="hdr" data-theme="light">
+  <div class="hdr-in">
+    <a class="brand" href="#top" aria-label="AREMCA home">
+      <img class="logo logo-navy" src="assets/img/logo-navy.webp" alt="" width="560" height="122">
+      <img class="logo logo-paper" src="assets/img/logo-paper.webp" alt="" width="560" height="122">
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    <nav class="nav-wrap" aria-label="Main" data-lenis-prevent>
+      <ul class="nav" id="nav">
+        <li><a href="#about">About us</a></li>
+        <li><a href="#platform">Platform</a></li>
+        <li><a href="#licences">Licences</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#management">Management</a></li>
+        <li><a href="metal-explorer/index.html">Metal Explorer</a></li>
+        <li><a href="#contact">Contact us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="descent" id="hero" data-theme="dark" data-hdr="light" aria-labelledby="heroH">
+  <div class="fa" id="fa">
+    <div class="fa-track">
+    <div class="fa-stage">
+      <div class="hero" id="heroLand">
+        <img class="hero-sky" src="assets/img/hero-sky-2000.webp" srcset="assets/img/hero-sky-1200.webp 1200w, assets/img/hero-sky-1600.webp 1600w, assets/img/hero-sky-2000.webp 2000w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" alt="" width="2000" height="1334" fetchpriority="high">
+        <h1 class="hero-h" id="heroH"><span class="hl"><span class="hl-in">Unlocking critical</span></span> <span class="hl"><span class="hl-in">mineral security</span></span> <span class="hl hl-sub"><span class="hl-in">through a data-driven exploration</span></span></h1>
+        <img class="hero-land" src="assets/img/hero-land-2000.webp" srcset="assets/img/hero-land-1200.webp 1200w, assets/img/hero-land-1600.webp 1600w, assets/img/hero-land-2000.webp 2000w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" alt="Mountain valley with a turquoise lake" width="2000" height="1334" fetchpriority="high">
+        <div class="hero-dim" aria-hidden="true"></div>
+        <div class="ds-chip">
+          <p class="hero-desc"><span>Four priority sites in Kazakhstan: rare earths, gold, copper and other metals</span></p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#licences">See the four sites<span class="btn-arrow" aria-hidden="true"></span></a>
+            <a class="btn btn-ghost" href="#platform">How we find targets<span class="btn-arrow" aria-hidden="true"></span></a>
+          </div>
+        </div>
+        <p class="hero-cities" aria-hidden="true">LONDON · ASTANA</p>
+        <span class="ds-cue" aria-hidden="true"><i></i></span>
+      </div>
+      <div class="fa-frame">
+        <div class="fa-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="fa-view">
+          <div class="fa-map">
+            <figure class="fa-arc">
+              <picture>
+                <source media="(max-width: 599px)" srcset="assets/sayak/archive-tall-900.webp" width="900" height="1600">
+                <img src="assets/sayak/archive-1800.webp" srcset="assets/sayak/archive-1200.webp 1200w, assets/sayak/archive-1800.webp 1800w, assets/sayak/archive-2400.webp 2400w" sizes="100vw" alt="Placeholder for the Soviet survey sheet of Sayak: a Soviet-era geological map with a hatched anomaly outlined in red, from another sheet" width="2400" height="1600" loading="lazy" decoding="async">
+              </picture>
+            </figure>
+            <figure class="fa-sat">
+              <picture>
+                <source media="(max-width: 599px)" srcset="assets/sayak/satellite-tall-900.webp" width="900" height="1600">
+                <img src="assets/sayak/satellite-1800.webp" srcset="assets/sayak/satellite-1200.webp 1200w, assets/sayak/satellite-1800.webp 1800w, assets/sayak/satellite-2400.webp 2400w" sizes="100vw" alt="Satellite image of the same ground, centred on the Sayak licence: dry hills of folded rock cut by branching stream beds (Sentinel-2, 29 August 2026)" width="2400" height="1600" loading="lazy" decoding="async">
+              </picture>
+            </figure>
+            <div class="fa-ghost" aria-hidden="true">
+              <picture>
+                <source media="(max-width: 599px)" srcset="assets/sayak/archive-tall-900.webp" width="900" height="1600">
+                <img src="assets/sayak/archive-1800.webp" srcset="assets/sayak/archive-1200.webp 1200w, assets/sayak/archive-1800.webp 1800w, assets/sayak/archive-2400.webp 2400w" sizes="100vw" alt="" width="2400" height="1600" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <svg class="fa-zone" viewBox="0 0 2400 1600" preserveAspectRatio="none" aria-hidden="true" data-cx="1232" data-cy="789" data-box="809 266 1685 1415"><path pathLength="1" d="M951 790L952 771L954 752L958 733L963 715L969 696L976 678L984 661L993 644L999 625L1001 601L1005 576L1015 556L1030 538L1045 522L1061 505L1080 492L1100 482L1117 463L1133 432L1153 410L1178 399L1203 385L1230 367L1259 348L1290 331L1324 315L1361 297L1401 283L1443 273L1486 266L1530 266L1569 278L1600 303L1625 336L1645 372L1663 408L1679 443L1685 484L1679 530L1664 576L1644 619L1619 659L1595 694L1579 722L1564 747L1548 770L1532 791L1516 809L1500 825L1485 840L1474 854L1467 868L1457 880L1446 891L1436 903L1429 915L1421 927L1413 938L1403 949L1394 960L1386 973L1378 987L1370 1002L1361 1018L1352 1037L1341 1058L1329 1080L1315 1103L1298 1127L1279 1158L1257 1192L1231 1211L1204 1213L1170 1247L1120 1332L1063 1398L1013 1415L966 1414L922 1403L885 1377L857 1340L833 1301L815 1258L809 1208L813 1154L822 1102L842 1050L869 1001L890 960L905 928L917 899L927 874L936 851L943 830L949 810Z"/></svg>
+          </div>
+          <div class="fa-fx" aria-hidden="true"></div>
+          <p class="fa-tag" data-placeholder>Placeholder sheet, not the Sayak survey</p>
+          <p class="fa-target" aria-hidden="true"><span>Sayak · <span class="nw">Skarn Au–Cu–Mo</span> · Target zone</span></p>
+        </div>
+        <div class="fa-grat" aria-hidden="true">
+          <span class="fa-t fa-top" style="--t:0.0817">76.80°E</span>
+          <span class="fa-t fa-top" style="--t:0.2394">76.85°E</span>
+          <span class="fa-t fa-top" style="--t:0.3972">76.90°E</span>
+          <span class="fa-t fa-top" style="--t:0.5549">76.95°E</span>
+          <span class="fa-t fa-top" style="--t:0.7127">77.00°E</span>
+          <span class="fa-t fa-top" style="--t:0.8705">77.05°E</span>
+          <span class="fa-t fa-bottom" style="--t:0.0970">76.80°E</span>
+          <span class="fa-t fa-bottom" style="--t:0.2552">76.85°E</span>
+          <span class="fa-t fa-bottom" style="--t:0.4134">76.90°E</span>
+          <span class="fa-t fa-bottom" style="--t:0.5716">76.95°E</span>
+          <span class="fa-t fa-bottom" style="--t:0.7298">77.00°E</span>
+          <span class="fa-t fa-bottom" style="--t:0.8880">77.05°E</span>
+          <span class="fa-t fa-left" style="--t:0.6566">47.15°N</span>
+          <span class="fa-t fa-left" style="--t:0.3091">47.20°N</span>
+          <span class="fa-t fa-right" style="--t:0.9670">47.10°N</span>
+          <span class="fa-t fa-right" style="--t:0.6195">47.15°N</span>
+          <span class="fa-t fa-right" style="--t:0.2720">47.20°N</span>
+        </div>
+      </div>
+      <div class="ds-band">
+        <div class="fa-caps">
+          <p class="fa-cap on" data-beat="0">Mapped by Soviet geologists. Filed away for decades.</p>
+          <p class="fa-cap fa-note" data-beat="1">Sentinel-2, 29 August 2026, at ten metres a pixel.</p>
+          <p class="fa-cap" data-beat="2">Same ground, read again with satellite, geophysics and AI.</p>
+          <p class="fa-cap" data-beat="3"><a class="fa-link" href="#licences">See all four licences<span class="btn-arrow" aria-hidden="true"></span></a></p>
+        </div>
+      </div>
+      <span class="ds-line" aria-hidden="true"></span>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about" data-theme="light" aria-labelledby="aboutH">
+  <div class="edge" aria-hidden="true"><svg viewBox="0 0 1600 100" preserveAspectRatio="none" focusable="false"><path d="M0 100L0.0 81.8 10.1 79.7 20.1 73.7 30.2 67.8 40.3 67.0 50.3 70.0 60.4 70.3 70.4 67.7 80.5 66.1 90.6 67.8 100.6 67.2 110.7 65.3 120.8 61.2 130.8 59.1 140.9 59.3 150.9 62.4 161.0 64.9 171.1 66.2 181.1 66.3 191.2 65.6 201.3 64.0 211.3 61.9 221.4 61.3 231.4 61.8 241.5 62.8 251.6 62.7 261.6 63.5 271.7 64.8 281.8 66.3 291.8 66.5 301.9 67.3 311.9 68.7 322.0 70.4 332.1 71.2 342.1 70.6 352.2 69.8 362.3 69.1 372.3 69.3 382.4 70.8 392.5 73.4 402.5 76.7 412.6 79.3 422.6 81.7 432.7 83.5 442.8 85.2 452.8 86.8 462.9 88.1 473.0 89.1 483.0 89.4 493.1 89.1 503.1 88.2 513.2 87.3 523.3 86.3 533.3 86.5 543.4 88.1 553.5 90.9 563.5 93.2 573.6 94.7 583.6 95.7 593.7 96.1 603.8 96.3 613.8 96.3 623.9 96.3 634.0 96.0 644.0 96.5 654.1 97.5 664.2 99.0 674.2 99.6 684.3 100.0 694.3 99.8 704.4 99.8 714.5 99.8 724.5 99.8 734.6 99.6 744.7 97.9 754.7 94.5 764.8 90.0 774.8 86.8 784.9 84.6 795.0 84.9 805.0 85.5 815.1 87.1 825.2 88.4 835.2 89.4 845.3 90.2 855.3 90.0 865.4 89.6 875.5 88.7 885.5 87.2 895.6 85.3 905.7 82.7 915.7 79.9 925.8 77.4 935.8 74.9 945.9 72.9 956.0 71.1 966.0 69.1 976.1 67.7 986.2 65.6 996.2 64.5 1006.3 62.7 1016.4 60.6 1026.4 56.3 1036.5 48.4 1046.5 43.5 1056.6 43.1 1066.7 48.2 1076.7 53.0 1086.8 56.5 1096.9 59.2 1106.9 60.7 1117.0 61.7 1127.0 62.0 1137.1 61.9 1147.2 61.3 1157.2 60.2 1167.3 59.3 1177.4 58.6 1187.4 58.5 1197.5 57.2 1207.5 55.7 1217.6 53.4 1227.7 53.0 1237.7 52.2 1247.8 53.1 1257.9 52.1 1267.9 52.5 1278.0 52.9 1288.1 55.0 1298.1 56.5 1308.2 57.4 1318.2 58.1 1328.3 58.7 1338.4 59.0 1348.4 58.8 1358.5 58.1 1368.6 56.8 1378.6 55.6 1388.7 54.2 1398.7 52.7 1408.8 50.9 1418.9 49.1 1428.9 47.1 1439.0 45.0 1449.1 40.7 1459.1 31.3 1469.2 19.7 1479.2 10.4 1489.3 10.0 1499.4 16.1 1509.4 23.0 1519.5 28.6 1529.6 31.4 1539.6 34.7 1549.7 37.5 1559.7 40.2 1569.8 42.6 1579.9 44.4 1589.9 46.1 1600.0 47.4 1600 100Z"/></svg></div>
+  <canvas class="sgrid" aria-hidden="true"></canvas>
+  <div class="wrap about-in">
+    <p class="kicker">About us</p>
+    <h2 class="h2 split" id="aboutH">What AREMCA does</h2>
+    <p class="fill lead" id="fill">AREMCA pairs a proprietary AI platform, built on Soviet-era archives and modern remote sensing, with seven years of in-country expertise.</p>
+    <p class="sign">Afzal Amin<span>Founder &amp; CEO</span></p>
+  </div>
+</section>
+
+<section class="platform" id="platform" data-theme="light" aria-labelledby="platformH">
+  <div class="wrap sec-head">
+    <p class="kicker">Our platform</p>
+    <h2 class="h2 split" id="platformH">From archive to drill target.</h2>
+  </div>
+  <div class="wrap pf" id="pf">
+    <div class="pf-media" aria-hidden="true"><div class="pf-sticky"><div class="pf-panel"></div><span class="pf-tick"></span></div></div>
+    <div class="pf-list">
+      <article class="pf-step" data-i="0">
+        <figure class="pf-fig fig-read"><img src="assets/img/platform-interface-1874.webp" srcset="assets/img/platform-interface-1000.webp 1000w, assets/img/platform-interface-1874.webp 1874w" sizes="(min-width: 1024px) 100vw, 150vw" alt="An archive page in Russian, as the AREMCA platform receives it" width="1874" height="994" loading="lazy"></figure>
+        <div class="pf-text">
+          <p class="pf-k"><span class="idx">01</span>Read</p>
+          <h3 class="h3">Soviet state archives</h3>
+          <p>50 million pages of geological surveys and confirmed occurrences, read in the original Russian.</p>
+        </div>
+      </article>
+      <article class="pf-step" data-i="1">
+        <figure class="pf-fig fig-signal"><img src="assets/img/platform-magnetics-tone-1800.webp" srcset="assets/img/platform-magnetics-tone-960.webp 960w, assets/img/platform-magnetics-tone-1200.webp 1200w, assets/img/platform-magnetics-tone-1800.webp 1800w" sizes="(min-width: 1024px) 46vw, 100vw" alt="Magnetic survey grid overlaid on satellite imagery" width="1800" height="1262" loading="lazy"></figure>
+        <div class="pf-text">
+          <p class="pf-k"><span class="idx">02</span>Combine</p>
+          <h3 class="h3">Modern signals</h3>
+          <p>Satellite spectral imagery, geophysics, geochemistry and mineral-systems models, layered together.</p>
+        </div>
+      </article>
+      <article class="pf-step" data-i="2">
+        <figure class="pf-fig fig-output"><img src="assets/img/platform-interface-1874.webp" srcset="assets/img/platform-interface-1000.webp 1000w, assets/img/platform-interface-1874.webp 1874w" sizes="(min-width: 1024px) 100vw, 150vw" alt="The fields the platform reads from that page, each with a confidence score and a review flag" width="1874" height="994" loading="lazy"></figure>
+        <div class="pf-text">
+          <p class="pf-k"><span class="idx">03</span>Choose</p>
+          <h3 class="h3">Drill-ready targets</h3>
+          <p>Economically ranked, auditable reports aligned to the international and Kazakh reporting standards (<abbr title="the JORC Code, the Australasian code for reporting exploration results and mineral resources">JORC</abbr>, <abbr title="National Instrument 43-101, the Canadian standard for disclosing mineral projects">NI 43-101</abbr> and <abbr title="the Kazakhstan code for public reporting of exploration results and mineral resources">KAZ RC</abbr>).</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="traction" id="traction" data-theme="dark" aria-labelledby="tractionH">
+  <div class="fz" id="fz">
+    <div class="fz-stage">
+      <div class="fz-plate" aria-hidden="true">
+        <canvas class="fz-canvas"></canvas>
+        <ul class="fz-sites">
+          <li>Sayak</li>
+          <li>Kyzylsay</li>
+          <li>Tleumbet</li>
+          <li>Ishimski</li>
+        </ul>
+      </div>
+      <div class="wrap fz-ui">
+        <h2 class="h2 split" id="tractionH">A disciplined, <span class="nw">data-driven</span> funnel.</h2>
+        <div class="fz-frame" aria-hidden="true"></div>
+        <ol class="fz-steps">
+          <li class="fz-step" data-stage="0">
+            <p class="fz-fig"><span class="fz-key" aria-hidden="true"></span><span class="fz-n" data-count="174">174</span> <span class="fz-l">Targets surveyed</span></p>
+          </li>
+          <li class="fz-step" data-stage="1">
+            <p class="fz-fig"><span class="fz-key" aria-hidden="true"></span><span class="fz-n" data-count="19">19</span> <span class="fz-l">Sites explored</span></p>
+          </li>
+          <li class="fz-step" data-stage="2">
+            <p class="fz-fig"><span class="fz-key" aria-hidden="true"></span><span class="fz-n" data-count="4">4</span> <span class="fz-l">Priority sites</span></p>
+            <div class="fz-more"><p class="fz-c">Sayak, Kyzylsay, Tleumbet and Ishimski.</p></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="licences" id="licences" data-theme="dark" aria-labelledby="licencesH">
+  <div class="wrap">
+    <div class="sec-head ctr">
+      <p class="kicker">AREMCA active licences</p>
+      <h2 class="h2 split" id="licencesH">Four priority sites in Kazakhstan.</h2>
+      <p class="sec-note">A licence is government permission to explore an area.</p>
+    </div>
+  </div>
+  <div class="lx" id="lx">
+    <div class="lx-map">
+      <picture>
+        <source media="(max-width: 599px)" srcset="assets/terrain/still-sm-840.webp 840w, assets/terrain/still-sm-1260.webp 1260w" sizes="100vw">
+        <source media="(max-width: 1099px)" srcset="assets/terrain/still-md-780.webp 780w, assets/terrain/still-md-1560.webp 1560w" sizes="100vw">
+        <img class="lx-still" src="assets/terrain/still-1600.webp" srcset="assets/terrain/still-1200.webp 1200w, assets/terrain/still-1600.webp 1600w, assets/terrain/still-2400.webp 2400w" sizes="100vw" alt="Satellite relief map of Kazakhstan with AREMCA's four licence locations marked" width="2400" height="1600" loading="lazy" decoding="async">
+      </picture>
+      <canvas class="terrain-ghost" hidden></canvas>
+      <div class="lx-places" aria-hidden="true"></div>
+      <div class="lx-pins" aria-hidden="true"></div>
+    </div>
+    <div class="wrap lx-side">
+      <p class="approx">Approximate locations</p>
+      <ul class="sites" aria-label="Licences">
+        <li><button class="site" type="button" data-marker="licence-4" data-lat="47.17" data-lon="76.9335" aria-pressed="false"><span class="site-n">Sayak</span><span class="site-p">Gold, copper, molybdenum</span><span class="site-m">Skarn Au–Cu–Mo</span><span class="spec"><img src="assets/specimens/copper-240.webp" srcset="assets/specimens/copper-120.webp 120w, assets/specimens/copper-240.webp 240w, assets/specimens/copper-520.webp 520w" sizes="(min-width: 1667px) 100px, (min-width: 1200px) 6vw, 72px" alt="" width="240" height="221" loading="lazy" decoding="async"><span class="spec-c" aria-hidden="true">Native copper · reference specimen, not from Sayak</span></span></button></li>
+        <li><button class="site" type="button" data-marker="licence-3" data-lat="49.8159" data-lon="59.102" aria-pressed="false"><span class="site-n">Kyzylsay</span><span class="site-p">Zirconium, niobium, molybdenum, heavy rare earths</span><span class="site-m">Zr–Nb–Mo &amp; HREE, alkaline granite</span><span class="spec"><img src="assets/specimens/zircon-240.webp" srcset="assets/specimens/zircon-120.webp 120w, assets/specimens/zircon-240.webp 240w, assets/specimens/zircon-520.webp 520w" sizes="(min-width: 1667px) 100px, (min-width: 1200px) 6vw, 72px" alt="" width="240" height="163" loading="lazy" decoding="async"><span class="spec-c" aria-hidden="true">Zircon · reference specimen, not from Kyzylsay</span></span></button></li>
+        <li><button class="site" type="button" data-marker="licence-2" data-lat="50.8236" data-lon="76.9335" aria-pressed="false"><span class="site-n">Tleumbet</span><span class="site-p">Beryllium, zirconium, heavy rare earths</span><span class="site-m">Be–Zr &amp; HREE, alkaline granite</span><span class="spec"><img src="assets/specimens/beryl-240.webp" srcset="assets/specimens/beryl-120.webp 120w, assets/specimens/beryl-240.webp 240w, assets/specimens/beryl-520.webp 520w" sizes="(min-width: 1667px) 100px, (min-width: 1200px) 6vw, 72px" alt="" width="240" height="207" loading="lazy" decoding="async"><span class="spec-c" aria-hidden="true">Beryl (aquamarine) · reference specimen, not from Tleumbet</span></span></button></li>
+        <li><button class="site" type="button" data-marker="licence-1" data-lat="51.2547" data-lon="66.4905" aria-pressed="false"><span class="site-n">Ishimski</span><span class="site-p">Heavy rare earths, niobium, zirconium</span><span class="site-m">HREE &amp; Nb–Zr, nepheline syenite</span><span class="spec"><img src="assets/specimens/gadolinite-240.webp" srcset="assets/specimens/gadolinite-120.webp 120w, assets/specimens/gadolinite-240.webp 240w, assets/specimens/gadolinite-520.webp 520w" sizes="(min-width: 1667px) 100px, (min-width: 1200px) 6vw, 72px" alt="" width="240" height="187" loading="lazy" decoding="async"><span class="spec-c" aria-hidden="true">Gadolinite · reference specimen, not from Ishimski</span></span></button></li>
+      </ul>
+      <div class="lx-foot">
+      <p class="lx-more">Read about the metals in the Metal Explorer: <a href="metal-explorer/index.html#Au">gold</a>, <a href="metal-explorer/index.html#Cu">copper</a>, <a href="metal-explorer/index.html#Mo">molybdenum</a>, <a href="metal-explorer/index.html#Zr">zirconium</a>, <a href="metal-explorer/index.html#Nb">niobium</a>, <a href="metal-explorer/index.html#Be">beryllium</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services" data-theme="light" aria-labelledby="servicesH">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Our services</p>
+      <h2 class="h2 split" id="servicesH">Everything exploration needs, in one platform.</h2>
+    </div>
+    <ol class="svc">
+      <li class="svc-col"><span class="idx">01</span><h3 class="h3">Vast Resources</h3><p><b class="fig">Tier-1</b> potential in rare earths (<abbr title="rare earth elements">REE</abbr>), copper, gold and tungsten, in belts untouched since the Soviet era.</p></li>
+      <li class="svc-col"><span class="idx">02</span><h3 class="h3">Data-Driven Targeting</h3><p>AI reads <b class="fig">~50M</b> archive pages in under <b class="fig">1%</b> of manual time and ranks hundreds of targets.</p></li>
+      <li class="svc-col"><span class="idx">03</span><h3 class="h3">Local Relationships</h3><p><b class="fig">Seven years</b> of trust at every level of government, and a proven route to new licences.</p></li>
+      <li class="svc-col"><span class="idx">04</span><h3 class="h3">Exploration Expertise</h3><p><b class="fig">19</b> sites explored and <b class="fig">4</b> advanced, with several licences run in parallel.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="team" id="management" data-theme="light" aria-labelledby="teamH">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Executive management</p>
+      <h2 class="h2 split" id="teamH">Operators with deep ties to Central Asia.</h2>
+    </div>
+    <ul class="people">
+      <li class="person"><figure class="ph" style="--z:1;--o:50% 30%"><img src="assets/img/team-afzal-amin.webp" data-colour="assets/img/team-afzal-amin-colour.webp" alt="Afzal Amin" width="448" height="560" loading="lazy"></figure><h3 class="h3">Afzal Amin</h3><p class="role">Founder &amp; CEO</p><p class="bio">Former British Army strategist with 11 years operating in Central Asia.</p></li>
+      <li class="person"><figure class="ph" style="--z:1.28;--o:48% 10%"><img src="assets/img/team-brooks-newmark.webp" data-colour="assets/img/team-brooks-newmark-colour.webp" alt="Brooks Newmark" width="480" height="600" loading="lazy"></figure><h3 class="h3">Brooks Newmark</h3><p class="role">Chairman</p><p class="bio">Former UK MP and Minister; ex-Senior Partner at Apollo Global Management.</p></li>
+      <li class="person"><figure class="ph ph-busy" style="--z:1.1;--o:52% 56%"><img src="assets/img/team-mark-parker-480.webp" data-colour="assets/img/team-mark-parker-colour.webp" srcset="assets/img/team-mark-parker-480.webp 480w, assets/img/team-mark-parker.webp 800w" sizes="(min-width: 1024px) 23vw, (min-width: 600px) 46vw, 46vw" alt="Mark Parker" width="800" height="1000" loading="lazy"></figure><h3 class="h3">Mark Parker, <abbr title="Member of the Institute of Materials, Minerals and Mining">MIMMM</abbr></h3><p class="role">Independent Qualified Person (<abbr title="Qualified Person">QP</abbr>)</p><p class="bio">Geophysicist with 52 years in mineral exploration; Competent Person.</p></li>
+    </ul>
+    <div class="advisory">
+      <p class="kicker">Advisory board</p>
+      <div class="person person-wide"><figure class="ph" style="--z:1.06;--o:52% 52%"><img src="assets/img/team-lord-richards-480.webp" data-colour="assets/img/team-lord-richards-colour.webp" srcset="assets/img/team-lord-richards-480.webp 480w, assets/img/team-lord-richards.webp 800w" sizes="(min-width: 1024px) 23vw, (min-width: 600px) 46vw, 46vw" alt="Field Marshal Lord Richards" width="800" height="1000" loading="lazy"></figure><div class="pw-text"><h3 class="h3">Field Marshal Lord Richards</h3><p class="role">Head of Advisory Board</p><p class="bio">Former Chief of the Defence Staff; author and expert on geostrategy and risk.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" data-theme="dark" aria-labelledby="contactH">
+  <div class="wrap contact-in">
+    <div class="contact-top">
+      <p class="kicker">Contact us</p>
+      <h2 class="talk" id="contactH">Let's talk.</h2>
+      <div class="mailrow">
+        <a class="mail btn btn-primary btn-xl" id="mail" href="mailto:hq@aremca.net">hq@aremca.net<span class="btn-arrow" aria-hidden="true"></span></a>
+        <button class="btn btn-ghost" id="copy" type="button">Copy email</button>
+        <span class="sr-only" id="copyStatus" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+    <dl class="info">
+      <div><dt>Company</dt><dd>AREMCA<br>Critical minerals platform</dd></div>
+      <div><dt>London</dt><dd>United Kingdom</dd></div>
+      <div><dt>Astana</dt><dd>Kazakhstan</dd></div>
+      <div><dt>Email</dt><dd>hq@aremca.net</dd></div>
+    </dl>
+    <footer class="foot">
+      <img src="assets/img/logo-paper.webp" alt="AREMCA" width="560" height="122" loading="lazy">
+      <div class="credits">
+        <p class="credit">Map imagery: NASA Earth Observatory. Elevation: NOAA ETOPO1. Borders: Natural Earth.</p>
+        <p class="credit credit-sat">Satellite: contains modified Copernicus Sentinel data 2026 (Sentinel-2 L2A, 29 August 2026). Relief: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.</p>
+        <p class="credit credit-spec">Specimen photographs: Geoscience Digital Image Library (GeoDIL), CC0.</p>
+      </div>
+      <span>© 2026 AREMCA</span>
+    </footer>
+  </div>
+</section>
+</main>
+
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/vendor/SplitText.min.js" defer></script>
+<script src="js/vendor/lenis.min.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/archives.js" defer></script>
+<script src="js/survey-grid.js" defer></script>
+<script src="js/steps.js" defer></script>
+<script src="js/funnel.js" defer></script>
+<script src="js/terrain.js" defer></script>
+<script src="js/licences.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+---
+/**
+ * Index list: the container for IndexRow (DESIGN_SYSTEM.md §10.2).
+ * `reveal` staggers the rows in (MOTION_SYSTEM.md §3.2).
+ */
+interface Props {
+  as?: 'ul' | 'ol';
+  reveal?: boolean;
+  /** Two columns of rows from 640 px (long lists such as regions). */
+  columns?: 1 | 2;
+  class?: string;
+  'aria-label'?: string;
+}
+const { as: Tag = 'ul', reveal = false, columns = 1, class: className, ...rest } = Astro.props;
+---
+
+<Tag
+  role="list"
+  data-reveal={reveal ? 'rows' : undefined}
+  class:list={['border-t border-(--rule)', columns === 2 && 'sm:grid sm:grid-cols-2 sm:gap-x-(--grid-gap)', className]}
+  {...rest}><slot /></Tag
+>

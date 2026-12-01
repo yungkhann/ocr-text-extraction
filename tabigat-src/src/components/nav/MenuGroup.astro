@@ -1,0 +1,26 @@
+---
+/** A labelled group of secondary links inside DisclosureMenu (e.g. app stores). */
+import Link from '../ui/Link.astro';
+interface Props {
+  label: string;
+  links: { href: string; label: string }[];
+}
+const { label, links } = Astro.props;
+---
+
+<li class="mt-2 flex flex-col items-stretch gap-1 border-t border-line px-5 pt-4 pb-3 leading-[1.35]">
+  <span>{label}</span>
+  <span class="-mx-3 flex gap-2">
+    {
+      links.map((l) => (
+        <Link
+          href={l.href}
+          variant="plain"
+          class="flex items-center justify-between gap-4 px-3 py-2 text-ui-s leading-[1.35] text-ink-2 no-underline hover:bg-mist"
+        >
+          {l.label}
+        </Link>
+      ))
+    }
+  </span>
+</li>

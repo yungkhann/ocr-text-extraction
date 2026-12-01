@@ -1,0 +1,11 @@
+/*
+ * The one stylesheet every page imports. Tailwind CSS v4 is the styling
+ * system (CLAUDE.md); global CSS is limited to tokens, font faces, base
+ * behaviour and specialised motion. Components style themselves with utilities.
+ * Source of truth: docs/redesign/DESIGN_SYSTEM.md, MOTION_SYSTEM.md.
+ */
+@import 'tailwindcss';
+@import './theme.css';
+@import './fonts.css';
+@import './base.css';
+@import './motion.css';

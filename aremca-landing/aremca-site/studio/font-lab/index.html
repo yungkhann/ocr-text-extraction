@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Typeface options</title>
+<!-- A local decision aid, not part of the site. Preview fonts load from Google Fonts; the site self-hosts its fonts. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+:root{
+  --night:#061433;--navy:#002060;--sky:#e9eef2;--chalk:#f6f8f9;--ink:#0a1633;--ink-2:#46526b;
+  --paper:#f2f5f8;--paper-2:#a9b6cf;--anomaly:#f2504b;--rule:#d3dbe4;--focus:#002060;
+  --ui:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --gutter:clamp(16px,3.2vw,48px);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--chalk);color:var(--ink);font:400 15px/1.5 var(--ui)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--gutter)}
+
+/* page header: system UI only, so the chrome never favours a candidate */
+.top{padding:clamp(28px,4vw,56px) 0 20px}
+.top h1{margin:0;font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:-.02em;font-weight:650;color:var(--navy)}
+.top p{margin:10px 0 0;max-width:72ch;color:var(--ink-2)}
+.views{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:22px}
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:#e1e7ee}
+.seg button{border:0;background:none;padding:8px 16px;border-radius:999px;font-weight:550;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:0 1px 2px rgba(10,22,51,.12)}
+.short{font-size:14px;color:var(--ink-2)}
+.short strong{color:var(--navy)}
+
+/* option cards */
+.opts{display:grid;gap:clamp(28px,4vw,56px);padding:12px 0 64px}
+.opt{scroll-margin-top:16px}
+.o-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.o-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;min-width:0}
+.o-n{font:600 13px/1 var(--ui);font-variant-numeric:tabular-nums;color:#fff;background:var(--navy);padding:5px 7px;border-radius:4px}
+.opt[data-id="current"] .o-n{background:var(--anomaly)}
+.o-title h2{margin:0;font-size:clamp(19px,1.7vw,23px);font-weight:650;letter-spacing:-.01em;color:var(--navy)}
+.o-mood{color:var(--ink-2)}
+.o-act{display:flex;gap:8px}
+.btn{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:8px 14px;font-weight:550;font-size:14px;color:var(--navy)}
+.btn:hover{border-color:var(--navy)}
+.btn.star[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.o-fonts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 20px;margin:12px 0 14px}
+.o-fonts div{min-width:0}
+.o-fonts dt{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+.o-fonts dd{margin:2px 0 0;font-weight:550}
+.kz-yes{color:#17663a}.kz-no{color:#9a2a25}
+.o-note{margin:14px 0 0;max-width:96ch}
+.o-note b{font-weight:650}
+.o-lic{margin:6px 0 0;font-size:13px;color:var(--ink-2)}
+
+/* specimen: set only in the option's typefaces, through these per-card properties */
+.spec{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);grid-template-rows:auto auto;border-radius:6px;overflow:hidden;box-shadow:0 1px 0 var(--rule),0 10px 30px -18px rgba(10,22,51,.35)}
+.s-hero{position:relative;background:linear-gradient(180deg,#d6e1ea,var(--sky) 70%);padding:clamp(22px,3vw,44px) clamp(20px,3vw,44px) clamp(28px,3.4vw,48px);min-height:clamp(250px,24vw,330px)}
+.s-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,rgba(0,32,96,0),rgba(0,32,96,.07));pointer-events:none}
+.s-kick{margin:0;font-family:var(--fm);font-stretch:var(--fms);font-weight:400;font-size:12px;line-height:1;letter-spacing:.24em;color:#5a6984}
+.s-h1{margin:18px 0 0;font-family:var(--fd);font-weight:var(--fdw);font-stretch:var(--fds);font-variation-settings:var(--fdvs);
+  letter-spacing:var(--fdt);line-height:var(--fdlh);font-size:calc(clamp(30px,4.6vw,68px) * var(--fdk));color:var(--navy)}
+.s-h1 .l{display:block;text-transform:var(--fdtt)}
+.s-h1 .sub{display:block;margin-top:.75em;font-size:clamp(15px,1.45vw,21px);font-weight:var(--fsw);line-height:1.2;letter-spacing:-.01em;font-variation-settings:normal;text-transform:none}
+.s-fz{grid-row:1/3;grid-column:2;background:var(--night);color:var(--paper);padding:clamp(22px,2.6vw,38px)}
+.s-h2{margin:0 0 clamp(16px,2vw,26px);font-family:var(--fd);font-weight:var(--fhw);font-stretch:var(--fds);font-variation-settings:var(--fhvs);
+  letter-spacing:var(--fht);text-transform:var(--fdtt);font-size:calc(clamp(26px,2.5vw,40px) * var(--fhk));line-height:1.04}
+.s-h2 .l{display:block;white-space:nowrap}
+.s-figs{list-style:none;margin:0;padding:0}
+.s-figs li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:11px 0;border-top:1px solid rgba(169,182,207,.2)}
+.s-n{font-family:var(--fm);font-weight:var(--fmw);font-stretch:var(--fms);font-size:clamp(30px,3vw,48px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.s-figs li.red .s-n{color:var(--anomaly)}
+.s-l{font-family:var(--fb);font-weight:var(--flw);font-size:15px;color:var(--paper-2)}
+.s-txt{background:#fff;padding:clamp(20px,2.6vw,36px) clamp(20px,3vw,44px)}
+.s-idx{margin:0;font-family:var(--fm);font-stretch:var(--fms);font-size:13px;letter-spacing:.02em;color:var(--ink-2)}
+.s-h3{margin:6px 0 8px;font-family:var(--fb);font-weight:var(--fh3w);font-size:clamp(21px,1.9vw,28px);line-height:1.15;letter-spacing:-.01em;color:var(--navy)}
+.s-p{margin:0;max-width:54ch;font-family:var(--fb);font-weight:var(--fbw);font-size:17px;line-height:1.6}
+.s-kz{margin:14px 0 0;font-family:var(--fb);font-weight:var(--fbw);font-size:15px;color:var(--ink-2)}
+.s-kz span{font-family:var(--ui);font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-right:8px}
+
+/* live view: the real page in a frame, with the chosen pairing injected */
+.live{padding:0 0 24px}
+.bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:12px 0;background:var(--chalk)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px;max-width:100%;scrollbar-width:thin}
+.chip{flex:none;border:1px solid var(--rule);background:#fff;border-radius:999px;padding:7px 12px;font-size:14px;font-weight:550;color:var(--ink-2);white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip b{font-variant-numeric:tabular-nums;margin-right:6px;font-weight:650}
+.live-note{margin:0 0 12px;font-size:14px;color:var(--ink-2);max-width:96ch}
+.live-name{font-weight:650;color:var(--navy)}
+.stage{display:flex;justify-content:center;background:#dfe5ec;border-radius:6px;padding:10px}
+.stage iframe{display:block;width:100%;height:calc(100vh - 190px);min-height:480px;border:0;border-radius:3px;background:#fff;box-shadow:0 8px 28px -16px rgba(10,22,51,.5);transition:width .3s ease}
+.stage[data-w="768"] iframe{width:768px;max-width:100%}
+.stage[data-w="390"] iframe{width:390px;max-width:100%}
+.file-warn{padding:16px;border-radius:6px;background:#fff3f2;color:#7a1f1b}
+
+.foot{border-top:1px solid var(--rule);padding:20px 0 40px;font-size:13px;color:var(--ink-2)}
+.foot p{margin:0 0 6px;max-width:110ch}
+
+@media (max-width:860px){
+  .spec{grid-template-columns:minmax(0,1fr)}
+  .s-fz{grid-row:auto;grid-column:auto}
+  .o-fonts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .o-act{width:100%}
+  .o-act .btn{flex:1}
+  .stage{padding:6px}
+}
+@media (prefers-reduced-motion:reduce){.stage iframe{transition:none}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <h1>Typeface options</h1>
+  <p>Ten pairings beside the current one (00), each set in the site's approved copy and colours. Compare the specimens,
+    or open any pairing on the real page. Every family is free for commercial use under the SIL Open Font License 1.1.</p>
+  <div class="views">
+    <div class="seg" role="group" aria-label="View">
+      <button type="button" id="vCompare" aria-pressed="true">Compare specimens</button>
+      <button type="button" id="vLive" aria-pressed="false">On the real page</button>
+    </div>
+    <p class="short" id="short" aria-live="polite"></p>
+  </div>
+</header>
+
+<main>
+  <section class="wrap opts" id="compare" aria-label="Specimens"></section>
+  <section class="wrap live" id="live" aria-label="On the real page" hidden>
+    <div class="bar">
+      <div class="chips" id="chips" role="group" aria-label="Typeface option"></div>
+      <div class="seg" id="widths" role="group" aria-label="Preview width">
+        <button type="button" data-w="full" aria-pressed="true">Desktop</button>
+        <button type="button" data-w="768" aria-pressed="false">Tablet</button>
+        <button type="button" data-w="390" aria-pressed="false">Phone</button>
+      </div>
+    </div>
+    <p class="live-note" id="liveNote"></p>
+    <div class="stage" id="stage" data-w="full"><iframe id="site" title="The AREMCA home page with the selected typefaces"></iframe></div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Licences: each family's METADATA.pb in github.com/google/fonts was checked on 2026-10-25, and all read
+    <code>license: "OFL"</code> (SIL Open Font License 1.1: commercial use, embedding and self-hosting allowed; the font
+    files cannot be sold on their own).</p>
+  <p>The Kazakh Cyrillic row is measured in your browser: it checks whether each typeface draws the letters Ә Ғ Қ Ң Ө Ұ Ү Һ І
+    (upper and lower case) itself or falls back to a system font.</p>
+  <p>The site's funnel map draws its small coordinate labels in Martian Mono on a canvas, so those labels do not change in
+    the real-page view. Choosing a new pairing means self-hosting its files, re-tuning the hero, and re-running the page-weight
+    and layout checks.</p>
+</footer>
+
+<script>
+const OPTIONS=[
+  {id:'current',n:'00',name:'Current: Survey Lines',mood:'Technical warmth',
+    d:{f:'Geologica',w:330,t:'-.035em',lh:.92,vs:'"SHRP" 60',k:1},h:{w:360,t:'-.025em',vs:'"SHRP" 40'},
+    b:{f:'Geologica',w:380,lw:450,h3:420},m:{f:'Martian Mono',w:300,s:'87.5%'},
+    gf:['Geologica:slnt,wght,CRSV,SHRP@-12..0,100..900,0..1,0..100','Martian+Mono:wdth,wght@75..112.5,100..800'],
+    note:'Geologica’s sharpness axis cuts the corners of each letter, a little like survey ticks, and Martian Mono makes the figures read like an instrument display.',
+    watch:'Distinctive but unfamiliar. Geologica draws every Kazakh letter but Martian Mono does not, and the site self-hosts only the Latin files today.',
+    credit:'Geologica: Monokrom, Sindre Bremnes, Frode Helland. Martian Mono: Roman Shamin, Evil Martians.'},
+  {id:'plex',n:'01',name:'Engineering report',mood:'Engineered, sober, trustworthy',
+    d:{f:'IBM Plex Sans',w:300,t:'-.03em',lh:.95,k:1},h:{w:340,t:'-.02em'},
+    b:{f:'IBM Plex Sans',w:400,lw:450,h3:450},m:{f:'IBM Plex Mono',w:300},
+    gf:['IBM+Plex+Sans:wdth,wght@75..100,100..700','IBM+Plex+Mono:wght@300;400;500'],
+    note:'IBM’s corporate typeface. The sans and the mono share one skeleton, so the text and the figures read as one technical report.',
+    watch:'More corporate than cinematic, and widely used in technology.',
+    credit:'IBM Plex: Mike Abbink, Bold Monday.'},
+  {id:'cinema',n:'02',name:'Cinematic serif',mood:'Film title, editorial',serif:true,
+    d:{f:'Instrument Serif',w:400,t:'-.015em',lh:.94,k:1.1},h:{w:400,t:'-.01em',k:1.08},
+    b:{f:'Instrument Sans',w:400,lw:450,h3:500},m:{f:'JetBrains Mono',w:300},
+    gf:['Instrument+Serif:ital@0;1','Instrument+Sans:wdth,wght@75..100,400..700','JetBrains+Mono:wght@100..800'],
+    note:'A condensed display serif sets the hero like a film title card, while Instrument Sans and JetBrains Mono keep the data crisp.',
+    watch:'Instrument Serif has one weight (plus italic), so the hero cannot go lighter or heavier.',
+    credit:'Instrument Serif and Sans: Rodrigo Fuenzalida, Jordan Egstad. JetBrains Mono: JetBrains, Philipp Nurullin, Konstantin Bulenkov.'},
+  {id:'survey',n:'03',name:'Survey sheet',mood:'Cartographic, map titling',
+    d:{f:'Archivo',w:300,s:'118%',t:'-.02em',lh:.96,k:.86},h:{w:330,t:'-.015em',k:.9},
+    b:{f:'Archivo',w:400,lw:450,h3:450},m:{f:'Azeret Mono',w:300},
+    gf:['Archivo:wdth,wght@62..125,100..900','Azeret+Mono:wght@100..900'],
+    note:'Archivo’s width axis runs the headlines wide, like the titling on a survey map, while the text stays at normal width. Azeret Mono’s figures are even and geometric.',
+    watch:'The hero has to be set about 14% smaller to fit.',
+    credit:'Archivo: Omnibus-Type. Azeret Mono: Displaay, Martin Vácha.'},
+  {id:'signage',n:'04',name:'Mine signage',mood:'Heavy industry, signage',
+    d:{f:'Big Shoulders',w:600,t:'.005em',lh:.9,tt:'uppercase',k:1.08,sw:500},h:{w:600,t:'.01em',k:1.06},
+    b:{f:'Barlow',w:400,lw:500,h3:500},m:{f:'Chivo Mono',w:300},
+    gf:['Big+Shoulders:opsz,wght@10..72,100..900','Barlow:wght@400;500;600','Chivo+Mono:wght@100..900'],
+    note:'Condensed American Gothic capitals in the spirit of industrial signage: the most heavy-industry voice in the set. Barlow, drawn from Californian road signs and number plates, keeps the text calm.',
+    watch:'Long all-caps headlines read more slowly, and it is the least cinematic option.',
+    credit:'Big Shoulders: Patric King. Barlow: Jeremy Tribby. Chivo Mono: Omnibus-Type.'},
+  {id:'bricolage',n:'05',name:'Contemporary grotesque',mood:'Crafted, distinctive',
+    d:{f:'Bricolage Grotesque',w:350,t:'-.04em',lh:.92,k:1},h:{w:380,t:'-.03em'},
+    b:{f:'Bricolage Grotesque',w:400,lw:450,h3:450},m:{f:'DM Mono',w:300},
+    gf:['Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800','DM+Mono:wght@300;400;500'],
+    note:'Optical sizes give the headlines ink traps and a crafted, contemporary character, while the text sizes stay plain.',
+    watch:'A strong personality that some may read as fashionable.',
+    credit:'Bricolage Grotesque: Mathieu Triay. DM Mono: Colophon Foundry.'},
+  {id:'swiss',n:'06',name:'Swiss neutral',mood:'Newsroom-confident',
+    d:{f:'Schibsted Grotesk',w:400,t:'-.04em',lh:.94,k:.97},h:{w:420,t:'-.03em'},
+    b:{f:'Schibsted Grotesk',w:400,lw:450,h3:500},m:{f:'Fragment Mono',w:400},
+    gf:['Schibsted+Grotesk:wght@400..900','Fragment+Mono'],
+    note:'A compact, confident grotesque made for the Schibsted media group, neutral enough to let the photography and the globe lead.',
+    watch:'Its lightest weight is 400, so the hero reads heavier than today.',
+    credit:'Schibsted Grotesk: Bakken & Bæck, Henrik Kongsvoll. Fragment Mono: Wei Huang, URW Design Studio.'},
+  {id:'wide',n:'07',name:'Wide horizon',mood:'Expansive, large-scale',
+    d:{f:'Unbounded',w:300,t:'-.03em',lh:1,k:.76},h:{w:300,t:'-.025em',k:.84},
+    b:{f:'Manrope',w:400,lw:500,h3:500},m:{f:'Spline Sans Mono',w:300},
+    gf:['Unbounded:wght@200..900','Manrope:wght@200..800','Spline+Sans+Mono:wght@300..700'],
+    note:'Very wide letters suggest horizon and scale, and Manrope keeps the text clean and modern.',
+    watch:'The hero has to be set about a quarter smaller to fit.',
+    credit:'Unbounded: NaN. Manrope: Mikhail Sharanda. Spline Sans Mono: Eben Sorkin, Mirko Velimirović.'},
+  {id:'redhat',n:'08',name:'Corporate superfamily',mood:'Open, approachable',
+    d:{f:'Red Hat Display',w:400,t:'-.03em',lh:.94,k:1},h:{w:420,t:'-.02em'},
+    b:{f:'Red Hat Text',w:400,lw:500,h3:500},m:{f:'Red Hat Mono',w:300},
+    gf:['Red+Hat+Display:wght@300..900','Red+Hat+Text:wght@300..700','Red+Hat+Mono:wght@300..700'],
+    note:'Display, Text and Mono cuts of one design, each tuned for its size, with open, friendly shapes.',
+    watch:'It is Red Hat’s own brand typeface and carries that association.',
+    credit:'Red Hat Display, Text and Mono: MCKL.'},
+  {id:'geist',n:'09',name:'Software precision',mood:'Crisp, minimal',
+    d:{f:'Geist',w:300,t:'-.045em',lh:.92,k:1},h:{w:340,t:'-.035em'},
+    b:{f:'Geist',w:400,lw:450,h3:450},m:{f:'Geist Mono',w:300},
+    gf:['Geist:wght@100..900','Geist+Mono:wght@100..900'],
+    note:'Vercel’s typeface: even, precise and minimal, in keeping with the AI-platform story.',
+    watch:'Very common in software products, so it is the least distinctive option.',
+    credit:'Geist and Geist Mono: Andrés Briganti, Mateo Zaragoza and others (Vercel).'},
+  {id:'report',n:'10',name:'Annual report',mood:'Institutional, investor-grade',serif:true,
+    d:{f:'Source Serif 4',w:300,t:'-.025em',lh:.95,k:.97},h:{w:340,t:'-.02em'},
+    b:{f:'Source Sans 3',w:400,lw:450,h3:500},m:{f:'Source Code Pro',w:300},
+    gf:['Source+Serif+4:opsz,wght@8..60,200..900','Source+Sans+3:wght@200..900','Source+Code+Pro:wght@200..900'],
+    note:'Adobe’s Source family. An optical-size serif headline reads like an investor report, with a matching sans and mono.',
+    watch:'Less cinematic, and three families to load.',
+    credit:'Source Serif 4: Frank Grießhammer. Source Sans 3 and Source Code Pro: Paul D. Hunt.'},
+];
+const byId=Object.fromEntries(OPTIONS.map(o=>[o.id,o]));
+const gfURL=list=>'https://fonts.googleapis.com/css2?'+list.map(f=>'family='+f).join('&')+'&display=swap';
+const stack=(f,serif)=>`"${f}",${serif?'Georgia,"Times New Roman",serif':'system-ui,-apple-system,"Segoe UI",Arial,sans-serif'}`;
+const monoStack=f=>`"${f}",ui-monospace,Menlo,Consolas,monospace`;
+const store={get(k){try{return JSON.parse(localStorage.getItem('fontlab-'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('fontlab-'+k,JSON.stringify(v))}catch(e){}}};
+
+// every candidate in one stylesheet; the browser fetches only the faces and subsets the page uses
+const all=document.createElement('link');all.rel='stylesheet';all.href=gfURL([...new Set(OPTIONS.flatMap(o=>o.gf))]);document.head.append(all);
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function vars(o){
+  const d=o.d,h=o.h,b=o.b,m=o.m;
+  return [`--fd:${stack(d.f,o.serif)}`,`--fdw:${d.w}`,`--fds:${d.s||'normal'}`,`--fdvs:${d.vs||'normal'}`,`--fdt:${d.t}`,`--fdlh:${d.lh}`,
+    `--fdk:${d.k||1}`,`--fdtt:${d.tt||'none'}`,`--fsw:${d.sw||400}`,`--fhw:${h.w}`,`--fht:${h.t}`,`--fhvs:${h.vs||'normal'}`,`--fhk:${h.k||1}`,
+    `--fb:${stack(b.f)}`,`--fbw:${b.w}`,`--flw:${b.lw}`,`--fh3w:${b.h3}`,`--fm:${monoStack(m.f)}`,`--fmw:${m.w}`,`--fms:${m.s||'normal'}`].join(';');
+}
+function card(o){
+  const roles=[['Headlines',o.d.f,o.d.w],['Text',o.b.f,o.b.w],['Figures and labels',o.m.f,o.m.w]];
+  return `<article class="opt" id="opt-${o.id}" data-id="${o.id}" aria-labelledby="t-${o.id}">
+  <header class="o-head">
+    <div class="o-title"><span class="o-n">${o.n}</span><h2 id="t-${o.id}">${esc(o.name)}</h2><span class="o-mood">${esc(o.mood)}</span></div>
+    <div class="o-act"><button type="button" class="btn star" data-star="${o.id}" aria-pressed="false">Shortlist</button><button type="button" class="btn" data-try="${o.id}">Try on the real page</button></div>
+  </header>
+  <dl class="o-fonts">${roles.map(([r,f,w])=>`<div><dt>${r}</dt><dd>${esc(f)} <span style="font-weight:400;color:var(--ink-2)">${w}</span></dd></div>`).join('')}
+    <div><dt>Kazakh Cyrillic</dt><dd data-kz="${o.id}">Checking…</dd></div></dl>
+  <div class="spec" style='${vars(o)}'>
+    <div class="s-hero">
+      <p class="s-kick">LONDON · ASTANA</p>
+      <p class="s-h1" role="presentation"><span class="l">Unlocking critical</span><span class="l">mineral security</span><span class="sub">through a data-driven exploration</span></p>
+    </div>
+    <div class="s-fz">
+      <p class="s-h2"><span class="l">A disciplined,</span> <span class="l">data-driven</span> <span class="l">funnel.</span></p>
+      <ul class="s-figs">
+        <li><span class="s-n">174</span><span class="s-l">Targets surveyed</span></li>
+        <li><span class="s-n">19</span><span class="s-l">Sites explored</span></li>
+        <li class="red"><span class="s-n">4</span><span class="s-l">Priority sites</span></li>
+        <li><span class="s-n">US$100M+</span><span class="s-l">Identified value</span></li>
+      </ul>
+    </div>
+    <div class="s-txt">
+      <p class="s-idx">02</p>
+      <p class="s-h3">Data-Driven Targeting</p>
+      <p class="s-p">AI reads ~50M archive pages in under 1% of manual time and ranks hundreds of targets.</p>
+      <p class="s-kz"><span>Kazakh sample</span>Қазақстан · Өскемен · Ұлытау</p>
+    </div>
+  </div>
+  <p class="o-note">${esc(o.note)} <b>Watch:</b> ${esc(o.watch)}</p>
+  <p class="o-lic">SIL Open Font License 1.1. Design: ${esc(o.credit)}</p>
+</article>`;
+}
+const compare=document.getElementById('compare');
+compare.innerHTML=OPTIONS.map(card).join('');
+
+// shortlist, kept in this browser only
+const short=new Set((store.get('short')||[]).filter(id=>byId[id]));
+const shortEl=document.getElementById('short');
+function drawShort(){
+  document.querySelectorAll('[data-star]').forEach(b=>{const on=short.has(b.dataset.star);b.setAttribute('aria-pressed',on);b.textContent=on?'Shortlisted':'Shortlist';});
+  document.querySelectorAll('.chip').forEach(c=>c.querySelector('i').textContent=short.has(c.dataset.opt)?' ★':'');
+  const ids=OPTIONS.filter(o=>short.has(o.id));
+  shortEl.innerHTML=ids.length?`Your shortlist: <strong>${ids.map(o=>`${o.n} ${esc(o.name)}`).join(', ')}</strong>`:'Shortlist the pairings you like, then tell Claude the numbers.';
+  store.set('short',[...short]);
+}
+
+// Kazakh coverage: a letter counts as present when the typeface draws it under three different fallbacks alike
+const KZ='ӘәҒғҚқҢңӨөҰұҮүҺһІі';
+const kzCache={};
+function kazakh(f,w){
+  return kzCache[f]??=document.fonts.load(`${w} 40px "${f}"`,KZ).catch(()=>{}).then(()=>{
+    const c=document.createElement('canvas').getContext('2d');let have=0;
+    for(const ch of KZ){
+      const wd=fb=>{c.font=`${w} 40px "${f}", ${fb}`;return c.measureText(ch).width;};
+      const a=wd('monospace'),b=wd('serif'),s=wd('sans-serif');
+      if(Math.abs(a-b)<.01&&Math.abs(a-s)<.01)have++;
+    }
+    return have;
+  });
+}
+async function drawKazakh(o){
+  const roles=[['headlines',o.d],['text',o.b],['figures',o.m]];
+  const n=await Promise.all(roles.map(([,r])=>kazakh(r.f,r.w)));
+  const dd=document.querySelector(`[data-kz="${o.id}"]`),full=n.map(x=>x===KZ.length);
+  if(full.every(Boolean))dd.innerHTML='<span class="kz-yes">Yes, every role</span>';
+  else if(!n.some(Boolean))dd.innerHTML='<span class="kz-no">No, Latin only</span>';
+  else dd.innerHTML=roles.map(([r],i)=>`<span class="${full[i]?'kz-yes':'kz-no'}">${r} ${full[i]?'yes':n[i]?n[i]+'/'+KZ.length:'no'}</span>`).join(' · ');
+}
+all.addEventListener('load',()=>OPTIONS.forEach(drawKazakh));
+if(all.sheet)OPTIONS.forEach(drawKazakh);
+
+// the real page in a same-origin frame, with the pairing injected as a late stylesheet
+const frame=document.getElementById('site'),stage=document.getElementById('stage'),chips=document.getElementById('chips'),liveNote=document.getElementById('liveNote');
+let liveOpt=byId[store.get('live')]?store.get('live'):'current',token=0;
+chips.innerHTML=OPTIONS.map(o=>`<button type="button" class="chip" data-opt="${o.id}" aria-pressed="false"><b>${o.n}</b>${esc(o.name)}<i aria-hidden="true"></i></button>`).join('');
+function siteCSS(o){
+  const d=o.d,h=o.h,b=o.b,m=o.m,k=d.k||1,disp=stack(d.f,o.serif);
+  return `:root{--sans:${stack(b.f)};--mono:${monoStack(m.f)}}
+body{font-weight:${b.w}}
+.hero-h{font-family:${disp};font-weight:${d.w};letter-spacing:${d.t};line-height:${d.lh};font-stretch:${d.s||'normal'};font-variation-settings:${d.vs||'normal'};font-size:calc(min(var(--display), calc(var(--s) * 172)) * ${k})}
+.hero-h .hl:not(.hl-sub){text-transform:${d.tt||'none'}}
+.hl-sub{font-weight:${d.sw||400};font-variation-settings:normal;text-transform:none}
+@media (min-width:600px) and (max-height:600px){.hero-h{font-size:calc(min(var(--display), calc(var(--s) * 150)) * ${k})}}
+@media (max-width:599px){.hero-h{font-size:calc(min(46px,11.6vw,7.2svh) * ${k})}}
+.h2,.ledger-row .h3{font-family:${disp};font-weight:${h.w};letter-spacing:${h.t};font-stretch:${d.s||'normal'};font-variation-settings:${h.vs||'normal'};text-transform:${d.tt||'none'}}
+.h3{font-weight:${b.h3}}
+.fz-l,.fz-name{font-weight:${b.lw}}
+.idx,.intro-city,.hero-cities,.gload p,.fz-n{font-stretch:${m.s||'normal'}}
+.fz-n{font-weight:${m.w}}`;
+}
+async function applyLive(){
+  const t=++token,o=byId[liveOpt];
+  chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.opt===liveOpt));
+  liveNote.innerHTML=`<span class="live-name">${o.n} ${esc(o.name)}</span>: ${esc(o.d.f)} headlines, ${esc(o.b.f)} text, ${esc(o.m.f)} figures. ${o.id==='current'?'This is the site exactly as built.':'Scroll inside the frame; the page’s motion runs as usual.'}`;
+  store.set('live',liveOpt);
+  let d,w;
+  try{d=frame.contentDocument;w=frame.contentWindow;}catch(e){return;}
+  if(!d||!d.head||d.URL==='about:blank')return;
+  let link=d.getElementById('fl-link'),st=d.getElementById('fl-style');
+  if(o.id==='current'){link?.remove();st?.remove();}
+  else{
+    const url=gfURL(o.gf);
+    if(!link){link=d.createElement('link');link.id='fl-link';link.rel='stylesheet';d.head.append(link);}
+    if(link.getAttribute('href')!==url){
+      const ready=new Promise(r=>{link.addEventListener('load',r,{once:true});link.addEventListener('error',r,{once:true});setTimeout(r,5000);});
+      link.setAttribute('href',url);await ready;
+    }
+    if(t!==token)return;
+    if(!st){st=d.createElement('style');st.id='fl-style';d.head.append(st);}
+    st.textContent=siteCSS(o);
+    await Promise.all([[o.d.f,o.d.w],[o.b.f,o.b.w],[o.m.f,o.m.w]].map(([f,wt])=>d.fonts.load(`${wt} 40px "${f}"`).catch(()=>{})));
+    if(t!==token)return;
+  }
+  // the page measures its pins, line splits and hero on resize
+  w.dispatchEvent(new Event('resize'));
+  try{w.ScrollTrigger?.refresh();}catch(e){}
+}
+frame.addEventListener('load',applyLive);
+chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){liveOpt=c.dataset.opt;applyLive();}});
+document.getElementById('widths').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  stage.dataset.w=b.dataset.w;
+  document.querySelectorAll('#widths button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  setTimeout(()=>{try{frame.contentWindow.dispatchEvent(new Event('resize'));}catch(e){}},350);
+});
+
+// views
+const vCompare=document.getElementById('vCompare'),vLive=document.getElementById('vLive'),live=document.getElementById('live');
+function show(view){
+  const isLive=view==='live';
+  compare.hidden=isLive;live.hidden=!isLive;
+  vCompare.setAttribute('aria-pressed',!isLive);vLive.setAttribute('aria-pressed',isLive);
+  if(isLive&&!frame.getAttribute('src')){
+    if(location.protocol==='file:'){stage.innerHTML='<p class="file-warn">The real-page view needs the local server. Open http://127.0.0.1:4317/studio/font-lab/ instead of the file.</p>';}
+    else{try{sessionStorage.setItem('aremca-intro','1');}catch(e){}frame.setAttribute('src','../../index.html');}
+  }
+  if(isLive)applyLive();
+  window.scrollTo(0,0);
+  history.replaceState(null,'',isLive?'#live':location.pathname);
+}
+vCompare.addEventListener('click',()=>show('compare'));
+vLive.addEventListener('click',()=>show('live'));
+compare.addEventListener('click',e=>{
+  const s=e.target.closest('[data-star]'),t=e.target.closest('[data-try]');
+  if(s){short.has(s.dataset.star)?short.delete(s.dataset.star):short.add(s.dataset.star);drawShort();}
+  if(t){liveOpt=t.dataset.try;show('live');}
+});
+drawShort();
+if(location.hash==='#live')show('live');
+</script>
+</body>
+</html>
